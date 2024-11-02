@@ -1,7 +1,5 @@
 env/
-resourceLinks.txt
-app.js
-app.css
-index.html
+node_modules/
+package-lock.json
 package.json
 vite.config.js
