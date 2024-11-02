@@ -1,5 +1,6 @@
 import * as THREE from "three"
-
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js"
+import { FlyControls } from "three/examples/jsm/controls/FlyControls.js"
 //create a Three.js Scene 
 const scene = new THREE.Scene() 
 const geometry = new THREE.BoxGeometry(1, 1, 1) 
@@ -25,8 +26,12 @@ const planetMesh = new THREE.Mesh(planetGeo, material)
 planetMesh.position.set(1,1,-25)
 scene.add(planetMesh)
 
+const moonGeo = new THREE.SphereGeometry(.25, 16, 16)
+const moonMesh = new THREE.Mesh(moonGeo, material)
+scene.add(moonMesh)
+
 //const light = new THREE.DirectionalLight(0xffffff, 1);
-const planetLight = new THREE.SpotLight(0xffffff, 35, 15, Math.PI * 0.2, 0.2, 2)
+const planetLight = new THREE.SpotLight(0xffffff, 50, 20, Math.PI * 0.2, 0.2, 2)
 planetLight.position.set(-5, 6, -20) // Adjust position as needed
 planetLight.target.position.set(1,1,-25)
 scene.add(planetLight.target)
@@ -47,9 +52,16 @@ const planetLightShadpwHelper = new THREE.CameraHelper(planetLight.shadow.camera
 scene.add(planetLightShadpwHelper)
 
 
+const PointLight = new THREE.PointLight(0xffffff, 10)
+PointLight.position.set(0 ,1, 0)
+scene.add(PointLight)
+
+const ambientLight = new THREE.AmbientLight(0xffffff, .2)
+scene.add(ambientLight)
+
 //const light = new THREE.DirectionalLight(0xffffff, 1);
-const light = new THREE.SpotLight(0xffffff, 10, 10, Math.PI * 0.3, 0.1, 2)
-light.position.set(1, 2, 0) // Adjust position as needed
+const light = new THREE.SpotLight(0xffffff, 40, 10, Math.PI * 0.3, 0.1, 2)
+light.position.set(1, 4, 0) // Adjust position as needed
 light.castShadow = true
 
 // Configure shadow properties
@@ -71,7 +83,23 @@ const aspectRatio = {
     width: 800, 
     height: 600, 
 } 
-const camera = new THREE.PerspectiveCamera(27, aspectRatio.width / aspectRatio.height) 
+
+const sizes = {
+    width: window.innerWidth,
+    height: window.innerHeight
+}
+
+window.addEventListener("resize", () => {
+    sizes.width = innerWidth
+    sizes.height = innerHeight
+    camera.aspect = sizes.width / sizes.height
+    camera.updateProjectionMatrix()
+    renderer.setSize(sizes.width, sizes.height)
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+})
+
+const camera = new THREE.PerspectiveCamera(27, sizes.width / sizes.height) 
+
 //position camera 
 camera.position.z = 20 
 camera.position.y = 3
@@ -85,29 +113,42 @@ const renderer = new THREE.WebGLRenderer({
     canvas: canvas 
 }) 
 //set size 
-renderer.setSize(aspectRatio.width, aspectRatio.height) 
+renderer.setSize(sizes.width, sizes.height) 
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 renderer.shadowMap.enabled = true
 renderer.physicallyCorrectLights = true
 //render scene 
 
-let time = Date.now() 
+const flyControls = new FlyControls(camera, canvas)
+flyControls.movementSpeed = 5
+flyControls.domElement = canvas
+flyControls.rollSpeed = Math.PI / 24
+flyControls.dragToLook = false
+
+let time = Date.now()
+const clock = new THREE.Clock() 
 //animation 
 //tick is basically an update function 
 const tick = () =>{
-    //current render frame time 
-    const currentTime = Date.now()
-    //difference between "last frame" (time)
-    const deltaTime = currentTime - time
-    // set time to current time to use in next frame
-    time = currentTime
-    //update objects 
-    mesh.rotation.y += 0.01 
-    mesh.rotation.x += 0.01 
+    const delta = clock.getDelta()
+    const elapsedTime = clock.getElapsedTime()
+    
+    mesh.rotation.x = Math.PI * .1
+    mesh.rotation.y += 0.01
+    mesh.rotation.z = Math.PI * .2
 
-   
-    //render 
+    mesh.position.x = 8 * Math.sin(elapsedTime * .015)
+    mesh.position.y = 1 * (Math.sin(elapsedTime * .015) + .5)
+    mesh.position.z = 8 * Math.cos(elapsedTime * .015)
+
+    moonMesh.position.x = mesh.position.x + (2 * Math.sin(elapsedTime * 1))
+    moonMesh.position.y = mesh.position.y
+    moonMesh.position.z = mesh.position.z + (2 * Math.cos(elapsedTime * 1))
+
+    flyControls.update(delta)
+
     renderer.render(scene, camera) 
-    //loop 
+    
     window.requestAnimationFrame(tick) 
 } 
 tick()
