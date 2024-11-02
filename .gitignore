@@ -1,0 +1,7 @@
+env/
+resourceLinks.txt
+app.js
+app.css
+index.html
+package.json
+vite.config.js
