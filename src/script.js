@@ -41,19 +41,166 @@ planeMesh.position.set(0,-40,0)
 planeMesh.rotation.x = -90 * (Math.PI / 180)
 scene.add(planeMesh)
 
-const sunGeo = new THREE.SphereGeometry(10, 32, 32)
-const sunMesh = new THREE.Mesh(sunGeo, sunMat)
-sunMesh.position.set(0,0,0)
-scene.add(sunMesh)
+// Orbit Materials
+const orbitPathMat = new THREE.LineBasicMaterial({
+    color: 0xffffff,
+    linewidth: 1
+})
 
-//const contactGeo = new THREE.SphereGeometry(1, 16, 16)
+let orbitPaths = []
+// Contact Planet
+const contactOrbit = new THREE.Group()
+scene.add(contactOrbit)
+const contactAngle = 25
+const contactRadians = contactAngle * (Math.PI/180)
+const contactOrbitAmplitude = 20
+const contactOrbitSpeed = .1
+const contactOrbitOffset = 0
+
 const contactMesh = new THREE.Mesh(
     new THREE.SphereGeometry(1, 16, 16), 
     material
 )
 contactMesh.castShadow = true
 contactMesh.receiveShadow = true
+contactMesh.rotation.order = "ZYX"
 scene.add(contactMesh)
+
+let emailOrbitPath
+const emailAmplitude = 2
+const emailSpeed = 1
+const emailOffset = 0
+const emailGroup = new THREE.Group()
+
+let youtubeOrbitPath
+const youtubeAmplitude = 3
+const youtubeSpeed = 1
+const youtubeOffset = 1
+const youtubeGroup = new THREE.Group()
+
+let instaOrbitPath
+const instaAmplitude = 4
+const instaSpeed = .5
+const instaOffset = 2
+const instaGroup = new THREE.Group()
+
+let linkedInOrbitPath
+const linkedInAmplitude = 5
+const linkedInSpeed = .25
+const linkedInOffset = 3
+const linkedInGroup = new THREE.Group()
+
+
+// photography planet
+const photographyOrbit = new THREE.Group()
+scene.add(photographyOrbit)
+const photoAngle = 45
+const photoRadians = photoAngle * (Math.PI / 180)
+const photoAmplitude = 35
+const photoSpeed = .01
+const photoOffset = 2
+
+let petOrbitPath
+const petAmplitude = 2
+const petSpeed = 0.06
+const petOffset = 0
+
+let productOrbitPath
+const productAmplitude = 3
+const productSpeed = 1
+const productOffset = 2
+
+let wildlifeOrbitPath
+const wildlifeAmplitude = 4
+const wildlifeSpeed = 0.04
+const wildlifeOffset = 4
+
+let portraitOrbitPath
+const portraitAmplitude = 5
+const portraitSpeed = 0.03
+const portraitOffset = 8
+
+let landscapeOrbitPath
+const landscapeAmplitude = 6
+const landscapeSpeed = .02
+const landscapeOffset = 16
+
+modelLoader.load(
+    "./models/nurbsCircle.fbx",
+    (fbx) =>{
+        console.log("Curve load success")
+        fbx.traverse((child)=>{
+            if(child instanceof THREE.Line){
+                child.material = orbitPathMat
+                for(let i = 0; i < 9; i ++){
+                    const childClone = child.clone()
+                    scene.add(childClone)
+                    orbitPaths.push(childClone)
+                }
+                [
+                    emailOrbitPath, 
+                    youtubeOrbitPath, 
+                    instaOrbitPath, 
+                    linkedInOrbitPath,
+                    petOrbitPath,
+                    productOrbitPath,
+                    wildlifeOrbitPath,
+                    portraitOrbitPath,
+                    landscapeOrbitPath,
+                ] = orbitPaths
+            }
+        })
+
+        setContactOrbits()
+        setPhotoOrbits()
+
+    },
+    ()=>{
+        console.log("loading")
+    },
+    (e)=>{
+        console.log(e)
+    }
+)
+
+function setContactOrbits(){
+    emailOrbitPath.scale.set(emailAmplitude, emailAmplitude, emailAmplitude)
+    emailOrbitPath.rotation.set(0, 0, contactAngle * (Math.PI/180))
+
+    youtubeOrbitPath.scale.set(youtubeAmplitude, youtubeAmplitude, youtubeAmplitude)
+    youtubeOrbitPath.rotation.set(0, 0, contactAngle * (Math.PI/180))
+
+    instaOrbitPath.scale.set(instaAmplitude, instaAmplitude, instaAmplitude)
+    instaOrbitPath.rotation.set(0, 0, contactAngle * (Math.PI/180))
+
+    linkedInOrbitPath.scale.set(linkedInAmplitude, linkedInAmplitude, linkedInAmplitude)
+    linkedInOrbitPath.rotation.set(0, 0, contactAngle * (Math.PI/180))
+}
+
+function setPhotoOrbits(){
+    petOrbitPath.scale.set(petAmplitude, petAmplitude, petAmplitude)
+    petOrbitPath.rotation.set(0, 0, photoAngle * (Math.PI/180))
+
+    productOrbitPath.scale.set(productAmplitude, productAmplitude, productAmplitude)
+    productOrbitPath.rotation.set(0, 0, photoAngle * (Math.PI/180))
+
+    wildlifeOrbitPath.scale.set(wildlifeAmplitude, wildlifeAmplitude, wildlifeAmplitude)
+    wildlifeOrbitPath.rotation.set(0, 0, photoAngle * (Math.PI/180))
+
+    portraitOrbitPath.scale.set(portraitAmplitude, portraitAmplitude, portraitAmplitude)
+    portraitOrbitPath.rotation.set(0, 0, photoAngle * (Math.PI/180))
+
+    landscapeOrbitPath.scale.set(landscapeAmplitude, landscapeAmplitude, landscapeAmplitude)
+    landscapeOrbitPath.rotation.set(0, 0, photoAngle * (Math.PI/180))
+}
+
+const sunMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(10, 32, 32), 
+    sunMat
+)
+sunMesh.position.set(0,0,0)
+scene.add(sunMesh)
+
 
 const cameraMesh = new THREE.Mesh(
     new THREE.SphereGeometry(1, 16, 16), 
@@ -72,41 +219,12 @@ animMesh.receiveShadow = true
 scene.add(animMesh)
 
 //planet orbits
-const contactOrbit = new THREE.Group()
-scene.add(contactOrbit)
-const contactOrbitAmplitude = 20
-const contactOrbitSpeed = .1
-const contactOrbitOffset = 0
-
-const photographyOrbit = new THREE.Group()
-scene.add(photographyOrbit)
-const photoAmplitude = 30
-const photoSpeed = .01
-const photoOffset = 2
 
 const animOrbit = new THREE.Group()
 scene.add(animOrbit)
 const animOrbitAmplitude = 40
 const animSpeed = .025
 const animOffset = 4
-
-// Moon orbits
-// Contact Moons
-const youtubeAmplitude = 2
-const youtubeSpeed = 1
-const youtubeOffset = 0
-
-const instaAmplitude = 3
-const instaSpeed = .5
-const instaOffset = 1
-
-const linkedInAmp = 4
-const linkedInSpeed = .25
-const linkedInOffset = 2
-
-const youtubeGroup = new THREE.Group()
-const instaGroup = new THREE.Group()
-const linkedInGroup = new THREE.Group()
 
 modelLoader.load(
     "./models/Social_Media_Icons_V2.fbx",
@@ -172,27 +290,6 @@ linkedInMesh.receiveShadow = true
 linkedInGroup.add(linkedInMesh)
 scene.add(linkedInGroup)
 
-// photography moons
-const petAmplitude = 2
-const petSpeed = 0.06
-const petOffset = 0
-
-const productAmplitude = 3
-const productSpeed = 0.05
-const productOffset = 2
-
-const wildlifeAmplitude = 4
-const wildlifeSpeed = 0.04
-const wildlifeOffset = 4
-
-const portraitAmplitude = 5
-const portraitSpeed = 0.03
-const portraitOffset = 8
-
-const landscapeAmplitude = 6
-const landscapeSpeed = .02
-const landscapeOffset = 16
-
 const dogColor = textureLoader.load("./textures/Labrador.jpg")
 let dogModel = new THREE.Mesh()
 
@@ -222,13 +319,13 @@ modelLoader.load(
     }
 )
 
-// Animation Moons
 const productMoon = new THREE.Mesh(
     new THREE.SphereGeometry(.25, 16, 16), 
     material
 )
 productMoon.castShadow = true
 productMoon.receiveShadow = true
+
 scene.add(productMoon)
 
 const wildlifeMoon = new THREE.Mesh(
@@ -287,7 +384,7 @@ const camera = new THREE.PerspectiveCamera(27, sizes.width / sizes.height)
 
 //position camera 
 camera.position.z = 80 
-camera.position.y = 80
+camera.position.y = 0
 camera.position.x = -3
 camera.lookAt(0,0,0)
 scene.add(camera) 
@@ -311,7 +408,6 @@ flyControls.domElement = canvas
 flyControls.rollSpeed = Math.PI / 24
 flyControls.dragToLook = false
 
-let time = Date.now()
 const clock = new THREE.Clock() 
 //animation 
 //tick is basically an update function 
@@ -340,45 +436,114 @@ const tick = () =>{
     contactMesh.position.y = contactOrbit.position.y 
     contactMesh.position.z = contactOrbit.position.z 
 
-    youtubeGroup.rotation.z -= 0.005
-    youtubeGroup.position.x = contactOrbit.position.x + (youtubeAmplitude * Math.sin((elapsedTime * youtubeSpeed) + youtubeOffset))
-    youtubeGroup.position.y = contactOrbit.position.y
-    youtubeGroup.position.z = contactOrbit.position.z + (youtubeAmplitude * Math.cos((elapsedTime * youtubeSpeed)+ youtubeOffset))
+    if(emailOrbitPath){
+        emailOrbitPath.position.x = contactOrbit.position.x
+        emailOrbitPath.position.y = contactOrbit.position.y
+        emailOrbitPath.position.z = contactOrbit.position.z
+    }
 
-    instaGroup.rotation.z -= 0.005
-    instaGroup.position.x = contactOrbit.position.x + (instaAmplitude * Math.sin((elapsedTime * instaSpeed) + instaOffset))
-    instaGroup.position.y = contactOrbit.position.y
+    if(youtubeOrbitPath){
+        youtubeOrbitPath.position.x = contactOrbit.position.x
+        youtubeOrbitPath.position.y = contactOrbit.position.y
+        youtubeOrbitPath.position.z = contactOrbit.position.z
+    }
+    
+    const youtubeMoonRadius = (Math.sin(contactRadians) * youtubeAmplitude) / (Math.tan(contactRadians))
+
+    youtubeGroup.rotation.set(0,0, contactRadians)
+    youtubeGroup.position.x = contactOrbit.position.x + (youtubeMoonRadius * Math.sin((elapsedTime * youtubeSpeed) + youtubeOffset))
+    youtubeGroup.position.z = contactOrbit.position.z + (youtubeAmplitude * Math.cos((elapsedTime * youtubeSpeed) + youtubeOffset))
+    youtubeGroup.position.y = contactOrbit.position.y + (youtubeAmplitude * Math.sin(contactRadians) * Math.sin((elapsedTime * youtubeSpeed) + youtubeOffset))
+
+    if(instaOrbitPath){
+        instaOrbitPath.position.x = contactOrbit.position.x
+        instaOrbitPath.position.y = contactOrbit.position.y
+        instaOrbitPath.position.z = contactOrbit.position.z
+    }
+
+    const instaMoonRadius = (Math.sin(contactRadians) * instaAmplitude) / (Math.tan(contactRadians))
+    instaGroup.rotation.set(0, 0, contactRadians)
+    instaGroup.position.x = contactOrbit.position.x + (instaMoonRadius * Math.sin((elapsedTime * instaSpeed) + instaOffset))
     instaGroup.position.z = contactOrbit.position.z + (instaAmplitude * Math.cos((elapsedTime * instaSpeed) + instaOffset))
+    instaGroup.position.y = contactOrbit.position.y + (instaAmplitude * Math.sin(contactRadians) * Math.sin((elapsedTime * instaSpeed) + instaOffset))
 
-    linkedInGroup.rotation.z -= 0.004
-    linkedInGroup.position.x = contactOrbit.position.x + (linkedInAmp * Math.sin((elapsedTime * linkedInSpeed) + linkedInOffset))
-    linkedInGroup.position.y = contactOrbit.position.y
-    linkedInGroup.position.z = contactOrbit.position.z + (linkedInAmp * Math.cos((elapsedTime * linkedInSpeed) + linkedInOffset))
+    if(linkedInOrbitPath){
+        linkedInOrbitPath.position.x = contactOrbit.position.x
+        linkedInOrbitPath.position.y = contactOrbit.position.y
+        linkedInOrbitPath.position.z = contactOrbit.position.z
+    }
+
+    const linkedInMoonRadius = (Math.sin(contactRadians) * linkedInAmplitude) / (Math.tan(contactRadians))
+    linkedInGroup.rotation.set(0, 0, contactRadians)
+    linkedInGroup.position.x = contactOrbit.position.x + (linkedInMoonRadius * Math.sin((elapsedTime * linkedInSpeed) + linkedInOffset))
+    linkedInGroup.position.z = contactOrbit.position.z + (linkedInAmplitude * Math.cos((elapsedTime * linkedInSpeed) + linkedInOffset))
+    linkedInGroup.position.y = contactOrbit.position.y + (linkedInAmplitude * Math.sin(contactRadians) * Math.sin((elapsedTime * linkedInSpeed) + linkedInOffset))
 
     // photo moon orbits
     cameraMesh.position.x = photographyOrbit.position.x
     cameraMesh.position.y = photographyOrbit.position.y
     cameraMesh.position.z = photographyOrbit.position.z
 
-    dogModel.position.x = photographyOrbit.position.x + (petAmplitude * Math.sin((elapsedTime * petSpeed) + petOffset))
-    dogModel.position.y = photographyOrbit.position.y
-    dogModel.position.z = photographyOrbit.position.z + (petAmplitude * Math.cos((elapsedTime * petSpeed) + petOffset))
+    if(petOrbitPath){
+        petOrbitPath.position.x = photographyOrbit.position.x
+        petOrbitPath.position.y = photographyOrbit.position.y
+        petOrbitPath.position.z = photographyOrbit.position.z
+    }
 
-    productMoon.position.x = photographyOrbit.position.x + productAmplitude * Math.sin((elapsedTime * productSpeed) + productOffset)
-    productMoon.position.y = photographyOrbit.position.y
-    productMoon.position.z = photographyOrbit.position.z + productAmplitude * Math.cos((elapsedTime * productSpeed) + productOffset)
+    const petMoonRadius = (Math.sin(photoRadians) * petAmplitude) / (Math.tan(photoRadians)) 
+    dogModel.rotation.set(0,0,photoRadians)
+    dogModel.position.x = photographyOrbit.position.x + (petMoonRadius * Math.sin((elapsedTime * petSpeed) + petOffset)) // X position of the moon
+    dogModel.position.z = photographyOrbit.position.z + (petAmplitude * Math.cos((elapsedTime * petSpeed) + petOffset)) // Z position of the moon
+    dogModel.position.y = photographyOrbit.position.y + (petAmplitude * Math.sin(photoRadians) * Math.sin((elapsedTime * petSpeed) + petOffset))
 
-    wildlifeMoon.position.x = photographyOrbit.position.x + wildlifeAmplitude * Math.sin((elapsedTime * wildlifeSpeed) + wildlifeOffset)
-    wildlifeMoon.position.y = photographyOrbit.position.y
-    wildlifeMoon.position.z = photographyOrbit.position.z + wildlifeAmplitude * Math.cos((elapsedTime * wildlifeSpeed) + wildlifeOffset)
+    if(productOrbitPath){
+        productOrbitPath.position.x = photographyOrbit.position.x
+        productOrbitPath.position.y = photographyOrbit.position.y
+        productOrbitPath.position.z = photographyOrbit.position.z
+    }
+
+    // Calculate the moon's position around photographyOrbit
+    const productMoonRadius = (Math.sin(photoRadians) * productAmplitude) / (Math.tan(photoRadians)) 
+    productMoon.position.x = photographyOrbit.position.x + (productMoonRadius * Math.sin((elapsedTime * productSpeed) + productOffset)) // X position of the moon
+    productMoon.position.z = photographyOrbit.position.z + (productAmplitude * Math.cos((elapsedTime * productSpeed) + productOffset)) // Z position of the moon
+    productMoon.position.y = photographyOrbit.position.y + (productAmplitude * Math.sin(photoRadians) * Math.sin((elapsedTime * productSpeed) + productOffset)) // Y position based on tilt
+
+    //console.log(productAmplitude * Math.sin(photoAngle * (Math.PI/180)))
+    if(wildlifeOrbitPath){
+        wildlifeOrbitPath.position.x = photographyOrbit.position.x
+        wildlifeOrbitPath.position.y = photographyOrbit.position.y
+        wildlifeOrbitPath.position.z = photographyOrbit.position.z
+    }
+
+    const wildlifeMoonRadius = (Math.sin(photoRadians) * wildlifeAmplitude) / (Math.tan(photoRadians))
+
+    wildlifeMoon.position.x = photographyOrbit.position.x + (wildlifeMoonRadius * Math.sin((elapsedTime * wildlifeSpeed) + wildlifeOffset))
+    wildlifeMoon.position.z = photographyOrbit.position.z + (wildlifeAmplitude * Math.cos((elapsedTime * wildlifeSpeed) + wildlifeOffset))
+    wildlifeMoon.position.y = photographyOrbit.position.y + (wildlifeAmplitude * Math.sin(photoRadians) * Math.sin((elapsedTime * wildlifeSpeed) + wildlifeOffset))
     
-    portraitMoon.position.x = photographyOrbit.position.x + portraitAmplitude * Math.sin((elapsedTime * portraitSpeed) + portraitOffset)
-    portraitMoon.position.y = photographyOrbit.position.y
-    portraitMoon.position.z = photographyOrbit.position.z + portraitAmplitude * Math.cos((elapsedTime * portraitSpeed) + portraitOffset)
+    if(portraitOrbitPath){
+        portraitOrbitPath.position.x = photographyOrbit.position.x
+        portraitOrbitPath.position.y = photographyOrbit.position.y
+        portraitOrbitPath.position.z = photographyOrbit.position.z
+    }
 
-    landscapeMoon.position.x = photographyOrbit.position.x + landscapeAmplitude * Math.sin((elapsedTime * landscapeSpeed) + landscapeOffset)
-    landscapeMoon.position.y = photographyOrbit.position.y 
-    landscapeMoon.position.z = photographyOrbit.position.z + landscapeAmplitude * Math.cos((elapsedTime * landscapeSpeed) + landscapeOffset)
+    const portraitMoonRadius = (Math.sin(photoRadians) * portraitAmplitude) / (Math.tan(photoRadians))
+
+    portraitMoon.position.x = photographyOrbit.position.x + (portraitMoonRadius * Math.sin((elapsedTime * portraitSpeed) + portraitOffset))
+    portraitMoon.position.z = photographyOrbit.position.z + (portraitAmplitude * Math.cos((elapsedTime * portraitSpeed) + portraitOffset))
+    portraitMoon.position.y = photographyOrbit.position.y + (portraitAmplitude * Math.sin(photoRadians) * Math.sin((elapsedTime * portraitSpeed) + portraitOffset))
+    
+    if(landscapeOrbitPath){
+        landscapeOrbitPath.position.x = photographyOrbit.position.x
+        landscapeOrbitPath.position.y = photographyOrbit.position.y
+        landscapeOrbitPath.position.z = photographyOrbit.position.z
+    }
+
+    const landscapeMoonRadius = (Math.sin(photoRadians) * landscapeAmplitude) / (Math.tan(photoRadians))
+
+    landscapeMoon.position.x = photographyOrbit.position.x + (landscapeMoonRadius * Math.sin((elapsedTime * landscapeSpeed) + landscapeOffset))
+    landscapeMoon.position.z = photographyOrbit.position.z + (landscapeAmplitude * Math.cos((elapsedTime * landscapeSpeed) + landscapeOffset))
+    landscapeMoon.position.y = photographyOrbit.position.y + (landscapeAmplitude * Math.sin(photoRadians) * Math.sin((elapsedTime * landscapeSpeed) + landscapeOffset))
 
     //anim
     animMesh.position.x = animOrbit.position.x
