@@ -28,9 +28,9 @@ const sunMat = new THREE.MeshPhysicalMaterial({
 })
 
 const geometry = new THREE.BoxGeometry(1, 1, 1) 
-const material = new THREE.MeshPhysicalMaterial({
+const material = new THREE.MeshBasicMaterial({
     color: 0xffffff,
-    roughness: 0.5,
+    //roughness: 0.5,
 }) 
 
 const planeGeo = new THREE.PlaneGeometry(200,200, 2, 2)
@@ -39,21 +39,22 @@ planeMesh.castShadow=true
 planeMesh.receiveShadow=true
 planeMesh.position.set(0,-40,0)
 planeMesh.rotation.x = -90 * (Math.PI / 180)
-scene.add(planeMesh)
+//scene.add(planeMesh)
 
 // Orbit Materials
 const orbitPathMat = new THREE.LineBasicMaterial({
-    color: 0xffffff,
+    color: 0x555555,
     linewidth: 1
 })
 
 let orbitPaths = []
 // Contact Planet
+let contactOrbitPath
 const contactOrbit = new THREE.Group()
 scene.add(contactOrbit)
-const contactAngle = 25
+const contactAngle = 10
 const contactRadians = contactAngle * (Math.PI/180)
-const contactOrbitAmplitude = 20
+const contactOrbitAmplitude = 25
 const contactOrbitSpeed = .1
 const contactOrbitOffset = 0
 
@@ -67,63 +68,83 @@ contactMesh.rotation.order = "ZYX"
 scene.add(contactMesh)
 
 let emailOrbitPath
-const emailAmplitude = 2
-const emailSpeed = 1
+const emailAmplitude = 6
+const emailSpeed = .1
 const emailOffset = 0
 const emailGroup = new THREE.Group()
 
 let youtubeOrbitPath
-const youtubeAmplitude = 3
-const youtubeSpeed = 1
-const youtubeOffset = 1
+const youtubeAmplitude = 8
+const youtubeSpeed = .1
+const youtubeOffset = 0
 const youtubeGroup = new THREE.Group()
 
 let instaOrbitPath
-const instaAmplitude = 4
-const instaSpeed = .5
-const instaOffset = 2
+const instaAmplitude = 12
+const instaSpeed = .1
+const instaOffset = 0
 const instaGroup = new THREE.Group()
 
 let linkedInOrbitPath
-const linkedInAmplitude = 5
-const linkedInSpeed = .25
-const linkedInOffset = 3
+const linkedInAmplitude = 15
+const linkedInSpeed = .1
+const linkedInOffset = 0
 const linkedInGroup = new THREE.Group()
 
-
 // photography planet
+let photoOrbitPath
 const photographyOrbit = new THREE.Group()
 scene.add(photographyOrbit)
-const photoAngle = 45
+const photoAngle = 13
 const photoRadians = photoAngle * (Math.PI / 180)
-const photoAmplitude = 35
-const photoSpeed = .01
-const photoOffset = 2
+const photoAmplitude = 70
+const photoSpeed = .1
+const photoOffset = 0
 
 let petOrbitPath
-const petAmplitude = 2
-const petSpeed = 0.06
+const petAmplitude = 9
+const petSpeed = .1
 const petOffset = 0
 
 let productOrbitPath
-const productAmplitude = 3
-const productSpeed = 1
-const productOffset = 2
+const productAmplitude = 11
+const productSpeed = .1
+const productOffset = 0
 
 let wildlifeOrbitPath
-const wildlifeAmplitude = 4
-const wildlifeSpeed = 0.04
-const wildlifeOffset = 4
+const wildlifeAmplitude = 15
+const wildlifeSpeed = .1
+const wildlifeOffset = 0
 
 let portraitOrbitPath
-const portraitAmplitude = 5
-const portraitSpeed = 0.03
-const portraitOffset = 8
+const portraitAmplitude = 19
+const portraitSpeed = .1
+const portraitOffset = 0
 
 let landscapeOrbitPath
-const landscapeAmplitude = 6
-const landscapeSpeed = .02
-const landscapeOffset = 16
+const landscapeAmplitude = 25
+const landscapeSpeed = .1
+const landscapeOffset = 0
+
+// Animation Planet
+let animOrbitPath
+const animOrbit = new THREE.Group()
+scene.add(animOrbit)
+const animTilt = -12 * (Math.PI / 180)
+const animOrbitAmplitude = 100
+const animSpeed = .1
+const animOffset = 0
+
+let mayaOrbitPath
+const mayaAmplitude = 2
+const mayaSpeed = 0.1
+const mayaOffset = 0
+
+let aeOrbitPath
+const aeAmplitude = 4
+const aeSpeed = 0.1
+const aeOffset = 0
+
 
 modelLoader.load(
     "./models/nurbsCircle.fbx",
@@ -132,27 +153,33 @@ modelLoader.load(
         fbx.traverse((child)=>{
             if(child instanceof THREE.Line){
                 child.material = orbitPathMat
-                for(let i = 0; i < 9; i ++){
+                for(let i = 0; i < 14; i ++){
                     const childClone = child.clone()
                     scene.add(childClone)
                     orbitPaths.push(childClone)
                 }
                 [
+                    contactOrbitPath,
                     emailOrbitPath, 
                     youtubeOrbitPath, 
                     instaOrbitPath, 
                     linkedInOrbitPath,
+                    photoOrbitPath,
                     petOrbitPath,
                     productOrbitPath,
                     wildlifeOrbitPath,
                     portraitOrbitPath,
                     landscapeOrbitPath,
+                    animOrbitPath,
+                    mayaOrbitPath,
+                    aeOrbitPath,
                 ] = orbitPaths
             }
         })
 
         setContactOrbits()
         setPhotoOrbits()
+        setAnimOrbits()
 
     },
     ()=>{
@@ -164,6 +191,8 @@ modelLoader.load(
 )
 
 function setContactOrbits(){
+    contactOrbitPath.scale.set(contactOrbitAmplitude, contactOrbitAmplitude, contactOrbitAmplitude)
+
     emailOrbitPath.scale.set(emailAmplitude, emailAmplitude, emailAmplitude)
     emailOrbitPath.rotation.set(0, 0, contactAngle * (Math.PI/180))
 
@@ -178,6 +207,7 @@ function setContactOrbits(){
 }
 
 function setPhotoOrbits(){
+    photoOrbitPath.scale.set(photoAmplitude,photoAmplitude,photoAmplitude,)
     petOrbitPath.scale.set(petAmplitude, petAmplitude, petAmplitude)
     petOrbitPath.rotation.set(0, 0, photoAngle * (Math.PI/180))
 
@@ -194,16 +224,25 @@ function setPhotoOrbits(){
     landscapeOrbitPath.rotation.set(0, 0, photoAngle * (Math.PI/180))
 }
 
+function setAnimOrbits(){
+    animOrbitPath.scale.set(animOrbitAmplitude, animOrbitAmplitude, animOrbitAmplitude)
+
+    mayaOrbitPath.scale.set(mayaAmplitude, mayaAmplitude, mayaAmplitude)
+    mayaOrbitPath.rotation.set(0, 0, animTilt)
+
+    aeOrbitPath.scale.set(aeAmplitude, aeAmplitude, aeAmplitude)
+    aeOrbitPath.rotation.set(0,0, animTilt)
+}
+
 const sunMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(10, 32, 32), 
+    new THREE.SphereGeometry(1, 32, 32), 
     sunMat
 )
 sunMesh.position.set(0,0,0)
 scene.add(sunMesh)
 
-
 const cameraMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(1, 16, 16), 
+    new THREE.SphereGeometry(5, 16, 16), 
     material
 )
 cameraMesh.castShadow = true
@@ -211,20 +250,12 @@ cameraMesh.receiveShadow = true
 scene.add(cameraMesh)
 
 const animMesh = new THREE.Mesh(
-    new THREE.BoxGeometry(1,1,1), 
+    new THREE.BoxGeometry(5,5,5), 
     material
 )
 animMesh.castShadow = true
 animMesh.receiveShadow = true
 scene.add(animMesh)
-
-//planet orbits
-
-const animOrbit = new THREE.Group()
-scene.add(animOrbit)
-const animOrbitAmplitude = 40
-const animSpeed = .025
-const animOffset = 4
 
 modelLoader.load(
     "./models/Social_Media_Icons_V2.fbx",
@@ -265,24 +296,24 @@ modelLoader.load(
         })
     }
 )
-youtubeGroup.scale.x = 0.1
-youtubeGroup.scale.y = 0.1
-youtubeGroup.scale.z = 0.1
+youtubeGroup.scale.x = 0.5
+youtubeGroup.scale.y = 0.5
+youtubeGroup.scale.z = 0.5
 
 youtubeGroup.rotation.x = 90 * (Math.PI/180)
-
+youtubeGroup.rotation.order = "ZYX"
 scene.add(youtubeGroup)
 
-instaGroup.scale.x = 0.1
-instaGroup.scale.y = 0.1
-instaGroup.scale.z = 0.1
-
+instaGroup.scale.x = 0.5
+instaGroup.scale.y = 0.5
+instaGroup.scale.z = 0.5
+instaGroup.rotation.order = "ZYX"
 instaGroup.rotation.x = 90 * (Math.PI/180)
 
 scene.add(instaGroup)
 
 const linkedInMesh = new THREE.Mesh(
-    new THREE.BoxGeometry(.2, .2, .2), 
+    new THREE.BoxGeometry(1, 1, 1), 
     material
 )
 linkedInMesh.castShadow = true
@@ -300,7 +331,7 @@ modelLoader.load(
         fbx.traverse((child)=>{
             if(child instanceof THREE.Mesh){
                 let geo = child.geometry
-                let mat = new THREE.MeshPhysicalMaterial({
+                let mat = new THREE.MeshBasicMaterial({
                     color:0xffffff,
                     map: dogColor,
                     //emissive: 0xffffff,
@@ -310,9 +341,9 @@ modelLoader.load(
                 dogModel = new THREE.Mesh(geo, mat)
                 dogModel.castShadow = true
                 dogModel.receiveShadow = true
-                dogModel.scale.x = 0.01
-                dogModel.scale.y = 0.01
-                dogModel.scale.z = 0.01
+                dogModel.scale.x = 0.015
+                dogModel.scale.y = 0.015
+                dogModel.scale.z = 0.015
                 scene.add(dogModel)
             }
         })
@@ -320,7 +351,7 @@ modelLoader.load(
 )
 
 const productMoon = new THREE.Mesh(
-    new THREE.SphereGeometry(.25, 16, 16), 
+    new THREE.SphereGeometry(1, 16, 16), 
     material
 )
 productMoon.castShadow = true
@@ -329,7 +360,7 @@ productMoon.receiveShadow = true
 scene.add(productMoon)
 
 const wildlifeMoon = new THREE.Mesh(
-    new THREE.SphereGeometry(0.25, 16, 16),
+    new THREE.SphereGeometry(1, 16, 16),
     material
 )
 wildlifeMoon.castShadow = true
@@ -337,7 +368,7 @@ wildlifeMoon.receiveShadow = true
 scene.add(wildlifeMoon)
 
 const portraitMoon = new THREE.Mesh(
-    new THREE.SphereGeometry(0.25, 16, 16),
+    new THREE.SphereGeometry(1, 16, 16),
     material
 )
 portraitMoon.castShadow = true
@@ -345,7 +376,7 @@ portraitMoon.receiveShadow = true
 scene.add(portraitMoon)
 
 const landscapeMoon = new THREE.Mesh(
-    new THREE.SphereGeometry(0.25, 16, 16),
+    new THREE.SphereGeometry(1, 16, 16),
     material
 )
 landscapeMoon.castShadow = true
@@ -359,6 +390,8 @@ PointLight.shadow.mapSize.width = 2048
 PointLight.shadow.mapSize.height = 2048
 PointLight.position.set(0 ,0, 0)
 scene.add(PointLight)
+
+const raycaster = new THREE.Raycaster()
 
 //Camera 
 const aspectRatio = { 
@@ -380,14 +413,57 @@ window.addEventListener("resize", () => {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 })
 
-const camera = new THREE.PerspectiveCamera(27, sizes.width / sizes.height) 
+// Mouse
+const mouse = new THREE.Vector2()
+window.addEventListener("mousemove", (e) =>{
+    mouse.x = e.clientX / sizes.width * 2 - 1
+    mouse.y = -(e.clientY / sizes.height) * 2 + 1
+})
 
-//position camera 
+window.addEventListener("click", () => {
+    if (currentIntersect){
+        switch(currentIntersect.object){
+            case sunMesh:
+                clickSun()
+                break
+            case contactMesh:
+                clickContacts()
+                break
+            case cameraMesh:
+                clickPhotography()
+                break
+            case animMesh:
+                clickAnimation()
+                break
+            default:
+                break
+        }
+    }
+})
+function clickSun(){
+    console.log("Click sun")
+}
+function clickContacts(){
+    console.log("Clicked Contacts")
+}
+
+function clickPhotography(){
+    console.log("clicked photography")
+}
+
+function clickAnimation(){
+    console.log("clicked animation")
+}
+// Camera
+const camera = new THREE.PerspectiveCamera(45, sizes.width / sizes.height) 
+
 camera.position.z = 80 
-camera.position.y = 0
+camera.position.y = 80
 camera.position.x = -3
 camera.lookAt(0,0,0)
 scene.add(camera) 
+
+
 //renderer 
 //get canvas DOM 
 const canvas = document.querySelector(".webgl") 
@@ -408,6 +484,8 @@ flyControls.domElement = canvas
 flyControls.rollSpeed = Math.PI / 24
 flyControls.dragToLook = false
 
+let currentIntersect
+const clickable = [sunMesh, contactMesh, cameraMesh, animMesh]
 const clock = new THREE.Clock() 
 //animation 
 //tick is basically an update function 
@@ -419,7 +497,7 @@ const tick = () =>{
 
     //attr = amp(sin(time + offset))
     contactOrbit.position.x = contactOrbitAmplitude * Math.sin((elapsedTime * contactOrbitSpeed) + contactOrbitOffset)
-    contactOrbit.position.y = 1 * Math.sin(elapsedTime * contactOrbitSpeed) + 0
+    contactOrbit.position.y = 0
     contactOrbit.position.z = contactOrbitAmplitude * Math.cos((elapsedTime * contactOrbitSpeed) + contactOrbitOffset)
     
     photographyOrbit.position.x = photoAmplitude * Math.sin((elapsedTime * photoSpeed) + photoOffset)
@@ -450,7 +528,7 @@ const tick = () =>{
     
     const youtubeMoonRadius = (Math.sin(contactRadians) * youtubeAmplitude) / (Math.tan(contactRadians))
 
-    youtubeGroup.rotation.set(0,0, contactRadians)
+    youtubeGroup.rotation.set(90 * (Math.PI/180), 90 * (Math.PI/180), 0)
     youtubeGroup.position.x = contactOrbit.position.x + (youtubeMoonRadius * Math.sin((elapsedTime * youtubeSpeed) + youtubeOffset))
     youtubeGroup.position.z = contactOrbit.position.z + (youtubeAmplitude * Math.cos((elapsedTime * youtubeSpeed) + youtubeOffset))
     youtubeGroup.position.y = contactOrbit.position.y + (youtubeAmplitude * Math.sin(contactRadians) * Math.sin((elapsedTime * youtubeSpeed) + youtubeOffset))
@@ -462,7 +540,7 @@ const tick = () =>{
     }
 
     const instaMoonRadius = (Math.sin(contactRadians) * instaAmplitude) / (Math.tan(contactRadians))
-    instaGroup.rotation.set(0, 0, contactRadians)
+    instaGroup.rotation.set(90 * (Math.PI/180), 90 * (Math.PI/180), 0)
     instaGroup.position.x = contactOrbit.position.x + (instaMoonRadius * Math.sin((elapsedTime * instaSpeed) + instaOffset))
     instaGroup.position.z = contactOrbit.position.z + (instaAmplitude * Math.cos((elapsedTime * instaSpeed) + instaOffset))
     instaGroup.position.y = contactOrbit.position.y + (instaAmplitude * Math.sin(contactRadians) * Math.sin((elapsedTime * instaSpeed) + instaOffset))
@@ -550,7 +628,45 @@ const tick = () =>{
     animMesh.position.y = animOrbit.position.y
     animMesh.position.z = animOrbit.position.z
 
+    if(mayaOrbitPath){
+        mayaOrbitPath.position.x = animOrbit.position.x
+        mayaOrbitPath.position.y = animOrbit.position.y
+        mayaOrbitPath.position.z = animOrbit.position.z
+    }
 
+
+    if(aeOrbitPath){
+        aeOrbitPath.position.x = animOrbit.position.x
+        aeOrbitPath.position.y = animOrbit.position.y
+        aeOrbitPath.position.z = animOrbit.position.z
+    }
+    // Raycaster
+    raycaster.setFromCamera(mouse, camera)
+
+    const intersects = raycaster.intersectObjects(clickable)
+
+    for(const obj of clickable){
+        obj.scale.set(1,1,1)
+    }
+
+    for(const intersect of intersects){
+        intersect.object.scale.set(1.5, 1.5, 1.5)
+    }
+
+    if(intersects.length){ 
+        if(currentIntersect === null){ 
+            console.log("enter") 
+             
+        } 
+        currentIntersect = intersects[0] 
+    } 
+    else{ 
+        if(currentIntersect){ 
+            //mouse leave 
+            console.log("leave") 
+        } 
+        currentIntersect = null 
+    }
 
     flyControls.update(delta)
 
