@@ -56,7 +56,7 @@ const contactAngle = 10
 const contactRadians = contactAngle * (Math.PI/180)
 const contactOrbitAmplitude = 25
 const contactOrbitSpeed = .1
-const contactOrbitOffset = 0
+const contactOrbitOffset = Math.PI
 
 const contactMesh = new THREE.Mesh(
     new THREE.SphereGeometry(1, 16, 16), 
@@ -440,9 +440,13 @@ window.addEventListener("click", () => {
         }
     }
 })
-function clickSun(){
-    console.log("Click sun")
+const clickSun = () =>{
+    console.log("Click Sun")
 }
+
+// function clickSun(){
+//     console.log("Click sun")
+// }
 function clickContacts(){
     console.log("Clicked Contacts")
 }
@@ -457,8 +461,8 @@ function clickAnimation(){
 // Camera
 const camera = new THREE.PerspectiveCamera(45, sizes.width / sizes.height) 
 
-camera.position.z = 80 
-camera.position.y = 80
+camera.position.z = 150
+camera.position.y = 20
 camera.position.x = -3
 camera.lookAt(0,0,0)
 scene.add(camera) 
@@ -468,7 +472,8 @@ scene.add(camera)
 //get canvas DOM 
 const canvas = document.querySelector(".webgl") 
 const renderer = new THREE.WebGLRenderer({ 
-    canvas: canvas 
+    canvas: canvas,
+    alpha: true,
 }) 
 //set size 
 renderer.setSize(sizes.width, sizes.height) 
@@ -477,6 +482,8 @@ renderer.shadowMap.enabled = true
 renderer.physicallyCorrectLights = true
 renderer.shadowMap.type = THREE.PCFSoftShadowMap
 //render scene 
+
+const orbitControls = new OrbitControls(camera, canvas)
 
 const flyControls = new FlyControls(camera, canvas)
 flyControls.movementSpeed = 4
@@ -668,7 +675,8 @@ const tick = () =>{
         currentIntersect = null 
     }
 
-    flyControls.update(delta)
+    //flyControls.update(delta)
+    orbitControls.update(delta)
 
     renderer.render(scene, camera) 
     
