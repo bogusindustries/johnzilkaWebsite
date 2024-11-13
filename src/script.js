@@ -55,8 +55,8 @@ scene.add(contactOrbit)
 const contactAngle = 10
 const contactRadians = contactAngle * (Math.PI/180)
 const contactOrbitAmplitude = 25
-const contactOrbitSpeed = .1
-const contactOrbitOffset = Math.PI
+const contactOrbitSpeed = .05
+const contactOrbitOffset = Math.PI * 1.5
 
 const contactMesh = new THREE.Mesh(
     new THREE.SphereGeometry(1, 16, 16), 
@@ -95,11 +95,11 @@ const linkedInGroup = new THREE.Group()
 let photoOrbitPath
 const photographyOrbit = new THREE.Group()
 scene.add(photographyOrbit)
-const photoAngle = 13
+const photoAngle = 23.5
 const photoRadians = photoAngle * (Math.PI / 180)
 const photoAmplitude = 70
-const photoSpeed = .1
-const photoOffset = 0
+const photoSpeed = .02
+const photoOffset = Math.PI * 0.6
 
 let petOrbitPath
 const petAmplitude = 9
@@ -109,22 +109,22 @@ const petOffset = 0
 let productOrbitPath
 const productAmplitude = 11
 const productSpeed = .1
-const productOffset = 0
+const productOffset = Math.PI * 0.375
 
 let wildlifeOrbitPath
 const wildlifeAmplitude = 15
 const wildlifeSpeed = .1
-const wildlifeOffset = 0
+const wildlifeOffset = Math.PI * 0.75
 
 let portraitOrbitPath
 const portraitAmplitude = 19
 const portraitSpeed = .1
-const portraitOffset = 0
+const portraitOffset = Math.PI
 
 let landscapeOrbitPath
 const landscapeAmplitude = 25
 const landscapeSpeed = .1
-const landscapeOffset = 0
+const landscapeOffset = Math.PI * 1.4
 
 // Animation Planet
 let animOrbitPath
@@ -132,8 +132,8 @@ const animOrbit = new THREE.Group()
 scene.add(animOrbit)
 const animTilt = -12 * (Math.PI / 180)
 const animOrbitAmplitude = 100
-const animSpeed = .1
-const animOffset = 0
+const animSpeed = .005
+const animOffset = Math.PI * 1.85
 
 let mayaOrbitPath
 const mayaAmplitude = 2
@@ -226,6 +226,7 @@ function setPhotoOrbits(){
 
 function setAnimOrbits(){
     animOrbitPath.scale.set(animOrbitAmplitude, animOrbitAmplitude, animOrbitAmplitude)
+    animOrbitPath.rotation.set(0, 0, 0)
 
     mayaOrbitPath.scale.set(mayaAmplitude, mayaAmplitude, mayaAmplitude)
     mayaOrbitPath.rotation.set(0, 0, animTilt)
@@ -233,6 +234,8 @@ function setAnimOrbits(){
     aeOrbitPath.scale.set(aeAmplitude, aeAmplitude, aeAmplitude)
     aeOrbitPath.rotation.set(0,0, animTilt)
 }
+
+
 
 const sunMesh = new THREE.Mesh(
     new THREE.SphereGeometry(1, 32, 32), 
@@ -440,6 +443,7 @@ window.addEventListener("click", () => {
         }
     }
 })
+
 const clickSun = () =>{
     console.log("Click Sun")
 }
@@ -448,15 +452,22 @@ const clickSun = () =>{
 //     console.log("Click sun")
 // }
 function clickContacts(){
-    console.log("Clicked Contacts")
+    document.getElementById("contactDiv").innerHTML = "contact";
+    document.getElementById("contactDiv").style.visibility = "visible";
+    camera.lookAt(THREE.Vector3.lerp(89, 90, 100, 1))
+    
 }
 
 function clickPhotography(){
     console.log("clicked photography")
+    document.getElementById("photographyDiv").style.visibility = "visible";
+
 }
 
 function clickAnimation(){
     console.log("clicked animation")
+    document.getElementById("animationDiv").style.visibility = "visible"
+    camera.lookAt(animOrbit.position.x, animOrbit.position.y, animOrbit.position.z)
 }
 // Camera
 const camera = new THREE.PerspectiveCamera(45, sizes.width / sizes.height) 
@@ -513,7 +524,7 @@ const tick = () =>{
     
     //animOrbit
     animOrbit.position.x = animOrbitAmplitude * Math.sin((elapsedTime * animSpeed) + animOffset)
-
+    //animOrbit.position.y = animOrbitAmplitude * Math.sin((animTilt) * Math.sin((elapsedTime * animSpeed)))
     animOrbit.position.z = animOrbitAmplitude * Math.cos((elapsedTime * animSpeed) + animOffset)
 
     // contanct Orbits

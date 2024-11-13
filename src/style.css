@@ -9,6 +9,8 @@ body{
     outline: none;
 }
 
-.whiteDiv{
+.planetDiv{
     color: white;
+    visibility: hidden;
 }
+
