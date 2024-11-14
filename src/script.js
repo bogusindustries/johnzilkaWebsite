@@ -2,14 +2,28 @@ import * as THREE from "three"
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js"
 import { FlyControls } from "three/examples/jsm/controls/FlyControls.js"
 import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js"
+import { CubeTextureLoader } from "three"
+import gsap from "gsap"
 
 const loadingManager = new THREE.LoadingManager()
 const textureLoader = new THREE.TextureLoader(loadingManager)
 const modelLoader = new FBXLoader(loadingManager)
+const cubeTextureLoader = new THREE.CubeTextureLoader(loadingManager)
+
+const envMapTex = cubeTextureLoader.load([
+    "./planetMaps/Env_MilkyWay/px.png",
+    "./planetMaps/Env_MilkyWay/nx.png",
+    "./planetMaps/Env_MilkyWay/py.png",
+    "./planetMaps/Env_MilkyWay/ny.png",
+    "./planetMaps/Env_MilkyWay/pz.png",
+    "./planetMaps/Env_MilkyWay/nz.png",
+
+])
 
 //create a Three.js Scene 
 const scene = new THREE.Scene() 
-
+scene.background = envMapTex
+scene.backgroundRotation.y = Math.PI * 0.65
 //materials
 const basicMat = new THREE.MeshBasicMaterial({
     color: 0xffffff,
@@ -28,7 +42,7 @@ const sunMat = new THREE.MeshPhysicalMaterial({
 })
 
 const geometry = new THREE.BoxGeometry(1, 1, 1) 
-const material = new THREE.MeshBasicMaterial({
+const material = new THREE.MeshStandardMaterial({
     color: 0xffffff,
     //roughness: 0.5,
 }) 
@@ -235,8 +249,6 @@ function setAnimOrbits(){
     aeOrbitPath.rotation.set(0,0, animTilt)
 }
 
-
-
 const sunMesh = new THREE.Mesh(
     new THREE.SphereGeometry(1, 32, 32), 
     sunMat
@@ -427,16 +439,17 @@ window.addEventListener("click", () => {
     if (currentIntersect){
         switch(currentIntersect.object){
             case sunMesh:
-                clickSun()
+                changeCamPivot(sunMesh)
                 break
             case contactMesh:
-                clickContacts()
+                changeCamPivot(contactMesh)
                 break
             case cameraMesh:
-                clickPhotography()
+                //clickPhotography(cameraMesh)
+                changeCamPivot(cameraMesh)
                 break
             case animMesh:
-                clickAnimation()
+                changeCamPivot(animMesh)
                 break
             default:
                 break
@@ -444,37 +457,89 @@ window.addEventListener("click", () => {
     }
 })
 
-const clickSun = () =>{
+//Points camera at clickable object
+function changeCamPivot(targetObject){
+    const targetPosition = targetObject.position
+    gsap.to(orbitControls.target,{
+        x: targetPosition.x,
+        y: targetPosition.y,
+        z: targetPosition.z,
+        duration: 3,
+        ease: "power2.inOut",
+        onUpdate: function(){
+            orbitControls.update()
+        }
+    })
+    switch(targetObject){
+        case sunMesh:
+            clickSun(targetObject)
+            break
+        case contactMesh:
+            clickContacts(targetObject)
+            break
+        case cameraMesh:
+            clickPhotography(targetObject)
+            break
+        case animMesh:
+            clickAnimation(targetObject)
+            break
+        default:
+            break
+    }
+}
+
+function clickSun(targetObject){
     console.log("Click Sun")
+    gsap.to(camera.position,{
+        x: targetObject.position.x,
+        y: targetObject.position.y + 3,
+        z: targetObject.position.z + 10,
+        duration : 4,
+        ease: "power2.inOut",
+    })
 }
 
-// function clickSun(){
-//     console.log("Click sun")
-// }
-function clickContacts(){
-    document.getElementById("contactDiv").innerHTML = "contact";
-    document.getElementById("contactDiv").style.visibility = "visible";
-    camera.lookAt(THREE.Vector3.lerp(89, 90, 100, 1))
-    
+function clickContacts(targetObject){
+    document.getElementById("contactDiv").innerHTML = "contact"
+    document.getElementById("contactDiv").style.visibility = "visible"
+    gsap.to(camera.position,{
+        x: targetObject.position.x,
+        y: targetObject.position.y + 3,
+        z: targetObject.position.z + 10,
+        duration : 4,
+        ease: "power2.inOut",
+    })
 }
 
-function clickPhotography(){
+function clickPhotography(targetObject){
     console.log("clicked photography")
-    document.getElementById("photographyDiv").style.visibility = "visible";
-
+    document.getElementById("photographyDiv").style.visibility = "visible"
+    gsap.to(camera.position,{
+        x: targetObject.position.x,
+        y: targetObject.position.y + 3,
+        z: targetObject.position.z + 20,
+        duration : 4,
+        ease: "power2.inOut",
+    })
 }
 
-function clickAnimation(){
+function clickAnimation(targetObject){
     console.log("clicked animation")
     document.getElementById("animationDiv").style.visibility = "visible"
-    camera.lookAt(animOrbit.position.x, animOrbit.position.y, animOrbit.position.z)
+    gsap.to(camera.position,{
+        x: targetObject.position.x,
+        y: targetObject.position.y + 3,
+        z: targetObject.position.z + 10,
+        duration : 4,
+        ease: "power2.inOut",
+    })
 }
 // Camera
 const camera = new THREE.PerspectiveCamera(45, sizes.width / sizes.height) 
 
 camera.position.z = 150
 camera.position.y = 20
-camera.position.x = -3
+camera.position.x = 0
 camera.lookAt(0,0,0)
 scene.add(camera) 
 
