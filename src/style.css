@@ -3,14 +3,17 @@ body{
 }
 
 .webgl{
-    position: fixed;
+    position: absolute;
     top: 0;
     left: 0;
     outline: none;
+    z-index:1;
 }
 
 .planetDiv{
+    position: absolute;
     color: white;
     visibility: hidden;
+    z-index: 2;
 }
 

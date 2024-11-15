@@ -69,8 +69,8 @@ scene.add(contactOrbit)
 const contactAngle = 10
 const contactRadians = contactAngle * (Math.PI/180)
 const contactOrbitAmplitude = 25
-const contactOrbitSpeed = .05
-const contactOrbitOffset = Math.PI * 1.5
+const contactOrbitSpeed = .005
+const contactOrbitOffset = Math.PI * .75
 
 const contactMesh = new THREE.Mesh(
     new THREE.SphereGeometry(1, 16, 16), 
@@ -109,11 +109,11 @@ const linkedInGroup = new THREE.Group()
 let photoOrbitPath
 const photographyOrbit = new THREE.Group()
 scene.add(photographyOrbit)
-const photoAngle = 23.5
+const photoAngle = -23.5
 const photoRadians = photoAngle * (Math.PI / 180)
 const photoAmplitude = 70
-const photoSpeed = .02
-const photoOffset = Math.PI * 0.6
+const photoSpeed = .002
+const photoOffset = Math.PI * 1.25
 
 let petOrbitPath
 const petAmplitude = 9
@@ -144,18 +144,18 @@ const landscapeOffset = Math.PI * 1.4
 let animOrbitPath
 const animOrbit = new THREE.Group()
 scene.add(animOrbit)
-const animTilt = -12 * (Math.PI / 180)
+const animTilt = 20 * (Math.PI / 180)
 const animOrbitAmplitude = 100
-const animSpeed = .005
-const animOffset = Math.PI * 1.85
+const animSpeed = .0005
+const animOffset = Math.PI * .05
 
 let mayaOrbitPath
-const mayaAmplitude = 2
+const mayaAmplitude = 6
 const mayaSpeed = 0.1
 const mayaOffset = 0
 
 let aeOrbitPath
-const aeAmplitude = 4
+const aeAmplitude = 15
 const aeSpeed = 0.1
 const aeOffset = 0
 
@@ -271,6 +271,24 @@ const animMesh = new THREE.Mesh(
 animMesh.castShadow = true
 animMesh.receiveShadow = true
 scene.add(animMesh)
+
+const animMoonA = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 10, 10),
+    material
+)
+
+animMoonA.castShadow = true
+animMoonA.receiveShadow = true
+scene.add(animMoonA)
+
+const animMoonB = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 10, 10),
+    material
+)
+
+animMoonB.castShadow = true
+animMoonB.receiveShadow = true
+scene.add(animMoonB)
 
 modelLoader.load(
     "./models/Social_Media_Icons_V2.fbx",
@@ -439,23 +457,64 @@ window.addEventListener("click", () => {
     if (currentIntersect){
         switch(currentIntersect.object){
             case sunMesh:
-                changeCamPivot(sunMesh)
+                clickSun(sunMesh)
                 break
             case contactMesh:
-                changeCamPivot(contactMesh)
+                //changeCamPivot(contactMesh)
+                clickContacts(contactMesh)
                 break
             case cameraMesh:
                 //clickPhotography(cameraMesh)
-                changeCamPivot(cameraMesh)
+                clickPhotography(cameraMesh)
+                //click
                 break
             case animMesh:
-                changeCamPivot(animMesh)
+                //changeCamPivot(animMesh)
+                clickAnimation(animMesh)
                 break
             default:
                 break
         }
     }
 })
+
+function hideAllSections() {
+    const sections = ["sunDiv", "contactDiv", "photographyDiv", "animationDiv"]
+    sections.forEach(sectionId => {
+        document.getElementById(sectionId).style.visibility = "hidden"
+    })
+    // for(const each in sections){
+    //     document.getElementById(each).style.visibility = "hidden"
+    // }
+}
+
+function clickSection(sectionId, targetObject, offsetY, offsetZ) {
+    hideAllSections() // Hide all sections before showing the target one
+
+    // Set section visibility
+    document.getElementById(sectionId).style.visibility = "visible"
+
+    // Animate camera position with GSAP
+    gsap.to(camera.position, {
+        x: targetObject.position.x,
+        y: targetObject.position.y + offsetY,
+        z: targetObject.position.z + offsetZ,
+        duration: 4,
+        ease: "power2.inOut",
+    })
+    //const targetPosition = targetObject.position
+    gsap.to(orbitControls.target,{
+        x: targetObject.position.x,
+        y: targetObject.position.y,
+        z: targetObject.position.z,
+        duration: 3,
+        ease: "power2.inOut",
+        onUpdate: function(){
+            orbitControls.update()
+        }
+    })
+}
+
 
 //Points camera at clickable object
 function changeCamPivot(targetObject){
@@ -490,55 +549,59 @@ function changeCamPivot(targetObject){
 
 function clickSun(targetObject){
     console.log("Click Sun")
-    gsap.to(camera.position,{
-        x: targetObject.position.x,
-        y: targetObject.position.y + 3,
-        z: targetObject.position.z + 10,
-        duration : 4,
-        ease: "power2.inOut",
-    })
+    // gsap.to(camera.position,{
+    //     x: targetObject.position.x,
+    //     y: targetObject.position.y + 3,
+    //     z: targetObject.position.z + 10,
+    //     duration : 4,
+    //     ease: "power2.inOut",
+    // })
+    clickSection("sunDiv", targetObject, 3, 10)
 }
 
 function clickContacts(targetObject){
-    document.getElementById("contactDiv").innerHTML = "contact"
-    document.getElementById("contactDiv").style.visibility = "visible"
-    gsap.to(camera.position,{
-        x: targetObject.position.x,
-        y: targetObject.position.y + 3,
-        z: targetObject.position.z + 10,
-        duration : 4,
-        ease: "power2.inOut",
-    })
+    // document.getElementById("contactDiv").innerHTML = "contact"
+    // document.getElementById("contactDiv").style.visibility = "visible"
+    // gsap.to(camera.position,{
+    //     x: targetObject.position.x,
+    //     y: targetObject.position.y + 3,
+    //     z: targetObject.position.z + 10,
+    //     duration : 4,
+    //     ease: "power2.inOut",
+    // })
+    clickSection("contactDiv", targetObject, 3, 10)
 }
 
 function clickPhotography(targetObject){
     console.log("clicked photography")
-    document.getElementById("photographyDiv").style.visibility = "visible"
-    gsap.to(camera.position,{
-        x: targetObject.position.x,
-        y: targetObject.position.y + 3,
-        z: targetObject.position.z + 20,
-        duration : 4,
-        ease: "power2.inOut",
-    })
+    // document.getElementById("photographyDiv").style.visibility = "visible"
+    // gsap.to(camera.position,{
+    //     x: targetObject.position.x,
+    //     y: targetObject.position.y + 6,
+    //     z: targetObject.position.z + 40,
+    //     duration : 4,
+    //     ease: "power2.inOut",
+    // })
+    clickSection("photographyDiv", targetObject, 6, 40)
 }
 
 function clickAnimation(targetObject){
     console.log("clicked animation")
-    document.getElementById("animationDiv").style.visibility = "visible"
-    gsap.to(camera.position,{
-        x: targetObject.position.x,
-        y: targetObject.position.y + 3,
-        z: targetObject.position.z + 10,
-        duration : 4,
-        ease: "power2.inOut",
-    })
+    // document.getElementById("animationDiv").style.visibility = "visible"
+    // gsap.to(camera.position,{
+    //     x: targetObject.position.x,
+    //     y: targetObject.position.y + 3,
+    //     z: targetObject.position.z - 20,
+    //     duration : 4,
+    //     ease: "power2.inOut",
+    // })
+    clickSection("animationDiv", targetObject, 3, -20)
 }
 // Camera
 const camera = new THREE.PerspectiveCamera(45, sizes.width / sizes.height) 
 
-camera.position.z = 150
-camera.position.y = 20
+camera.position.z = 140
+camera.position.y = 10
 camera.position.x = 0
 camera.lookAt(0,0,0)
 scene.add(camera) 
@@ -711,6 +774,16 @@ const tick = () =>{
     animMesh.position.y = animOrbit.position.y
     animMesh.position.z = animOrbit.position.z
 
+    const animMoonAOrbitRadius = (Math.sin(animTilt) * mayaAmplitude) / (Math.tan(animTilt))
+    animMoonA.position.x = animOrbit.position.x + (animMoonAOrbitRadius * Math.sin((elapsedTime * mayaSpeed) + mayaOffset))
+    animMoonA.position.z = animOrbit.position.z + (mayaAmplitude * Math.cos((elapsedTime * mayaSpeed) + mayaOffset))
+    animMoonA.position.y = animOrbit.position.y + (mayaAmplitude * Math.sin(animTilt) * Math.sin((elapsedTime * mayaSpeed) + mayaOffset))
+
+    const animMoonBOrbitRadius = (Math.sin(animTilt) * aeAmplitude) / (Math.tan(animTilt))
+    animMoonB.position.x = animOrbit.position.x + (animMoonBOrbitRadius * Math.sin((elapsedTime * aeSpeed) + aeOffset))
+    animMoonB.position.z = animOrbit.position.z + (aeAmplitude * Math.cos((elapsedTime * aeSpeed) + aeOffset))
+    animMoonB.position.y = animOrbit.position.y + (aeAmplitude * Math.sin(animTilt) * Math.sin((elapsedTime * aeSpeed) + aeOffset))
+    
     if(mayaOrbitPath){
         mayaOrbitPath.position.x = animOrbit.position.x
         mayaOrbitPath.position.y = animOrbit.position.y
