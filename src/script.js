@@ -460,16 +460,12 @@ window.addEventListener("click", () => {
                 clickSun(sunMesh)
                 break
             case contactMesh:
-                //changeCamPivot(contactMesh)
                 clickContacts(contactMesh)
                 break
             case cameraMesh:
-                //clickPhotography(cameraMesh)
                 clickPhotography(cameraMesh)
-                //click
                 break
             case animMesh:
-                //changeCamPivot(animMesh)
                 clickAnimation(animMesh)
                 break
             default:
@@ -483,9 +479,6 @@ function hideAllSections() {
     sections.forEach(sectionId => {
         document.getElementById(sectionId).style.visibility = "hidden"
     })
-    // for(const each in sections){
-    //     document.getElementById(each).style.visibility = "hidden"
-    // }
 }
 
 function clickSection(sectionId, targetObject, offsetY, offsetZ) {
@@ -502,7 +495,7 @@ function clickSection(sectionId, targetObject, offsetY, offsetZ) {
         duration: 4,
         ease: "power2.inOut",
     })
-    //const targetPosition = targetObject.position
+    
     gsap.to(orbitControls.target,{
         x: targetObject.position.x,
         y: targetObject.position.y,
@@ -515,86 +508,22 @@ function clickSection(sectionId, targetObject, offsetY, offsetZ) {
     })
 }
 
-
-//Points camera at clickable object
-function changeCamPivot(targetObject){
-    const targetPosition = targetObject.position
-    gsap.to(orbitControls.target,{
-        x: targetPosition.x,
-        y: targetPosition.y,
-        z: targetPosition.z,
-        duration: 3,
-        ease: "power2.inOut",
-        onUpdate: function(){
-            orbitControls.update()
-        }
-    })
-    switch(targetObject){
-        case sunMesh:
-            clickSun(targetObject)
-            break
-        case contactMesh:
-            clickContacts(targetObject)
-            break
-        case cameraMesh:
-            clickPhotography(targetObject)
-            break
-        case animMesh:
-            clickAnimation(targetObject)
-            break
-        default:
-            break
-    }
-}
-
 function clickSun(targetObject){
     console.log("Click Sun")
-    // gsap.to(camera.position,{
-    //     x: targetObject.position.x,
-    //     y: targetObject.position.y + 3,
-    //     z: targetObject.position.z + 10,
-    //     duration : 4,
-    //     ease: "power2.inOut",
-    // })
     clickSection("sunDiv", targetObject, 3, 10)
 }
 
 function clickContacts(targetObject){
-    // document.getElementById("contactDiv").innerHTML = "contact"
-    // document.getElementById("contactDiv").style.visibility = "visible"
-    // gsap.to(camera.position,{
-    //     x: targetObject.position.x,
-    //     y: targetObject.position.y + 3,
-    //     z: targetObject.position.z + 10,
-    //     duration : 4,
-    //     ease: "power2.inOut",
-    // })
     clickSection("contactDiv", targetObject, 3, 10)
 }
 
 function clickPhotography(targetObject){
     console.log("clicked photography")
-    // document.getElementById("photographyDiv").style.visibility = "visible"
-    // gsap.to(camera.position,{
-    //     x: targetObject.position.x,
-    //     y: targetObject.position.y + 6,
-    //     z: targetObject.position.z + 40,
-    //     duration : 4,
-    //     ease: "power2.inOut",
-    // })
     clickSection("photographyDiv", targetObject, 6, 40)
 }
 
 function clickAnimation(targetObject){
     console.log("clicked animation")
-    // document.getElementById("animationDiv").style.visibility = "visible"
-    // gsap.to(camera.position,{
-    //     x: targetObject.position.x,
-    //     y: targetObject.position.y + 3,
-    //     z: targetObject.position.z - 20,
-    //     duration : 4,
-    //     ease: "power2.inOut",
-    // })
     clickSection("animationDiv", targetObject, 3, -20)
 }
 // Camera
@@ -605,7 +534,6 @@ camera.position.y = 10
 camera.position.x = 0
 camera.lookAt(0,0,0)
 scene.add(camera) 
-
 
 //renderer 
 //get canvas DOM 
