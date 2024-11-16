@@ -69,7 +69,7 @@ scene.add(contactOrbit)
 const contactAngle = 10
 const contactRadians = contactAngle * (Math.PI/180)
 const contactOrbitAmplitude = 25
-const contactOrbitSpeed = .005
+const contactOrbitSpeed = 0
 const contactOrbitOffset = Math.PI * .75
 
 const contactMesh = new THREE.Mesh(
@@ -96,13 +96,13 @@ const youtubeGroup = new THREE.Group()
 let instaOrbitPath
 const instaAmplitude = 12
 const instaSpeed = .1
-const instaOffset = 0
+const instaOffset = Math.PI * 0.25
 const instaGroup = new THREE.Group()
 
 let linkedInOrbitPath
 const linkedInAmplitude = 15
 const linkedInSpeed = .1
-const linkedInOffset = 0
+const linkedInOffset = Math.PI * 1.25
 const linkedInGroup = new THREE.Group()
 
 // photography planet
@@ -453,6 +453,7 @@ window.addEventListener("mousemove", (e) =>{
     mouse.y = -(e.clientY / sizes.height) * 2 + 1
 })
 
+// Handles object clicking
 window.addEventListener("click", () => {
     if (currentIntersect){
         switch(currentIntersect.object){
@@ -514,7 +515,7 @@ function clickSun(targetObject){
 }
 
 function clickContacts(targetObject){
-    clickSection("contactDiv", targetObject, 3, 10)
+    clickSection("contactDiv", targetObject, 3, 25)
 }
 
 function clickPhotography(targetObject){

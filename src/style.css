@@ -2,6 +2,28 @@ body{
     background-color: black;
 }
 
+ul{
+    list-style-type: none;
+}
+
+li{
+    float: left;
+}
+
+li a{
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 16px;
+    text-decoration: none;
+}
+
+.header{
+    position: absolute;
+    color: white;
+    z-index: 2;
+}
+
 .webgl{
     position: absolute;
     top: 0;
