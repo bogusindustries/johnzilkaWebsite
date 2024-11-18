@@ -11,12 +11,12 @@ const modelLoader = new FBXLoader(loadingManager)
 const cubeTextureLoader = new THREE.CubeTextureLoader(loadingManager)
 
 const envMapTex = cubeTextureLoader.load([
-    "./planetMaps/Env_MilkyWay/px.png",
-    "./planetMaps/Env_MilkyWay/nx.png",
-    "./planetMaps/Env_MilkyWay/py.png",
-    "./planetMaps/Env_MilkyWay/ny.png",
-    "./planetMaps/Env_MilkyWay/pz.png",
-    "./planetMaps/Env_MilkyWay/nz.png",
+    "./planetMaps/Env_Stars/px.png",
+    "./planetMaps/Env_Stars/nx.png",
+    "./planetMaps/Env_Stars/py.png",
+    "./planetMaps/Env_Stars/ny.png",
+    "./planetMaps/Env_Stars/pz.png",
+    "./planetMaps/Env_Stars/nz.png",
 
 ])
 
@@ -112,7 +112,7 @@ scene.add(photographyOrbit)
 const photoAngle = -23.5
 const photoRadians = photoAngle * (Math.PI / 180)
 const photoAmplitude = 70
-const photoSpeed = .002
+const photoSpeed = 0
 const photoOffset = Math.PI * 1.25
 
 let petOrbitPath
@@ -424,6 +424,9 @@ PointLight.shadow.mapSize.height = 2048
 PointLight.position.set(0 ,0, 0)
 scene.add(PointLight)
 
+const ambientLight = new THREE.AmbientLight(0xffffff, .02)
+scene.add(ambientLight)
+
 const raycaster = new THREE.Raycaster()
 
 //Camera 
@@ -453,12 +456,12 @@ window.addEventListener("mousemove", (e) =>{
     mouse.y = -(e.clientY / sizes.height) * 2 + 1
 })
 
-// Handles object clicking
+// Handles 3D object clicking
 window.addEventListener("click", () => {
     if (currentIntersect){
         switch(currentIntersect.object){
             case sunMesh:
-                clickSun(sunMesh)
+                clickAbout(sunMesh)
                 break
             case contactMesh:
                 clickContacts(contactMesh)
@@ -476,29 +479,42 @@ window.addEventListener("click", () => {
 })
 
 function hideAllSections() {
-    const sections = ["sunDiv", "contactDiv", "photographyDiv", "animationDiv"]
+    const sections = ["aboutDiv", "contactDiv", "photographyDiv", "animationDiv"]
     sections.forEach(sectionId => {
-        document.getElementById(sectionId).style.visibility = "hidden"
+        //document.getElementById(sectionId).style.animation="fadeOut 1s ease 0s 1 forwards";
+        //document.getElementById(sectionId).style.visibility = "hidden";
+        const element = document.getElementById(sectionId)
+        element.style.animation="fadeOut 1s ease 0s 1 forwards"
+        element.addEventListener("animationend", function(event){
+            if(event.animationName ==="fadeOut"){
+                element.style.visibility="hidden"
+            }
+        }, {once: true})
     })
 }
 
-function clickSection(sectionId, targetObject, offsetY, offsetZ) {
+function clickSection(sectionId, targetObject, posOffsetX, posOffsetY, posOffsetZ, rotOffsetY) {
     hideAllSections() // Hide all sections before showing the target one
 
+
     // Set section visibility
-    document.getElementById(sectionId).style.visibility = "visible"
+    //document.getElementById(sectionId).style.visibility = "visible"
 
     // Animate camera position with GSAP
     gsap.to(camera.position, {
-        x: targetObject.position.x,
-        y: targetObject.position.y + offsetY,
-        z: targetObject.position.z + offsetZ,
+        x: targetObject.position.x + posOffsetX,
+        y: targetObject.position.y + posOffsetY,
+        z: targetObject.position.z + posOffsetZ,
         duration: 4,
         ease: "power2.inOut",
+        onComplete: function(){
+            document.getElementById(sectionId).style.visibility = "visible"
+            document.getElementById(sectionId).style.animation="fadeIn 1s ease 0s 1 forwards"
+        }
     })
     
     gsap.to(orbitControls.target,{
-        x: targetObject.position.x,
+        x: targetObject.position.x + rotOffsetY,
         y: targetObject.position.y,
         z: targetObject.position.z,
         duration: 3,
@@ -509,24 +525,50 @@ function clickSection(sectionId, targetObject, offsetY, offsetZ) {
     })
 }
 
-function clickSun(targetObject){
+function clickAbout(targetObject){
     console.log("Click Sun")
-    clickSection("sunDiv", targetObject, 3, 10)
+    clickSection("aboutDiv", targetObject, 3, 3, 10, 0)
 }
 
 function clickContacts(targetObject){
-    clickSection("contactDiv", targetObject, 3, 25)
+    clickSection("contactDiv", targetObject, 0, 3, 25, -3)
 }
 
 function clickPhotography(targetObject){
     console.log("clicked photography")
-    clickSection("photographyDiv", targetObject, 6, 40)
+    clickSection("photographyDiv", targetObject, 0, 6, 40, -10)
 }
 
 function clickAnimation(targetObject){
     console.log("clicked animation")
-    clickSection("animationDiv", targetObject, 3, -20)
+    clickSection("animationDiv", targetObject, -20, 3, 30, -8)
 }
+
+//HTML button functions
+document.getElementById("aboutButton").addEventListener("click", function(){
+    clickAbout(sunMesh)
+})
+
+document.getElementById("animationButton").addEventListener("click", function(){
+    clickAnimation(animMesh)
+})
+
+document.getElementById("photographyButton").addEventListener("click", function(){
+    clickPhotography(cameraMesh)
+})
+
+document.getElementById("contactButton").addEventListener("click", function(){
+    clickContacts(contactMesh)
+})
+
+document.getElementById("petPhotographyButton").addEventListener("click", function(){
+    window.location.href="/pet-photography.html"
+})
+
+document.getElementById("portraitPhotographyButton").addEventListener("click", function(){
+    window.location.href="/portrait-photography.html"
+})
+
 // Camera
 const camera = new THREE.PerspectiveCamera(45, sizes.width / sizes.height) 
 

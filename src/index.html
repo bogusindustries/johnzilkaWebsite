@@ -10,33 +10,68 @@
     <canvas class="webgl"></canvas>
     <div class="header">
         <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#home">Animation</a></li>
-            <li><a href="#home">Photography</a></li>
-            <li><a href="#home">Contact</a></li>
-            <li><a href="#home">About</a></li>
+            <li><button id="homeButton">Home</button></li>
+            <li><button id="animationButton">Animation</button></li>
+            <li><button id="photographyButton">Photography</button></li>
+            <li><button id="contactButton">Contact</button></li>
+            <li><button id="aboutButton">About</button></li>
         </ul>
     </div>
-    <div class="planetDiv" id="sunDiv">
-        Sun
+    <div class="planetDiv" id="aboutDiv">
+        <div class="planetTitleDiv">
+            <span>About</span>
+        </div>
+        <div class="planetVerticalButtonsDiv">
+            <ul>
+                <li><button>Bio</button></li>
+                <li><button>Education</button></li>
+                <li><button>Resume</button></li>
+            </ul>
+        </div>
+        <div class="planetHorizontalButtonsDiv">
+            <ul>
+                <li><button>Switch Planet</button></li>
+                <li><button>Idunno</button></li>
+                <li><button>Back</button></li>
+            </ul>
+        </div>
     </div>
     <div class="planetDiv" id="contactDiv">
-        contact
-        <p>
-            <a href="https://www.youtube.com/bogusindustries">YouTube</a>
-        </p>
-        <p>
-            <a href="https://www.instagram.com/">Instagram</a>
-        </p>
-        <p>
-            <a href="https://www.linkedin.com">Linked in</a>
-        </p>
+        <div class="planetTitleDiv">
+            <span>Contact</span>
+        </div>
+        <div class="planetVerticalButtonsDiv">
+            <ul>
+                <li><button>YouTube</button></li>
+                <li><button>Instagram</button></li>
+                <li><button>Linkedin</button></li>
+            </ul>
+        </div>
+        <button class="rightSideButton">x</button>
     </div>
     <div class="planetDiv" id="animationDiv">
         animation
+        <button class="rightSideButton">x</button>
     </div>
     <div class="planetDiv" id="photographyDiv">
-        photography
+        <div class="planetTitleDiv">
+            <span>Photography</span>
+        </div>
+        <div class="planetVerticalButtonsDiv">
+            <ul>
+                <li><button id="petPhotographyButton">Pets</button></li>
+                <li><button id="portraitPhotographyButton">Portraits</button></li>
+                <li><button>Products</button></li>
+            </ul>
+        </div>
+        <div class="planetHorizontalButtonsDiv">
+            <ul>
+                <li><button>Switch Planet</button></li>
+                <li><button>Idunno</button></li>
+                <li><button>Back</button></li>
+            </ul>
+        </div>
+        <button class="rightSideButton">x</button>
     </div>
     
     <script type="module" src="./script.js"></script>
