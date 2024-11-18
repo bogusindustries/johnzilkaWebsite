@@ -5,10 +5,31 @@ import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js"
 import { CubeTextureLoader } from "three"
 import gsap from "gsap"
 
-const loadingManager = new THREE.LoadingManager()
+const loadingManager = new THREE.LoadingManager(
+    () =>{
+        gsap.to(overlayMat.uniforms.uAlpha,{
+            duration: 5, 
+            value: 0,
+            onComplete: function(){
+                document.getElementById("instructions").style.visibility = "visible"
+                document.getElementById("instructions").style.animation="opacityFadeIn 1s ease 0s 1 forwards"
+            }
+        })
+    },
+    () =>{
+
+    },
+    (e) =>{
+        console.log(e)
+    }
+)
 const textureLoader = new THREE.TextureLoader(loadingManager)
 const modelLoader = new FBXLoader(loadingManager)
 const cubeTextureLoader = new THREE.CubeTextureLoader(loadingManager)
+
+
+
+
 
 const envMapTex = cubeTextureLoader.load([
     "./planetMaps/Env_Stars/px.png",
@@ -24,6 +45,29 @@ const envMapTex = cubeTextureLoader.load([
 const scene = new THREE.Scene() 
 scene.background = envMapTex
 scene.backgroundRotation.y = Math.PI * 0.65
+
+// Loading screen
+const overlayMat = new THREE.ShaderMaterial({
+    transparent: true,
+    uniforms:{
+        uAlpha: {value: 1}
+    },
+    vertexShader:`
+        void main(){
+            gl_Position = vec4(position, 1.0);
+        }
+    `,
+    fragmentShader:`
+        uniform float uAlpha;
+        void main(){
+            gl_FragColor = vec4(0.0, 0.0, 0.0, uAlpha);
+        }
+    `
+})
+const overlayGeo = new THREE.PlaneGeometry(2,2,1,1)
+const overlayMesh = new THREE.Mesh(overlayGeo, overlayMat)
+scene.add(overlayMesh)
+
 //materials
 const basicMat = new THREE.MeshBasicMaterial({
     color: 0xffffff,
@@ -424,7 +468,7 @@ PointLight.shadow.mapSize.height = 2048
 PointLight.position.set(0 ,0, 0)
 scene.add(PointLight)
 
-const ambientLight = new THREE.AmbientLight(0xffffff, .02)
+const ambientLight = new THREE.AmbientLight(0xffffff, .01)
 scene.add(ambientLight)
 
 const raycaster = new THREE.Raycaster()
@@ -505,7 +549,7 @@ function clickSection(sectionId, targetObject, posOffsetX, posOffsetY, posOffset
         x: targetObject.position.x + posOffsetX,
         y: targetObject.position.y + posOffsetY,
         z: targetObject.position.z + posOffsetZ,
-        duration: 4,
+        duration: 5,
         ease: "power2.inOut",
         onComplete: function(){
             document.getElementById(sectionId).style.visibility = "visible"
@@ -517,7 +561,7 @@ function clickSection(sectionId, targetObject, posOffsetX, posOffsetY, posOffset
         x: targetObject.position.x + rotOffsetY,
         y: targetObject.position.y,
         z: targetObject.position.z,
-        duration: 3,
+        duration: 4,
         ease: "power2.inOut",
         onUpdate: function(){
             orbitControls.update()
@@ -567,6 +611,14 @@ document.getElementById("petPhotographyButton").addEventListener("click", functi
 
 document.getElementById("portraitPhotographyButton").addEventListener("click", function(){
     window.location.href="/portrait-photography.html"
+})
+
+const closeButtons = document.querySelectorAll(".rightSideButton")
+closeButtons.forEach(button =>{
+    button.addEventListener("click", function(){
+        console.log("close Button clicked")
+        hideAllSections()
+    })
 })
 
 // Camera
