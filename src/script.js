@@ -112,7 +112,7 @@ const contactOrbit = new THREE.Group()
 scene.add(contactOrbit)
 const contactAngle = 10
 const contactRadians = contactAngle * (Math.PI/180)
-const contactOrbitAmplitude = 25
+const contactOrbitAmplitude = 30
 const contactOrbitSpeed = 0
 const contactOrbitOffset = Math.PI * .75
 
@@ -128,23 +128,23 @@ scene.add(contactMesh)
 let emailOrbitPath
 const emailAmplitude = 6
 const emailSpeed = .1
-const emailOffset = 0
+const emailOffset = Math.PI
 const emailGroup = new THREE.Group()
 
 let youtubeOrbitPath
-const youtubeAmplitude = 8
+const youtubeAmplitude = 10
 const youtubeSpeed = .1
 const youtubeOffset = 0
 const youtubeGroup = new THREE.Group()
 
 let instaOrbitPath
-const instaAmplitude = 12
+const instaAmplitude = 15
 const instaSpeed = .1
 const instaOffset = Math.PI * 0.25
 const instaGroup = new THREE.Group()
 
 let linkedInOrbitPath
-const linkedInAmplitude = 15
+const linkedInAmplitude = 19
 const linkedInSpeed = .1
 const linkedInOffset = Math.PI * 1.25
 const linkedInGroup = new THREE.Group()
@@ -335,38 +335,66 @@ animMoonB.receiveShadow = true
 scene.add(animMoonB)
 
 modelLoader.load(
-    "./models/Social_Media_Icons_V2.fbx",
+    "./models/Social_Media_Icons_v02.fbx",
     (fbx) =>{
         console.log(fbx)
         fbx.traverse((child)=>{
             if(child instanceof THREE.Mesh){
                 let geo = child.geometry
+                console.log(child.name)
                 //let mat = basicMat
                 //const mesh
-                if(child.name == "YT"){
+                if(child.name == "YT_Outside_Geo"){
+                // if(child.name == "YT"){
                     let mesh = new THREE.Mesh(geo, redMat)
                     mesh.castShadow = true
                     mesh.receiveShadow = true
                     youtubeGroup.add(mesh)
                 }
-                if(child.name == "Cube001"){
-                    let mesh = new THREE.Mesh(geo,basicMat)
-                    mesh.castShadow = true
-                    mesh.receiveShadow = true
-                    youtubeGroup.add(mesh)
+                if(child.name == "YT_Inside_Geo"){
+                // if(child.name == "Cube001"){
+                     let mesh = new THREE.Mesh(geo,basicMat)
+                     mesh.castShadow = true
+                     mesh.receiveShadow = true
+                     youtubeGroup.add(mesh)
                 }
-
-                if(child.name == "IG002"){
+                if(child.name == "IG_Inside_Geo"){
+                // if(child.name == "IG002"){
                     let mesh = new THREE.Mesh(geo, basicMat)
                     mesh.castShadow = true
                     mesh.receiveShadow = true
                     instaGroup.add(mesh)
                 }
-                if(child.name =="IG"){
+                if(child.name == "IG_Outside_Geo"){
+                // if(child.name =="IG"){
                     let mesh = new THREE.Mesh(geo, redMat)
                     mesh.castShadow = true
                     mesh.receiveShadow = true
                     instaGroup.add(mesh)
+                }
+                if(child.name == "Linkedin_Inside_Geo"){
+                    let mesh = new THREE.Mesh(geo, basicMat)
+                    mesh.castShadow = true
+                    mesh.receiveShadow = true
+                    linkedInGroup.add(mesh)
+                }
+                if(child.name == "Linkedin_Outside_Geo"){
+                    let mesh = new THREE.Mesh(geo, redMat)
+                    mesh.castShadow = true
+                    mesh.receiveShadow = true
+                    linkedInGroup.add(mesh)
+                }
+                if(child.name == "Email_Outside_Geo"){
+                    let mesh = new THREE.Mesh(geo, redMat)
+                    mesh.castShadow = true
+                    mesh.receiveShadow = true
+                    emailGroup.add(mesh)
+                }
+                if(child.name == "Email_Inside_Geo"){
+                    let mesh = new THREE.Mesh(geo, basicMat)
+                    mesh.castShadow = true
+                    mesh.receiveShadow = true
+                    emailGroup.add(mesh)
                 }
                 //scene.add(mesh)
             }
@@ -376,27 +404,33 @@ modelLoader.load(
 youtubeGroup.scale.x = 0.5
 youtubeGroup.scale.y = 0.5
 youtubeGroup.scale.z = 0.5
-
-youtubeGroup.rotation.x = 90 * (Math.PI/180)
 youtubeGroup.rotation.order = "ZYX"
+youtubeGroup.rotation.z = contactRadians
 scene.add(youtubeGroup)
 
 instaGroup.scale.x = 0.5
 instaGroup.scale.y = 0.5
 instaGroup.scale.z = 0.5
 instaGroup.rotation.order = "ZYX"
-instaGroup.rotation.x = 90 * (Math.PI/180)
+//instaGroup.rotation.x = 90 * (Math.PI/180)
+instaGroup.rotation.z = contactRadians
 
 scene.add(instaGroup)
 
-const linkedInMesh = new THREE.Mesh(
-    new THREE.BoxGeometry(1, 1, 1), 
-    material
-)
-linkedInMesh.castShadow = true
-linkedInMesh.receiveShadow = true
-linkedInGroup.add(linkedInMesh)
+// const linkedInMesh = new THREE.Mesh(
+//     new THREE.BoxGeometry(1, 1, 1), 
+//     material
+// )
+// linkedInMesh.castShadow = true
+// linkedInMesh.receiveShadow = true
+// linkedInGroup.add(linkedInMesh)
+linkedInGroup.scale.set(0.25, 0.25, 0.25)
+linkedInGroup.rotation.z = contactRadians
 scene.add(linkedInGroup)
+
+emailGroup.scale.set(0.25, 0.25, 0.25)
+emailGroup.rotation.z = contactRadians
+scene.add(emailGroup)
 
 const dogColor = textureLoader.load("./textures/Labrador.jpg")
 let dogModel = new THREE.Mesh()
@@ -540,7 +574,6 @@ function hideAllSections() {
 function clickSection(sectionId, targetObject, posOffsetX, posOffsetY, posOffsetZ, rotOffsetY) {
     hideAllSections() // Hide all sections before showing the target one
 
-
     // Set section visibility
     //document.getElementById(sectionId).style.visibility = "visible"
 
@@ -575,7 +608,7 @@ function clickAbout(targetObject){
 }
 
 function clickContacts(targetObject){
-    clickSection("contactDiv", targetObject, 0, 3, 25, -3)
+    clickSection("contactDiv", targetObject, 0, 3, 35, -3)
 }
 
 function clickPhotography(targetObject){
@@ -697,7 +730,8 @@ const tick = () =>{
     
     const youtubeMoonRadius = (Math.sin(contactRadians) * youtubeAmplitude) / (Math.tan(contactRadians))
 
-    youtubeGroup.rotation.set(90 * (Math.PI/180), 90 * (Math.PI/180), 0)
+    //youtubeGroup.rotation.set(90 * (Math.PI/180), 90 * (Math.PI/180), 0)
+    youtubeGroup.rotation.y = elapsedTime * .25
     youtubeGroup.position.x = contactOrbit.position.x + (youtubeMoonRadius * Math.sin((elapsedTime * youtubeSpeed) + youtubeOffset))
     youtubeGroup.position.z = contactOrbit.position.z + (youtubeAmplitude * Math.cos((elapsedTime * youtubeSpeed) + youtubeOffset))
     youtubeGroup.position.y = contactOrbit.position.y + (youtubeAmplitude * Math.sin(contactRadians) * Math.sin((elapsedTime * youtubeSpeed) + youtubeOffset))
@@ -709,7 +743,8 @@ const tick = () =>{
     }
 
     const instaMoonRadius = (Math.sin(contactRadians) * instaAmplitude) / (Math.tan(contactRadians))
-    instaGroup.rotation.set(90 * (Math.PI/180), 90 * (Math.PI/180), 0)
+    //instaGroup.rotation.set(90 * (Math.PI/180), 90 * (Math.PI/180), 0)
+    instaGroup.rotation.y = elapsedTime * .8
     instaGroup.position.x = contactOrbit.position.x + (instaMoonRadius * Math.sin((elapsedTime * instaSpeed) + instaOffset))
     instaGroup.position.z = contactOrbit.position.z + (instaAmplitude * Math.cos((elapsedTime * instaSpeed) + instaOffset))
     instaGroup.position.y = contactOrbit.position.y + (instaAmplitude * Math.sin(contactRadians) * Math.sin((elapsedTime * instaSpeed) + instaOffset))
@@ -725,6 +760,13 @@ const tick = () =>{
     linkedInGroup.position.x = contactOrbit.position.x + (linkedInMoonRadius * Math.sin((elapsedTime * linkedInSpeed) + linkedInOffset))
     linkedInGroup.position.z = contactOrbit.position.z + (linkedInAmplitude * Math.cos((elapsedTime * linkedInSpeed) + linkedInOffset))
     linkedInGroup.position.y = contactOrbit.position.y + (linkedInAmplitude * Math.sin(contactRadians) * Math.sin((elapsedTime * linkedInSpeed) + linkedInOffset))
+
+//
+    const emailMoonRadius = (Math.sin(contactRadians) * emailAmplitude) / (Math.tan(contactRadians))
+    emailGroup.rotation.set(0, 0, contactRadians)
+    emailGroup.position.x = contactOrbit.position.x + (emailMoonRadius * Math.sin((elapsedTime * emailSpeed) + emailOffset))
+    emailGroup.position.z = contactOrbit.position.z + (emailAmplitude * Math.cos((elapsedTime * emailSpeed) + emailOffset))
+    emailGroup.position.y = contactOrbit.position.y + (emailAmplitude * Math.sin(contactRadians) * Math.sin((elapsedTime * emailSpeed) + emailOffset))
 
     // photo moon orbits
     cameraMesh.position.x = photographyOrbit.position.x
