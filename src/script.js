@@ -2,6 +2,7 @@ import * as THREE from "three"
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js"
 import { FlyControls } from "three/examples/jsm/controls/FlyControls.js"
 import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js"
+import { RectAreaLightHelper } from "three/examples/jsm/helpers/RectAreaLightHelper.js"
 import { CubeTextureLoader } from "three"
 import gsap from "gsap"
 
@@ -26,10 +27,6 @@ const loadingManager = new THREE.LoadingManager(
 const textureLoader = new THREE.TextureLoader(loadingManager)
 const modelLoader = new FBXLoader(loadingManager)
 const cubeTextureLoader = new THREE.CubeTextureLoader(loadingManager)
-
-
-
-
 
 const envMapTex = cubeTextureLoader.load([
     "./planetMaps/Env_Stars/px.png",
@@ -75,6 +72,8 @@ const basicMat = new THREE.MeshBasicMaterial({
 
 const redMat = new THREE.MeshPhysicalMaterial({
     color: 0xff0000,
+    roughness: .2,
+    metalness: .4
 })
 
 const sunColor = textureLoader.load("./planetMaps/sun_2k.jpg")
@@ -293,12 +292,26 @@ function setAnimOrbits(){
     aeOrbitPath.rotation.set(0,0, animTilt)
 }
 
+
+// Meshes
+const floorMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(300, 300, 2, 2),
+    new THREE.MeshStandardMaterial()
+)
+//floorMesh.castShadow = true
+floorMesh.receiveShadow = true
+floorMesh.rotation.set(Math.PI * -0.5, 0, 0)
+floorMesh.position.set(0, -10, 0)
+//scene.add(floorMesh)
+
 const sunMesh = new THREE.Mesh(
     new THREE.SphereGeometry(1, 32, 32), 
     sunMat
 )
 sunMesh.position.set(0,0,0)
 scene.add(sunMesh)
+
+//sunMesh.castShadow = true
 
 const cameraMesh = new THREE.Mesh(
     new THREE.SphereGeometry(5, 16, 16), 
@@ -497,14 +510,36 @@ scene.add(landscapeMoon)
 // Lights
 const PointLight = new THREE.PointLight(0xffffcc, 2000, 400)
 PointLight.castShadow = true
-PointLight.shadow.mapSize.width = 2048
-PointLight.shadow.mapSize.height = 2048
+PointLight.shadow.mapSize.width = 4096
+PointLight.shadow.mapSize.height = 4096
 PointLight.position.set(0 ,0, 0)
 scene.add(PointLight)
 
 const ambientLight = new THREE.AmbientLight(0xffffff, .01)
 scene.add(ambientLight)
 
+const spotLight = new THREE.SpotLight(0xffffff, 200,80,Math.PI * 0.3,1,2)
+const spotLightHelper = new THREE.SpotLightHelper(spotLight)
+//scene.add(spotLightHelper)
+//scene.add(spotLight, spotLight.target)
+
+spotLight.position.set(0, 20, 0)
+spotLight.target.position.set(0, 0, 0)
+
+spotLight.castShadow = true
+spotLight.shadow.mapSize.width = 4096
+spotLight.shadow.mapSize.height = 4096
+
+//spotLightHelper.update()
+const areaLight = new THREE.RectAreaLight(0xffffff, .25, 200, 200)
+areaLight.position.set(0, 20, 0)
+areaLight.rotation.set(Math.PI * -0.5, 0, 0)
+//scene.add(areaLight)
+
+const areaLightHelper = new RectAreaLightHelper(areaLight)
+//scene.add(areaLightHelper)
+
+// Raycaster
 const raycaster = new THREE.Raycaster()
 
 //Camera 
@@ -769,6 +804,15 @@ const tick = () =>{
     emailGroup.position.y = contactOrbit.position.y + (emailAmplitude * Math.sin(contactRadians) * Math.sin((elapsedTime * emailSpeed) + emailOffset))
 
     // photo moon orbits
+    //spotLight.position.x = photographyOrbit.position.x
+    //spotLight.position.x = photographyOrbit.position.x
+    //spotLight.position.z = photographyOrbit.position.z
+
+    //spotLight.target.position.x = photographyOrbit.position.x
+    //spotLight.target.position.y = photographyOrbit.position.y
+    //spotLight.target.position.z = photographyOrbit.position.z
+
+    //spotLightHelper.update()
     cameraMesh.position.x = photographyOrbit.position.x
     cameraMesh.position.y = photographyOrbit.position.y
     cameraMesh.position.z = photographyOrbit.position.z
