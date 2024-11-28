@@ -38,6 +38,11 @@ const envMapTex = cubeTextureLoader.load([
 
 ])
 
+const foilNormal = textureLoader.load("./textures/foil_n.png")
+foilNormal.wrapS = THREE.RepeatWrapping
+foilNormal.wrapT = THREE.RepeatWrapping
+foilNormal.repeat.set(5, 5)
+
 //create a Three.js Scene 
 const scene = new THREE.Scene() 
 scene.background = envMapTex
@@ -68,6 +73,18 @@ scene.add(overlayMesh)
 //materials
 const basicMat = new THREE.MeshBasicMaterial({
     color: 0xffffff,
+})
+
+const grayMat = new THREE.MeshStandardMaterial({
+    color: 0x3c3c3c,
+})
+
+const goldFoilMat = new THREE.MeshStandardMaterial({
+    color: 0xd4af37,
+    roughness: 0.2,
+    metalness: 1,
+    normalMap: foilNormal
+
 })
 
 const redMat = new THREE.MeshPhysicalMaterial({
@@ -147,6 +164,12 @@ const linkedInAmplitude = 19
 const linkedInSpeed = .1
 const linkedInOffset = Math.PI * 1.25
 const linkedInGroup = new THREE.Group()
+
+let cassiniOrbitPath
+const cassiniAmplitude = 3
+const cassiniSpeed = .1
+const cassiniOffset = Math.PI * 1
+const cassiniGroup = new THREE.Group()
 
 // photography planet
 let photoOrbitPath
@@ -298,11 +321,10 @@ const floorMesh = new THREE.Mesh(
     new THREE.PlaneGeometry(300, 300, 2, 2),
     new THREE.MeshStandardMaterial()
 )
-//floorMesh.castShadow = true
+
 floorMesh.receiveShadow = true
 floorMesh.rotation.set(Math.PI * -0.5, 0, 0)
 floorMesh.position.set(0, -10, 0)
-//scene.add(floorMesh)
 
 const sunMesh = new THREE.Mesh(
     new THREE.SphereGeometry(1, 32, 32), 
@@ -348,6 +370,68 @@ animMoonB.receiveShadow = true
 scene.add(animMoonB)
 
 modelLoader.load(
+    "./models/Cassini.fbx",
+    (fbx)=>{
+        
+        fbx.traverse((child)=>{
+            if(child instanceof THREE.Mesh){
+                let geo = child.geometry
+                console.log(child.name)
+                if(child.name == "dish_Geo"){
+                    let mesh = new THREE.Mesh(geo, grayMat)
+                    mesh.castShadow = true
+                    mesh.receiveShadow = true
+                    cassiniGroup.add(mesh)
+                }
+                if(child.name == "aluminum_Geo"){
+                    let mesh = new THREE.Mesh(geo, grayMat)
+                    mesh.castShadow = true
+                    mesh.receiveShadow = true
+                    cassiniGroup.add(mesh)
+                }
+                if(child.name == "goldFoil_Geo"){
+                    let mesh = new THREE.Mesh(geo, goldFoilMat)
+                    mesh.castShadow = true
+                    mesh.receiveShadow = true
+                    cassiniGroup.add(mesh)
+                }
+                if(child.name == "dark_Geo"){
+                    let mesh = new THREE.Mesh(geo, grayMat)
+                    mesh.castShadow = true
+                    mesh.receiveShadow = true
+                    cassiniGroup.add(mesh)
+                }
+                if(child.name == "blackFloil_Geo"){
+                    let mesh = new THREE.Mesh(geo, grayMat)
+                    mesh.castShadow = true
+                    mesh.receiveShadow = true
+                    cassiniGroup.add(mesh)
+                }
+                if(child.name == "vents_Geo"){
+                    let mesh = new THREE.Mesh(geo, grayMat)
+                    mesh.castShadow = true
+                    mesh.receiveShadow = true
+                    cassiniGroup.add(mesh)
+                }
+                if(child.name == "white_Geo"){
+                    let mesh = new THREE.Mesh(geo, grayMat)
+                    mesh.castShadow = true
+                    mesh.receiveShadow = true
+                    cassiniGroup.add(mesh)
+                }
+            }
+        })
+    },
+    ()=>{
+        console.log("loading")
+    },
+    (e)=>{
+        console.log(e)
+    }
+)
+
+
+modelLoader.load(
     "./models/Social_Media_Icons_v02.fbx",
     (fbx) =>{
         console.log(fbx)
@@ -355,31 +439,25 @@ modelLoader.load(
             if(child instanceof THREE.Mesh){
                 let geo = child.geometry
                 console.log(child.name)
-                //let mat = basicMat
-                //const mesh
                 if(child.name == "YT_Outside_Geo"){
-                // if(child.name == "YT"){
                     let mesh = new THREE.Mesh(geo, redMat)
                     mesh.castShadow = true
                     mesh.receiveShadow = true
                     youtubeGroup.add(mesh)
                 }
                 if(child.name == "YT_Inside_Geo"){
-                // if(child.name == "Cube001"){
                      let mesh = new THREE.Mesh(geo,basicMat)
                      mesh.castShadow = true
                      mesh.receiveShadow = true
                      youtubeGroup.add(mesh)
                 }
                 if(child.name == "IG_Inside_Geo"){
-                // if(child.name == "IG002"){
                     let mesh = new THREE.Mesh(geo, basicMat)
                     mesh.castShadow = true
                     mesh.receiveShadow = true
                     instaGroup.add(mesh)
                 }
                 if(child.name == "IG_Outside_Geo"){
-                // if(child.name =="IG"){
                     let mesh = new THREE.Mesh(geo, redMat)
                     mesh.castShadow = true
                     mesh.receiveShadow = true
@@ -414,6 +492,11 @@ modelLoader.load(
         })
     }
 )
+cassiniGroup.scale.set(.003, .003, .003)
+cassiniGroup.rotation.order = "ZYX"
+cassiniGroup.rotation.z = Math.PI * 0.5
+scene.add(cassiniGroup)
+
 youtubeGroup.scale.x = 0.5
 youtubeGroup.scale.y = 0.5
 youtubeGroup.scale.z = 0.5
@@ -643,7 +726,7 @@ function clickAbout(targetObject){
 }
 
 function clickContacts(targetObject){
-    clickSection("contactDiv", targetObject, 0, 3, 35, -3)
+    clickSection("contactDiv", targetObject, 0, 3, 20, -3)
 }
 
 function clickPhotography(targetObject){
@@ -763,6 +846,13 @@ const tick = () =>{
         youtubeOrbitPath.position.z = contactOrbit.position.z
     }
     
+    cassiniGroup.position.x = contactOrbit.position.x + (cassiniAmplitude * Math.sin((elapsedTime * cassiniSpeed) + cassiniOffset))
+    cassiniGroup.position.z = contactOrbit.position.z + (cassiniAmplitude * Math.cos((elapsedTime * cassiniSpeed) + cassiniOffset))
+    cassiniGroup.position.y = contactOrbit.position.y + (cassiniAmplitude * Math.sin((elapsedTime * cassiniSpeed) + cassiniOffset))
+
+    cassiniGroup.rotation.y = elapsedTime * 0.25
+    cassiniGroup.rotation.x = elapsedTime * 0.005
+
     const youtubeMoonRadius = (Math.sin(contactRadians) * youtubeAmplitude) / (Math.tan(contactRadians))
 
     //youtubeGroup.rotation.set(90 * (Math.PI/180), 90 * (Math.PI/180), 0)
@@ -804,15 +894,6 @@ const tick = () =>{
     emailGroup.position.y = contactOrbit.position.y + (emailAmplitude * Math.sin(contactRadians) * Math.sin((elapsedTime * emailSpeed) + emailOffset))
 
     // photo moon orbits
-    //spotLight.position.x = photographyOrbit.position.x
-    //spotLight.position.x = photographyOrbit.position.x
-    //spotLight.position.z = photographyOrbit.position.z
-
-    //spotLight.target.position.x = photographyOrbit.position.x
-    //spotLight.target.position.y = photographyOrbit.position.y
-    //spotLight.target.position.z = photographyOrbit.position.z
-
-    //spotLightHelper.update()
     cameraMesh.position.x = photographyOrbit.position.x
     cameraMesh.position.y = photographyOrbit.position.y
     cameraMesh.position.z = photographyOrbit.position.z
