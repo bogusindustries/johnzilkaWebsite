@@ -6,6 +6,9 @@ import { RectAreaLightHelper } from "three/examples/jsm/helpers/RectAreaLightHel
 import { CubeTextureLoader } from "three"
 import gsap from "gsap"
 
+const loadingContainer = document.querySelector(".loadingContainer")
+const loadingType = document.querySelector(".loader--percent")
+
 const loadingManager = new THREE.LoadingManager(
     () =>{
         gsap.to(overlayMat.uniforms.uAlpha,{
@@ -13,12 +16,18 @@ const loadingManager = new THREE.LoadingManager(
             value: 0,
             onComplete: function(){
                 document.getElementById("instructions").style.visibility = "visible"
-                document.getElementById("instructions").style.animation="opacityFadeIn 1s ease 0s 1 forwards"
+                document.getElementById("instructions").style.animation="opacityFadeIn 1s ease 0s 1 forwards"  
+                //loadingContainer.style.opacity = 0
             }
         })
+        loadingContainer.style.opacity = 0
     },
-    () =>{
-
+    (itemURL, itemsLoaded, itemsTotal) =>{
+        const progressRatio = itemsLoaded / itemsTotal
+        let percent = (itemsLoaded / itemsTotal) * 100
+        let percentFixed = percent.toFixed(2)
+        loadingType.innerHTML = `${percentFixed}%`
+        console.log(percentFixed)
     },
     (e) =>{
         console.log(e)
@@ -598,7 +607,7 @@ PointLight.shadow.mapSize.height = 4096
 PointLight.position.set(0 ,0, 0)
 scene.add(PointLight)
 
-const ambientLight = new THREE.AmbientLight(0xffffff, .01)
+const ambientLight = new THREE.AmbientLight(0xffffff, .02)
 scene.add(ambientLight)
 
 const spotLight = new THREE.SpotLight(0xffffff, 200,80,Math.PI * 0.3,1,2)
@@ -726,7 +735,7 @@ function clickAbout(targetObject){
 }
 
 function clickContacts(targetObject){
-    clickSection("contactDiv", targetObject, 0, 3, 20, -3)
+    clickSection("contactDiv", targetObject, 0, -3, 20, -3)
 }
 
 function clickPhotography(targetObject){
