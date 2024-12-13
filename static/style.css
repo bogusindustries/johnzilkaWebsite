@@ -298,15 +298,15 @@ Animation
 
 @keyframes orbit {
     0% {
-        transform: translate(-10px, 30px);
+        transform: translate(-10px, 40px);
         animation-timing-function: ease-in-out;
     }
     50% {
-        transform: translate(240px, -30px);
+        transform: translate(240px, -55px);
         animation-timing-function: ease-in-out;
     }
     100% {
-        transform: translate(-10px, 30px);
+        transform: translate(-10px, 40px);
         animation-timing-function: ease-in-out;
     }
 }
@@ -327,12 +327,18 @@ Animation
     70%{
         opacity: 1;
     }
+    73%{
+        opacity: 0;
+    }
     75%{
         transform: scale(.25);
         opacity: 0;
         animation-timing-function: linear;
     }
-    80%{
+    79%{
+        opacity: 0;
+    }
+    83%{
         opacity: 1;
     }
     100% {
