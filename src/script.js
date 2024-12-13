@@ -17,7 +17,8 @@ const loadingManager = new THREE.LoadingManager(
             onComplete: function(){
                 document.getElementById("instructions").style.visibility = "visible"
                 document.getElementById("instructions").style.animation="opacityFadeIn 1s ease 0s 1 forwards"  
-                //loadingContainer.style.opacity = 0
+                loadingContainer.style.opacity = 0
+                loadingContainer.style.zIndex = -1
             }
         })
         loadingContainer.style.opacity = 0

@@ -4,9 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>John Zilka</title>
-    
-  <script type="module" crossorigin src="./assets/index-8e0e0adc.js"></script>
-  <link rel="stylesheet" href="./assets/index-5149f7a0.css">
+    <link rel="stylesheet" href="./style.css">
+  <script type="module" crossorigin src="./assets/index-d83a9b63.js"></script>
 </head>
 <body>
     <canvas class="webgl"></canvas>
@@ -18,7 +17,18 @@
             <li><button id="contactButton">Contact</button></li>
             <li><button id="aboutButton">About</button></li>
         </ul>
-        
+    </div>
+    <div class="loadingContainer">
+        <div class="loader">
+            <div class="dotnull">
+                <div class="dot" id="dot-1"></div>
+            </div>
+            <div class="dotnull">
+                <div class="dot" id="dot-2"></div>
+            </div>
+            <div class="loader--text"></div>
+            <div class="loader--percent"></div>
+        </div>
     </div>
     <div class="introDiv" id="instructions">
         <span>Click a planet to explore</span>

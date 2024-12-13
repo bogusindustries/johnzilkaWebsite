@@ -22,24 +22,37 @@ body{
     margin: auto;
 }
 
-.dotnull{
-    animation-name: pulse;
-    animation-timing-function: linear;
-    animation-duration: 1.0s;
-    animation-iteration-count: infinite;
-}
-
 .dot{
-    animation-name: pulseScale;
-    animation-timing-function: linear;
-    animation-duration: 1.0s;
-    animation-iteration-count: infinite;
     height: 20px;
     width: 20px;
     border-radius: 100%;
     position: absolute;
-    background-color: black;
-    transform: scale(0%);
+}
+
+.dotnull{
+    animation-name: orbit;
+    /* animation-timing-function: linear; */
+    animation-duration: 6.0s;
+    animation-iteration-count: infinite;
+    position: absolute;
+}
+
+#dot-1{
+    
+    background-color: #ffffff;
+    /*transform: scale(0%);*/
+    transform: translate(95px, -30px);
+    height: 60px;
+    width: 60px;
+}
+
+#dot-2{
+    animation-name: orbitScale;
+    /*animation-timing-function: linear;*/
+    animation-duration: 6.0s;
+    animation-iteration-count: infinite;
+    background-color: #00ff00;
+
 }
 
 .loader--text{
@@ -252,6 +265,7 @@ Animation
 @keyframes pulse {
     0%{
         transform: translate(0px, 0px);
+        
     }
     35%{
         transform: translate(80px, 0px);
@@ -279,5 +293,50 @@ Animation
     }
     100%{
         transform: scale(0%);
+    }
+}
+
+@keyframes orbit {
+    0% {
+        transform: translate(-10px, 30px);
+        animation-timing-function: ease-in-out;
+    }
+    50% {
+        transform: translate(240px, -30px);
+        animation-timing-function: ease-in-out;
+    }
+    100% {
+        transform: translate(-10px, 30px);
+        animation-timing-function: ease-in-out;
+    }
+}
+
+@keyframes orbitScale {
+    0% {
+        transform: scale(1);
+        animation-timing-function: linear;
+    }
+    25%{
+        transform: scale(2);
+        animation-timing-function: linear;
+    }
+    50%{
+        transform: scale(1);
+        animation-timing-function: linear;
+    }
+    70%{
+        opacity: 1;
+    }
+    75%{
+        transform: scale(.25);
+        opacity: 0;
+        animation-timing-function: linear;
+    }
+    80%{
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        animation-timing-function: linear;
     }
 }
