@@ -38,9 +38,7 @@ body{
 }
 
 #dot-1{
-    
     background-color: #ffffff;
-    /*transform: scale(0%);*/
     transform: translate(95px, -30px);
     height: 60px;
     width: 60px;
@@ -48,11 +46,9 @@ body{
 
 #dot-2{
     animation-name: orbitScale;
-    /*animation-timing-function: linear;*/
     animation-duration: 6.0s;
     animation-iteration-count: infinite;
     background-color: #595959;
-
 }
 
 .loader--text{
@@ -156,8 +152,8 @@ li button:hover{
 
 .planetDiv ul {
     list-style: none;       /* Removes default bullet points */
-    padding: 0;             /* Removes default padding */
-    margin: 0;              /* Removes default margin */
+    padding: 0;             
+    margin: 0; 
 }
 
 .planetDiv ul li{
@@ -208,11 +204,11 @@ li button:hover{
 
 .rightSideButton {
     position: absolute;
-    top: 0;
-    right: 0;
+    top: 5px;
+    right: 5px;
     width: 50px;    /* Set the width of the button here (e.g., 150px) */
-    height: 100%;    /* Span the entire height of the parent */
-    background-color: transparent;  /* Change to your preferred color */
+    height: 50px;    /* Span the entire height of the parent */
+    background-color: #3c3c3c;
     color: white;
     border: none;
     border-radius:20px;

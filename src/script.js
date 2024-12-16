@@ -750,8 +750,8 @@ function clickAnimation(targetObject){
 }
 
 //HTML button functions
-document.getElementById("aboutButton").addEventListener("click", function(){
-    clickAbout(sunMesh)
+document.getElementById("homeButton").addEventListener("click", function(){
+    window.location.href="/index.html"
 })
 
 document.getElementById("animationButton").addEventListener("click", function(){
@@ -762,8 +762,16 @@ document.getElementById("photographyButton").addEventListener("click", function(
     clickPhotography(cameraMesh)
 })
 
+document.getElementById("blogButton").addEventListener("click", function(){
+    window.location.href="/blog.html"
+})
+
 document.getElementById("contactButton").addEventListener("click", function(){
     clickContacts(contactMesh)
+})
+
+document.getElementById("aboutButton").addEventListener("click", function(){
+    clickAbout(sunMesh)
 })
 
 document.getElementById("petPhotographyButton").addEventListener("click", function(){
@@ -773,6 +781,8 @@ document.getElementById("petPhotographyButton").addEventListener("click", functi
 document.getElementById("portraitPhotographyButton").addEventListener("click", function(){
     window.location.href="/portrait-photography.html"
 })
+
+
 
 const closeButtons = document.querySelectorAll(".rightSideButton")
 closeButtons.forEach(button =>{
@@ -797,6 +807,7 @@ const canvas = document.querySelector(".webgl")
 const renderer = new THREE.WebGLRenderer({ 
     canvas: canvas,
     alpha: true,
+    antialias: true
 }) 
 //set size 
 renderer.setSize(sizes.width, sizes.height) 
@@ -807,6 +818,7 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap
 //render scene 
 
 const orbitControls = new OrbitControls(camera, canvas)
+orbitControls.enableDamping = true
 
 const flyControls = new FlyControls(camera, canvas)
 flyControls.movementSpeed = 4
