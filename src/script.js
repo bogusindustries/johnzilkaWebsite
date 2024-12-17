@@ -1,10 +1,13 @@
 import * as THREE from "three"
+import Experience from "./Experience/Experience.js"
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js"
 import { FlyControls } from "three/examples/jsm/controls/FlyControls.js"
 import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js"
 import { RectAreaLightHelper } from "three/examples/jsm/helpers/RectAreaLightHelper.js"
 import { CubeTextureLoader } from "three"
 import gsap from "gsap"
+
+const experience = new Experience(document.querySelector("canvas.webgl"))
 
 const loadingContainer = document.querySelector(".loadingContainer")
 const loadingType = document.querySelector(".loader--percent")
