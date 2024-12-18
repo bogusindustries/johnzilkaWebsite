@@ -31,7 +31,7 @@ const loadingManager = new THREE.LoadingManager(
         let percent = (itemsLoaded / itemsTotal) * 100
         let percentFixed = percent.toFixed(2)
         loadingType.innerHTML = `${percentFixed}%`
-        console.log(percentFixed)
+        //console.log(percentFixed)
     },
     (e) =>{
         console.log(e)
@@ -242,7 +242,7 @@ const aeOffset = 0
 modelLoader.load(
     "./models/nurbsCircle.fbx",
     (fbx) =>{
-        console.log("Curve load success")
+        //console.log("Curve load success")
         fbx.traverse((child)=>{
             if(child instanceof THREE.Line){
                 child.material = orbitPathMat
@@ -389,7 +389,7 @@ modelLoader.load(
         fbx.traverse((child)=>{
             if(child instanceof THREE.Mesh){
                 let geo = child.geometry
-                console.log(child.name)
+                //console.log(child.name)
                 if(child.name == "dish_Geo"){
                     let mesh = new THREE.Mesh(geo, grayMat)
                     mesh.castShadow = true
@@ -447,11 +447,11 @@ modelLoader.load(
 modelLoader.load(
     "./models/Social_Media_Icons_v02.fbx",
     (fbx) =>{
-        console.log(fbx)
+        //console.log(fbx)
         fbx.traverse((child)=>{
             if(child instanceof THREE.Mesh){
                 let geo = child.geometry
-                console.log(child.name)
+                //console.log(child.name)
                 if(child.name == "YT_Outside_Geo"){
                     let mesh = new THREE.Mesh(geo, redMat)
                     mesh.castShadow = true
@@ -547,7 +547,7 @@ let dogModel = new THREE.Mesh()
 modelLoader.load(
     "./models/dogRun.fbx",
     (fbx) =>{
-        console.log(fbx)
+        //console.log(fbx)
         fbx.traverse((child)=>{
             if(child instanceof THREE.Mesh){
                 let geo = child.geometry

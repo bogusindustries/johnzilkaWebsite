@@ -1,10 +1,18 @@
 import * as THREE from "three"
 import Sizes from "./Utils/Sizes.js"
+import Time from "./Utils/Time.js"
+import Camera from "./Camera.js"
+import Renderer from "./Renderer.js"
+import World from "./World/World.js"
+import Resources from "./Utils/Resources.js"
+//import Debug from "./Utils/Debug.js"
+import sources from "./sources.js"
 
 let instance = null
 
 export default class Experience{
     constructor(canvas){
+        console.log("Experience Class")
         if(instance){
             return instance
         }
@@ -12,18 +20,33 @@ export default class Experience{
 
         this.canvas = canvas
         this.sizes = new Sizes()
-        //time
+        this.time = new Time()
         this.scene = new THREE.Scene()
+        this.resources = new Resources(sources)
+        this.camera = new Camera()
+        this.renderer = new Renderer()
+        this.world = new World()
 
-        this.sizes.addEventListener("resize", function(event){
+        this.sizes.addEventListener("resize", (event) => {
             console.log(event.message)
+            this.resize()
+        })
+       
+
+        this.time.addEventListener("tick", (event) => {
+            console.log(event.message)
+            this.update()
         })
     }
+
+    resize(){
+        this.camera.resize()
+        this.renderer.resize()
+    }
+
+    update(){
+        this.camera.update()
+        this.renderer.update()
+        this.world.update()
+    }
 }
-
-// const car = new Car();
-// car.addEventListener( 'start', function ( event ) {
-// 	alert( event.message );
-// } );
-
-// car.start();
