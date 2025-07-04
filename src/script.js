@@ -6,6 +6,17 @@ import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js"
 import { RectAreaLightHelper } from "three/examples/jsm/helpers/RectAreaLightHelper.js"
 import { CubeTextureLoader } from "three"
 import gsap from "gsap"
+import CustomShaderMaterial from "three-custom-shader-material/vanilla"
+import wobbleVertexShader from "./shaders/wobble/vertex.glsl"
+import wobbleFragmentShader from "./shaders/wobble/fragment.glsl"
+import planetVertexShader from "./shaders/planet/planetVertex.glsl"
+import planetFragmentShader from "./shaders/planet/planetFragment.glsl"
+import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js"
+//import { debug } from "three/tsl"
+//console.log(wobbleVertexShader)
+
+//console.log(CustomShaderMaterial)
+console.log('Three.js version:', THREE.REVISION);
 
 const experience = new Experience(document.querySelector("canvas.webgl"))
 
@@ -106,6 +117,84 @@ const redMat = new THREE.MeshPhysicalMaterial({
     metalness: .4
 })
 
+const debugObject = {}
+debugObject.colorA = '#4fa5d8'//lower
+debugObject.colorB = '#0855b1'// raised
+debugObject.colorC = '#c266a7' //low areas but lighter
+debugObject.colorD = '#52489f'//raised areas but darker
+//c266a7
+//52489f
+
+const planetUniforms = {
+    uPositionFrequency: new THREE.Uniform(0.4),
+    uStrength: new THREE.Uniform(0.1), 
+    uColorC: new THREE.Uniform(new THREE.Color(debugObject.colorC)),
+    uColorD: new THREE.Uniform(new THREE.Color(debugObject.colorD))
+}
+
+
+const wobbleUniforms = {
+    uPositionFrequency: new THREE.Uniform(1.9),
+    uStrength: new THREE.Uniform(0.01),
+    uColorA: new THREE.Uniform(new THREE.Color(debugObject.colorA)),
+    uColorB: new THREE.Uniform(new THREE.Color(debugObject.colorB))
+}
+
+const planetAMat = new CustomShaderMaterial({
+    // CustomShaderMaterial
+    baseMaterial: THREE.MeshPhysicalMaterial,
+    vertexShader: planetVertexShader,
+    fragmentShader: planetFragmentShader,
+    uniforms: planetUniforms,
+    silent: true,
+    
+    //MeshPhysicalMaterial
+    metalness: 0.0,
+    roughness: 0.3,
+    color: 0xffffff,
+    emissive: 0x000000,
+    transmission: 0,
+    ior: 1.5,
+    thickness: 1.5,
+    transparent: true,
+    wireframe: false
+
+})
+
+const wobbleMat = new CustomShaderMaterial({
+    // CustomShaderMaterial
+    baseMaterial: THREE.MeshPhysicalMaterial,
+    vertexShader: wobbleVertexShader,
+    fragmentShader: wobbleFragmentShader,
+    uniforms: wobbleUniforms,
+    silent: true,
+    
+    //MeshPhysicalMaterial
+    metalness: 0.4,
+    roughness: 1.0,
+    color: 0xffffff,
+    transmission: 0,
+    ior: 1.5,
+    thickness: 1.5,
+    transparent: true,
+    wireframe: false
+
+})
+
+//shadowfix for deformed objects
+const depthMaterial = new CustomShaderMaterial({
+    // CustomShaderMaterial
+    baseMaterial: THREE.MeshDepthMaterial,
+    vertexShader: wobbleVertexShader,
+    fragmentShader: wobbleFragmentShader,
+    uniforms: wobbleUniforms,
+    silent: true,
+
+    // MeshDepthMaterial
+    depthPacking: THREE.RGBADepthPacking
+
+})
+
 const sunColor = textureLoader.load("./planetMaps/sun_2k.jpg")
 const sunMat = new THREE.MeshPhysicalMaterial({
     color:0xffffff,
@@ -145,9 +234,13 @@ const contactOrbitAmplitude = 30
 const contactOrbitSpeed = 0
 const contactOrbitOffset = Math.PI * .75
 
+let contactPlanetGeo = new THREE.IcosahedronGeometry(1, 60)
+contactPlanetGeo = mergeVertices(contactPlanetGeo)
+contactPlanetGeo.computeTangents()
 const contactMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(1, 16, 16), 
-    material
+    //new THREE.SphereGeometry(1, 16, 16), 
+    contactPlanetGeo,
+    wobbleMat
 )
 contactMesh.castShadow = true
 contactMesh.receiveShadow = true
@@ -347,18 +440,30 @@ sunMesh.position.set(0,0,0)
 scene.add(sunMesh)
 
 //sunMesh.castShadow = true
-
-const cameraMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(5, 16, 16), 
-    material
+let icosahedron = new THREE.IcosahedronGeometry(5, 50)
+icosahedron = mergeVertices(icosahedron)
+icosahedron.computeTangents()
+const cameraMesh = new THREE.Mesh(// photography planet geo
+    //new THREE.SphereGeometry(5, 64, 64), 
+    icosahedron,
+    planetAMat
+    //material
+    //planetAMat
 )
+cameraMesh.customDepthMaterial = depthMaterial;
 cameraMesh.castShadow = true
 cameraMesh.receiveShadow = true
 scene.add(cameraMesh)
 
+//cameraMesh.rotation.reorder("ZXY")
+//cameraMesh.rotation.z = photoAngle + (Math.PI / 4.0)
+cameraMesh.rotation.z = photoAngle * (Math.PI/180)
+
+
 const animMesh = new THREE.Mesh(
     new THREE.BoxGeometry(5,5,5), 
     material
+    //planetAMat
 )
 animMesh.castShadow = true
 animMesh.receiveShadow = true
@@ -505,7 +610,7 @@ modelLoader.load(
         })
     }
 )
-cassiniGroup.scale.set(.003, .003, .003)
+cassiniGroup.scale.set(.001, .001, .001)
 cassiniGroup.rotation.order = "ZYX"
 cassiniGroup.rotation.z = Math.PI * 0.5
 scene.add(cassiniGroup)
@@ -666,7 +771,7 @@ window.addEventListener("mousemove", (e) =>{
 })
 
 // Handles 3D object clicking
-window.addEventListener("click", () => {
+window.addEventListener("mousedown", () => {
     if (currentIntersect){
         switch(currentIntersect.object){
             case sunMesh:
@@ -754,7 +859,7 @@ function clickAnimation(targetObject){
 
 //HTML button functions
 document.getElementById("homeButton").addEventListener("click", function(){
-    window.location.href="/index.html"
+    window.location.href="/"
 })
 
 document.getElementById("animationButton").addEventListener("click", function(){
@@ -777,14 +882,38 @@ document.getElementById("aboutButton").addEventListener("click", function(){
     clickAbout(sunMesh)
 })
 
-document.getElementById("petPhotographyButton").addEventListener("click", function(){
-    window.location.href="/pet-photography.html"
+document.getElementById("photographyPetButton").addEventListener("click", function(){
+    window.location.href="/photography.html#pets"
 })
 
-document.getElementById("portraitPhotographyButton").addEventListener("click", function(){
-    window.location.href="/portrait-photography.html"
+document.getElementById("photographyPeopleButton").addEventListener("click", function(){
+    window.location.href="/photography.html#people"
+})
+document.getElementById("photographyProductButton").addEventListener("click", function(){
+    window.location.href="/photography.html#products"
 })
 
+document.getElementById("animation3DButton").addEventListener("click", function(){
+    window.location.href="/animation-3d.html#animation3D"
+})
+document.getElementById("animationSimButton").addEventListener("click", function(){
+    window.location.href="/animation-3d.html#animationSim"
+})
+document.getElementById("animation2DButton").addEventListener("click", function(){
+    window.location.href="/animation-3d.html#animation2D"
+})
+document.getElementById("youtubeButton").addEventListener("click", function(){
+    //window.location.href="/contact.html"
+    window.open("https://youtube.com/bogusindustries", "_blank")
+})
+document.getElementById("instagramButton").addEventListener("click", function(){
+    //window.location.href="/contact.html"
+    window.open("https://instagram.com/bogusindustries", "_blank")
+})
+document.getElementById("linkedinButton").addEventListener("click", function(){
+    //window.location.href="/contact.html"
+    window.open("https://www.linkedin.com/in/therealjz/", "_blank")
+})
 
 
 const closeButtons = document.querySelectorAll(".rightSideButton")
@@ -807,6 +936,7 @@ scene.add(camera)
 //renderer 
 //get canvas DOM 
 const canvas = document.querySelector(".webgl") 
+
 const renderer = new THREE.WebGLRenderer({ 
     canvas: canvas,
     alpha: true,
