@@ -1,3 +1,4 @@
+// Planet Photography Shader
 uniform vec3 uColorC;
 uniform vec3 uColorD;
 

@@ -1,6 +1,8 @@
 body{
     background-color: rgb(0, 0, 0);
+    font-family: 'Montserrat', sans-serif;
 }
+
 
 .loadingContainer{
     height: 100vh;
@@ -84,7 +86,8 @@ ul{
 }
 
 .header li{
-    float: left;
+    /*float: left;*/
+    overflow:hidden;
 }
 
 li a{
@@ -97,6 +100,9 @@ li button{
     color: white;
     border-style: none;
     padding: 16px;
+    font-size: 2vh;
+    min-height: 40px;
+
 }
 
 li button:hover{
@@ -108,8 +114,15 @@ li button:hover{
 
 .header{
     position: absolute;
+    width: 100vw;
+    height: 10vh;
     color: white;
     z-index: 2;
+    /*background-color: green;*/
+}
+
+.header ul{
+    display: flex;
 }
 
 .webgl{
@@ -236,16 +249,311 @@ li button:hover{
     background-color: rgba(90, 90, 90, .9);
 }
 
-.animationContent{
-    color:red;
+/*.animationContent{
+    color:white;
     position: absolute;
     top: 100px; 
+}*/
+/*Animation Page*/
+
+.animationContent{
+    position: absolute;
+    top: 10vh;
+    width: 100vw;
+    height: 90vh;
+    /* background-color: red; */
 }
 
+
+.demoReel{
+    /*position: relative;*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 55vh;
+    /* background: orange; */
+}
+
+.demoReel iframe{
+    height: 95%;
+    aspect-ratio: 16 / 9;
+    width: auto;
+    max-width: 100%;
+}
+
+/* horizontal scroll gallery */
+
+.scrollerContainer {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    /* align-items: center; */
+    width: 100vw;
+    overflow: hidden;
+    /* background: yellow; */
+    margin: 0 auto;
+    border-radius: 10px; /* optional for rounded container */
+}
+
+.imageScrollerH {
+    display: flex;
+    gap: 10px;
+    width: 100vw;
+    overflow-x: auto; /* keep scroll if you have more than 3 buttons */
+    scroll-behavior: smooth;
+    padding-right: 10px; /* optional */
+}
+
+.imageScrollerSingleH {
+    display: flex;
+    gap: 10px;
+    width: 100vw;
+    overflow-x: auto; /* keep scroll if you have more than 3 buttons */
+    scroll-behavior: smooth;
+    padding-right: 10px; /* optional */
+}
+
+.imageScrollerSimulation {
+    display: flex;
+    gap: 10px;
+    width: 100vw;
+    overflow-x: auto; /* keep scroll if you have more than 3 buttons */
+    scroll-behavior: smooth;
+    padding-right: 10px; /* optional */
+}
+
+.imageScrollerInteractive {
+    display: flex;
+    gap: 10px;
+    width: 100vw;
+    overflow-x: auto; /* keep scroll if you have more than 3 buttons */
+    scroll-behavior: smooth;
+    padding-right: 10px; /* optional */
+}
+
+/* Swap with div? */
+/* .imageScrollerHButton {
+    width: calc((90vw - 20px) / 3);
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+} */
+
+
+/* .imageScrollerHButton img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+} */
+
+.scrollLeft,
+.scrollRight {
+  position: absolute;
+  align-self:center;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: 1px solid white;
+  border-radius: 50%;
+  width: 7vh;
+  height: 7vh;
+  cursor: pointer;
+  z-index: 5;
+  font-size: 40px;
+  /* text-align: center;
+  line-height: 7vh; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.scrollLeft {
+  left: 10px;
+}
+
+.scrollRight {
+  right: 10px;
+}
+
+.scrollLeft img {
+    width: 60%;
+    height: 60%;
+}
+
+.scrollRight img {
+    width: 60%;
+    height: 60%;
+}
+
+/* Scoll Content Div */
+
+.scrollContentDiv {
+    /* display: flex;
+    color: white; */
+    /* background-color: purple; */
+    position: relative;
+    width: calc((90vw - 20px) / 3);
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.scrollContentSingleDiv {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.scrollContentDiv button {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: none;
+    overflow: hidden;
+    display: block;
+}
+
+.scrollContentSingleDiv button {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: none;
+    overflow: hidden;
+    display: block;
+    background-color: red;
+}
+
+.scrollContentDiv button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.scrollContentSingleDiv button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.scrollContentDiv button span {
+  position: absolute;
+  bottom: clamp(8px, 1.5%, 16px);
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  font-weight: bold;
+  padding: clamp(6px, 1vw, 12px) 10px;
+  text-align: center;
+  font-size: clamp(14px, 2vw, 24px);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.scrollContentSingleDiv button span {
+  position: absolute;
+  bottom: clamp(8px, 5.0%, 20px);
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  font-weight: bold;
+  padding: clamp(6px, 1vw, 12px) 10px;
+  text-align: center;
+  font-size: clamp(14px, 2vw, 24px);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+/* The text parts of the animation page */
+/* .animationDiv {
+    color: white;
+} */
+
+/* write up sections of animation page */
+.writeupImageRightDiv {
+  width: 100%;
+  height: 50vh;
+  /* background-color: red; */
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+
+.writeupImageRightDiv h1 {
+  height: 16%;
+  margin: 0;
+  background-color: rgba(40, 40, 40, 0.5);
+  padding-left: clamp(10px, 2vw, 30px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  
+}
+
+.writeupImageRightContent {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.writeupImageRightContent p {
+  flex: 0 0 46%;
+  margin: 0;
+  /* background-color: #cceeff; */
+  overflow-y: auto;
+  padding: 1em;
+}
+
+/* .writeupImageRightContent img {
+  flex: 1 1 auto;
+  max-width: 54%; 
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+} */
+
+
+/* left version */
+
+
+
+/* Photography */
 .photographyContent{
-    color:green;
     position: absolute;
-    top: 100px;
+    color:white;
+    top: 10vh;
+    /*  */
+    /* position: absolute; */
+    /* top: 10vh; */
+    width: 100vw;
+    height: 90vh;
 }
 .contactContent{
     color:white;
@@ -256,6 +564,61 @@ li button:hover{
 /*
 Animation
 */
+
+/* Blog */
+
+.blogContent {
+    position: absolute;
+    color:white;
+    top: 10vh;
+    width: 100vw;
+    height: 100vh;
+    background-color: red;
+
+}
+.blogEntry {
+    display: flex;
+    flex-direction: row;
+    height: 50vh;
+    background-color: orange;
+    /* overflow: hidden; */
+}
+
+.blogTextDiv {
+    background-color: rgba(149, 255, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: 100%;
+    width: 60vw;
+    padding: 2vh;
+    /* gap: 1em;
+    margin: 0; */
+    /* overflow: hidden; */
+    font-family: 'Montserrat', sans-serif;
+}
+
+.blogTextDiv h1,
+.blogTextDiv h2 {
+    margin: 0;
+}
+
+.blogImageDiv {
+    background-color: green;
+    display: flex;
+    width: 40vw;
+    justify-content: center;
+    align-items: center;
+}
+
+.blogImageDiv img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+}
+
+
+
 
 @keyframes fadeIn{
     from{opacity:0; transform: translateX(-100%);}

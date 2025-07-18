@@ -31,10 +31,7 @@ void main()
     vec3 positionA =  csm_Position + tangent.xyz * shift;
     vec3 positionB =  csm_Position + biTangent * shift;
 
-    // float wobble = simplexNoise4d(vec4(
-    //     csm_Position,
-    //     0.0
-    // ));
+    
     float wobble = getWobble(csm_Position);
     csm_Position += wobble * normal;
     positionA += getWobble(positionA) * normal;

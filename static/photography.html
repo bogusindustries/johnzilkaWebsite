@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Photography</title>
     <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
     
@@ -19,45 +22,267 @@
         </ul>
     </div>
     <div class="photographyContent">
-        <span>photography page coming soon</span>
-        <section id="pets">
-            <h2>Pet Photography</h2>
+        <div>
             <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias magnam id ratione, eaque impedit magni quibusdam necessitatibus minus mollitia, obcaecati nam ipsam dolor tenetur omnis officiis enim. Vero, dolor commodi!
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste consectetur esse optio, culpa quae adipisci necessitatibus autem! Culpa quam nisi illum, sed quo fuga illo, magnam distinctio animi suscipit necessitatibus.
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sequi adipisci dolorem, nostrum enim sunt explicabo. Fugit, vero amet ex quaerat laudantium magni nisi corporis facere quis a sit aut commodi.
-                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Deserunt accusantium libero eos officiis vero? Cum temporibus facilis a, officia incidunt sequi iure repellendus eius consequatur! Natus at quaerat esse explicabo?
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Hic nulla doloremque blanditiis in ea velit sit neque reprehenderit, omnis repudiandae est obcaecati doloribus iste error ad itaque nam ipsa similique!
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Id quae et atque quos aperiam vero impedit non consequuntur deleniti, vel sed dolore nemo laudantium totam reprehenderit nesciunt possimus! Delectus, quidem!
-                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nihil asperiores cupiditate repellat error itaque. Unde, natus. Fugit corrupti consequatur expedita, velit ea id quidem eligendi commodi nam quos facilis eveniet.
+                Lorem ipsum dolor sit amet consectetur, adipisicing elit. 
+                Commodi, assumenda repellat numquam deleniti mollitia nisi 
+                illo vel suscipit dignissimos. Voluptatum vero totam aliquam 
+                ipsa et dignissimos eum voluptatem repellendus impedit!
             </p>
+        </div>
+        <!-- Gallery Section-->
+        <section id="gallerySection">
+            <div class="scrollerContainer">
+                <button class="scrollLeft" id="galleryScrollLeftButton">
+                    <img src="UI/arrow_left.png">
+                </button>
+                <div class="imageScrollerH" id="galleryImageScroller">
+                    <div class="scrollContentDiv">
+                        <button class="imageScrollerHButton" id="petButton">
+                            <img src="images/PetImagesThumb.jpg" alt="Thumbnail 1">
+                            <span>Pets</span>
+                        </button>
+                    </div>
+                
+                    <div class="scrollContentDiv">
+                        <button class="imageScrollerHButton" id="peopleButton">
+                            <img src="images/PeopleThumb_v01.jpg" alt="Thumbnail 2">
+                            <span>People</span>
+                        </button>
+                    </div>
+                
+                    <div class="scrollContentDiv">
+                        <button class="imageScrollerHButton" id="productButton">
+                            <img src="images/ProductImagesThumb_v01.jpg" alt="Thumbnail 3">
+                            <span>Products</span>
+                        </button>
+                    </div>
+                
+                    <div class="scrollContentDiv">
+                        <button class="imageScrollerHButton" id="miscButton">
+                            <img src="images/MiscImagesThumb_v02.jpg" alt="Thumbnail 4">
+                            <span>MISC</span>
+                        </button>
+                    </div>
+                </div>
+                <button class="scrollRight" id="galleryScrollRightButton">
+                    <img src="UI/arrow_right.png">
+                </button>
+            </div>
         </section>
-        <section id="people">
-            <h2>People</h2>
-            <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Laudantium doloremque sunt praesentium minus. Dolores, explicabo iste accusamus excepturi expedita sed perferendis ducimus, autem optio, odit maiores minus illo adipisci iure?
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Possimus enim ipsum eveniet? Commodi ad, praesentium ea quis fugiat architecto sequi magnam porro ratione velit sint eos laboriosam quasi soluta maxime!
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequuntur aperiam laudantium itaque numquam! Sunt quaerat, commodi reiciendis recusandae incidunt in cumque impedit veritatis eaque nisi est porro iusto, repellendus itaque.
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nisi, eligendi, alias quibusdam odio consectetur modi sed perspiciatis officia ea ipsum adipisci praesentium provident esse fugiat voluptas nam harum impedit reiciendis?
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi saepe facere reprehenderit dolore, quasi nulla molestias a rerum ipsum illo numquam maiores aliquam eum quibusdam accusantium, dolorum quos. Unde, molestiae!
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Fuga facilis suscipit, fugit cum fugiat expedita ad sequi dignissimos ipsam nihil enim ducimus, qui consectetur ea possimus numquam et cupiditate! Itaque.
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolor esse atque perspiciatis delectus autem, laudantium, id dignissimos debitis dolores doloremque nobis tempora nesciunt. Laudantium consequatur dolorum, eum esse quia architecto.
-            </p>
+
+        <!-- Pet Section -->
+        <section id="petSection">
+            <div class="writeupImageRightDiv">
+                    <h1>Pets</h1>
+                    <div class="writeupImageRightContent">
+                        <p>
+                            Pet photography might be the most rewarding thing I do. I don't think
+                            We'll ever be able to give back to out pets what they've given us. A good
+                            place to start is by giving them a good photo.
+                        </p>
+                        <div class="scrollerContainer">
+                            <button class="scrollLeft" id="petScrollLeftButton">
+                                <img src="UI/arrow_left.png">
+                            </button>
+                            <div class="imageScrollerSingleH" id="petImageScroller">
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Pets_Group.jpg" alt="Pet group photo">
+                                        
+                                    </button>
+                                </div>
+                
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/PetImagesThumb.jpg" alt="Teddy">
+                                        
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Pets_Zamboni.jpg" alt="Zamboni">
+                                        
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Pets_Yeti.jpg" alt="Yeti">
+                                        
+                                    </button>
+                                </div>
+                            </div>
+                            <button class="scrollRight" id="petScrollRightButton">
+                                <img src="UI/arrow_right.png">
+                            </button>
+                        </div>
+                    </div>
+                </div>
         </section>
-        <section id="products">
-            <h2>Products</h2>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatum delectus labore voluptatem consequuntur itaque provident sint corrupti ullam accusantium. Officia repellat illo inventore recusandae delectus nihil ducimus in eum hic?
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque iure ipsam consectetur a illo. Quos provident repellat vitae itaque, inventore odio tempora, veritatis, ea eum cupiditate accusantium quas earum sed.
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum, quia? Porro, ipsum! Facilis molestiae voluptates minima magni beatae praesentium quod, iste accusantium aliquid atque et quo ad quos, cum odit?
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quidem illo magni architecto corrupti optio, iure similique. Aliquam tenetur voluptas beatae architecto perferendis quo quidem eos illo ea repudiandae, impedit nobis?
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam eos fugiat beatae porro iste totam officiis deserunt reiciendis magnam atque perspiciatis aperiam veritatis quibusdam sit amet, aut praesentium asperiores laboriosam?
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates quasi nemo omnis rerum minima vitae repellat facere minus reprehenderit, dolor ab eveniet qui fuga velit nam impedit eaque ipsam doloribus?
-            </p>
+
+        <!-- People Section -->
+        <section id="peopleSection">
+            <div class="writeupImageRightDiv">
+                    <h1>People</h1>
+                    <div class="writeupImageRightContent">
+                        <div class="scrollerContainer">
+                            <button class="scrollLeft" id="peopleScrollLeftButton">
+                                <img src="UI/arrow_left.png">
+                            </button>
+                            <div class="imageScrollerSimulation" id="peopleImageScroller">
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/People_Martina.jpg" alt="Thumbnail 1">
+                                        
+                                    </button>
+                                </div>
+                
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/People_Kramers.jpg" alt="Thumbnail 2">
+                                        
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/People_Joe.jpg" alt="Thumbnail 2">
+                                        
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/People_Parents.jpg" alt="Thumbnail 2">
+                                    </button>
+                                </div>
+                                
+                                
+                            </div>
+                            <button class="scrollRight" id="peopleScrollRightButton">
+                                <img src="UI/arrow_right.png">
+                            </button>
+                        </div>
+                        <p>
+                            Lorem ipsum dolor sit amet consectetur adipisicing
+                            elit. Voluptatem qui minus repudiandae sed 
+                            repellendus libero deserunt dignissimos, 
+                            velit excepturi eos? Non rem architecto illo 
+                            et quasi! Consectetur nemo perspiciatis 
+                            consequuntur.
+                        </p>
+                        
+                    </div>
+                </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="productSection">
+            <div class="writeupImageRightDiv">
+                    <h1>Products</h1>
+                    <div class="writeupImageRightContent">
+                        <p>
+                            You already know how important images are. Weather you're trying
+                            to get a client's attention, or directing your own, an image is always
+                            more engaging. An image is only one piece of the puzzle and it needs to
+                            match your message. 
+                            My experience in the advertising industry helps you get
+                            usable, on-brand images.
+                        </p>
+                        <div class="scrollerContainer">
+                            <button class="scrollLeft" id="productScrollLeftButton">
+                                <img src="UI/arrow_left.png">
+                            </button>
+                            <div class="imageScrollerInteractive" id="productImageScroller">
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Products_Purse_Layout.jpg" alt="Thumbnail 1">
+                                        
+                                    </button>
+                                </div>
+                
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Products_PencilHolder.jpg" alt="Thumbnail 2">
+                                        
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Products_Coffee.jpg" alt="Thumbnail 2">
+                                        
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Products_Purse.jpg" alt="Thumbnail 2">
+                                        
+                                    </button>
+                                </div>
+                            </div>
+                            <button class="scrollRight" id="productScrollRightButton">
+                                <img src="UI/arrow_right.png">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+        </section>
+
+        <!-- MISC Photos Section -->
+        <section id="miscSection">
+            <div class="writeupImageRightDiv">
+                    <h1>MISC</h1>
+                    <div class="writeupImageRightContent">
+                        <div class="scrollerContainer">
+                            <button class="scrollLeft" id="miscScrollLeftButton">
+                                <img src="UI/arrow_left.png">
+                            </button>
+                            <div class="imageScrollerSimulation" id="miscImageScroller">
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/MiscImagesThumb_v01.jpg" alt="Thumbnail 1">
+                                        
+                                    </button>
+                                </div>
+                
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/MISC_Columbia.jpg" alt="Thumbnail 2">
+                                        
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Misc_NewYork.jpg" alt="Thumbnail 2">
+                                        
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Misc_Pelican.jpg" alt="Thumbnail 2">
+                                        
+                                    </button>
+                                </div>
+                                
+                                
+                            </div>
+                            <button class="scrollRight" id="miscScrollRightButton">
+                                <img src="UI/arrow_right.png">
+                            </button>
+                        </div>
+                        <p>
+                            Lorem ipsum dolor sit amet consectetur adipisicing
+                            elit. Voluptatem qui minus repudiandae sed 
+                            repellendus libero deserunt dignissimos, 
+                            velit excepturi eos? Non rem architecto illo 
+                            et quasi! Consectetur nemo perspiciatis 
+                            consequuntur.
+                        </p>
+                        
+                    </div>
+                </div>
         </section>
     </div>
     
     
-    <script type="module" src="./script-trad.js"></script>
+    <script type="module" src="./script-photography.js"></script>
 </body>
 </html>

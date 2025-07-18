@@ -6,17 +6,56 @@ import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js"
 import { RectAreaLightHelper } from "three/examples/jsm/helpers/RectAreaLightHelper.js"
 import { CubeTextureLoader } from "three"
 import gsap from "gsap"
+
+// Custom Shaders
 import CustomShaderMaterial from "three-custom-shader-material/vanilla"
 import wobbleVertexShader from "./shaders/wobble/vertex.glsl"
 import wobbleFragmentShader from "./shaders/wobble/fragment.glsl"
+
 import planetVertexShader from "./shaders/planet/planetVertex.glsl"
 import planetFragmentShader from "./shaders/planet/planetFragment.glsl"
+
+import photoMoonPetVertexShader from "./shaders/photoMoonPet/photoMoonPetVertex.glsl"
+import photoMoonPetFragmentShader from "./shaders/photoMoonPet/photoMoonPetFragment.glsl"
+
+import photoMoonProductVertexShader from "./shaders/photoMoonProduct/photoMoonProductVertex.glsl"
+import photoMoonProductFragmentShader from "./shaders/photoMoonProduct/photoMoonProductFragment.glsl"
+import photoMoonWildlifeVertexShader from "./shaders/photoMoonWildlife/photoMoonWildlifeVertex.glsl"
+import photoMoonWildlifeFragmentShader from "./shaders/photoMoonWildlife/photoMoonWildlifeFragment.glsl"
+
+import photoMoonPortraitVertexShader from "./shaders/photoMoonPortrait/photoMoonPortraitVertex.glsl"
+import photoMoonPortraitFragmentShader from "./shaders/photoMoonPortrait/photoMoonPortraitFragment.glsl"
+
+import photoMoonMiscVertexShader from "./shaders/photoMoonMisc/photoMoonMiscVertex.glsl"
+import photoMoonMiscFragmentShader from "./shaders/photoMoonMisc/photoMoonMiscFragment.glsl"
+
+// Planet Animaton - Mat
+import planetAnimationVertexShader from "./shaders/animationPlanet/planetAnimationVertex.glsl"
+import planetAnimationFragmentShader from "./shaders/animationPlanet/planetAnimationFragment.glsl"
+
+
+// Modeling Mat
+import animationMoon3DVertexShader from "./shaders/animationMoon3D/animationMoon3DVertex.glsl"
+import animationMoon3DFragmentShader from "./shaders/animationMoon3D/animationMoon3DFragment.glsl"
+
+// Rigging Mat
+import animationMoonRiggingVertexShader from "./shaders/animationMoon2D/animationMoon2DVertex.glsl"
+import animationMoonRiggingFragmentShader from "./shaders/animationMoon2D/animationMoon2DFragment.glsl"
+
+// Animation Moon - Animation Mat
+import animationMoonAnimationVertexShader from "./shaders/animationMoonAnimation/animationMoonAnimationVertex.glsl"
+import animationMoonAnimationFragmentShader from "./shaders/animationMoonAnimation/animationMoonAnimationFragment.glsl"
+
+// Animation Moon - Edit Mat
+import animationMoonEditVertexShader from "./shaders/animationMoonEdit/animationMoonEditVertex.glsl"
+import animationMoonEditFragmentShader from "./shaders/animationMoonEdit/animationMoonEditFragment.glsl"
+
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js"
 //import { debug } from "three/tsl"
 //console.log(wobbleVertexShader)
 
 //console.log(CustomShaderMaterial)
-console.log('Three.js version:', THREE.REVISION);
+//console.log('Three.js version:', THREE.REVISION);
 
 const experience = new Experience(document.querySelector("canvas.webgl"))
 
@@ -39,9 +78,11 @@ const loadingManager = new THREE.LoadingManager(
     },
     (itemURL, itemsLoaded, itemsTotal) =>{
         const progressRatio = itemsLoaded / itemsTotal
+        let itemName = itemURL
         let percent = (itemsLoaded / itemsTotal) * 100
         let percentFixed = percent.toFixed(2)
         loadingType.innerHTML = `${percentFixed}%`
+        //${percentFixed}%
         //console.log(percentFixed)
     },
     (e) =>{
@@ -125,13 +166,62 @@ debugObject.colorD = '#52489f'//raised areas but darker
 //c266a7
 //52489f
 
-const planetUniforms = {
+const photoPlanetColors = {
+    colorA: '#4fa5d8',
+    colorB: '#0855b1',
+    colorC: '#111111', // --
+    colorD: '#eeeeee', // --
+    colorE: '#720bc6', //purple
+    colorF: '#056c71', //aqua
+    colorG: '#ee1d0a', //red
+    colorH: '#ee970a', //orange
+    colorI: '#04bcff', //cyan
+    colorJ: '#eaff04'
+}
+
+//const colorPicker =#279de1
+
+const planetUniforms = { // photography planet
     uPositionFrequency: new THREE.Uniform(0.4),
     uStrength: new THREE.Uniform(0.1), 
     uColorC: new THREE.Uniform(new THREE.Color(debugObject.colorC)),
     uColorD: new THREE.Uniform(new THREE.Color(debugObject.colorD))
 }
 
+const photoMoonPetUniforms = {
+    uPositionFrequency: new THREE.Uniform(1.2),
+    uStrength: new THREE.Uniform(0.05),
+    uColorLow: new THREE.Uniform(new THREE.Color(photoPlanetColors.colorI)),
+    uColorHigh: new THREE.Uniform(new THREE.Color(photoPlanetColors.colorJ))
+}
+
+const photoMoonProductUniforms = {
+    uPositionFrequency: new THREE.Uniform(3),
+    uStrength: new THREE.Uniform(0.025),
+    uColorLow: new THREE.Uniform(new THREE.Color(photoPlanetColors.colorA)),
+    uColorHigh: new THREE.Uniform(new THREE.Color(photoPlanetColors.colorB))
+}
+
+const photoMoonWildlifeUniforms = {
+    uPositionFrequency: new THREE.Uniform(0.9),
+    uStrength: new THREE.Uniform(0.1),
+    uColorLow: new THREE.Uniform(new THREE.Color(photoPlanetColors.colorC)),
+    uColorHigh: new THREE.Uniform(new THREE.Color(photoPlanetColors.colorD))
+}
+
+const photoMoonPortraitUniforms = {
+    uPositionFrequency: new THREE.Uniform(1.0),
+    uStrength: new THREE.Uniform(0.1),
+    uColorLow: new THREE.Uniform(new THREE.Color(photoPlanetColors.colorE)),
+    uColorHigh: new THREE.Uniform(new THREE.Color(photoPlanetColors.colorF))
+}
+
+const photoMoonMiscUniforms = {
+    uPositionFrequency: new THREE.Uniform(1.1),
+    uStrength: new THREE.Uniform(0.1),
+    uColorLow: new THREE.Uniform(new THREE.Color(photoPlanetColors.colorG)),
+    uColorHigh: new THREE.Uniform(new THREE.Color(photoPlanetColors.colorH))
+}
 
 const wobbleUniforms = {
     uPositionFrequency: new THREE.Uniform(1.9),
@@ -139,7 +229,230 @@ const wobbleUniforms = {
     uColorA: new THREE.Uniform(new THREE.Color(debugObject.colorA)),
     uColorB: new THREE.Uniform(new THREE.Color(debugObject.colorB))
 }
+// Planet Animation Materials
+// const planetAnimationColors = {
+//     colorA: '#4fa5d8',
+//     colorB: '#0855b1',
+//     colorC: '#111111', // --
+//     colorD: '#eeeeee', // --
+//     colorE: '#720bc6', //purple
+//     colorF: '#056c71', //aqua
+//     colorG: '#ee1d0a', //red
+//     colorH: '#ee970aff', //orange
+//     colorI: '#04bcff', //cyan
+//     colorJ: '#eaff04'
+// }
 
+const planetAnimationColors = {
+    colorA: '#14532d', // dark green
+    colorB: '#9ae62d', // lighter green
+
+    colorC: '#22543d', // dark teal-green
+    colorD: '#68d391', // lighter teal-green
+
+    colorE: '#3a3a1e', // forest dark green
+    colorF: '#d9de4a', // forest lighter green
+
+    colorG: '#166465', // moss dark green
+    colorH: '#76dee7', // moss lighter green
+
+    colorI: '#515c38', // pine dark green
+    colorJ: '#eeff00ff',  // pine lighter green
+
+    colorLowRoughness: '0.1',
+    colorHighRoughness: '0.9'
+}
+
+const planetAnimationUniforms = {
+    uPositionFrequency: new THREE.Uniform(0.4),
+    uStrength: new THREE.Uniform(0.1),
+    uColorLow: new THREE.Uniform(new THREE.Color(planetAnimationColors.colorA)),
+    uColorHigh: new THREE.Uniform(new THREE.Color(planetAnimationColors.colorB))
+}
+const planetAnimationMat = new CustomShaderMaterial({
+    // CustomShaderMaterial
+    baseMaterial: THREE.MeshPhysicalMaterial,
+    vertexShader: planetAnimationVertexShader,
+    fragmentShader: planetAnimationFragmentShader,
+    uniforms: planetAnimationUniforms,
+    silent: true,
+    
+    //MeshPhysicalMaterial
+    metalness: 0.0,
+    roughness: 0.0,
+    color: 0xffffff,
+    emissive: 0x000000,
+    transmission: 0.001,
+    ior: 1.5,
+    thickness: 1.5,
+    transparent: true,
+    wireframe: false,
+    depthWrite: false,
+    depthTest: true,
+})
+
+const planetAnimationDepthMaterial = new CustomShaderMaterial({
+    baseMaterial: THREE.MeshDepthMaterial,
+    vertexShader: planetAnimationVertexShader,
+    uniforms: planetAnimationUniforms,
+    silent: true,
+    depthPacking: THREE.RGBADepthPacking
+})
+
+// Animation Moon 3d Materials
+const animationMoon3DUniforms = {
+    uPositionFrequency: new THREE.Uniform(1.9),
+    uStrength: new THREE.Uniform(0.01),
+    uColorLow: new THREE.Uniform(new THREE.Color(planetAnimationColors.colorC)),
+    uColorHigh: new THREE.Uniform(new THREE.Color(planetAnimationColors.colorD))
+}
+const animationMoon3DMat = new CustomShaderMaterial({
+    // CustomShaderMaterial
+    baseMaterial: THREE.MeshPhysicalMaterial,
+    vertexShader: animationMoon3DVertexShader,
+    fragmentShader: animationMoon3DFragmentShader,
+    uniforms: animationMoon3DUniforms,
+    silent: true,
+    
+    //MeshPhysicalMaterial
+    metalness: 0.0,
+    roughness: 1.0,
+    color: 0xffffff,
+    emissive: 0x000000,
+    transmission: 0.1,
+    ior: 1.5,
+    thickness: 1.5,
+    transparent: true,
+    wireframe: false,
+    depthWrite: false,
+    depthTest: true,
+})
+
+const animationMoon3DDepthMaterial = new CustomShaderMaterial({
+    baseMaterial: THREE.MeshDepthMaterial,
+    vertexShader: animationMoon3DVertexShader,
+    uniforms: animationMoon3DUniforms,
+    silent: true,
+    depthPacking: THREE.RGBADepthPacking
+})
+
+// Animation Moon - Rigging - Materials
+const animationMoonRiggingUniforms = {
+    uPositionFrequency: new THREE.Uniform(0.8),
+    uStrength: new THREE.Uniform(0.01),
+    uColorLow: new THREE.Uniform(new THREE.Color(planetAnimationColors.colorE)),
+    uColorHigh: new THREE.Uniform(new THREE.Color(planetAnimationColors.colorF))
+}
+const animationMoonRiggingMat = new CustomShaderMaterial({
+    // CustomShaderMaterial
+    baseMaterial: THREE.MeshPhysicalMaterial,
+    vertexShader: animationMoonRiggingVertexShader,
+    fragmentShader: animationMoonRiggingFragmentShader,
+    uniforms: animationMoonRiggingUniforms,
+    silent: true,
+    
+    //MeshPhysicalMaterial
+    metalness: 0.0,
+    roughness: 1.0,
+    color: 0xffffff,
+    emissive: 0x000000,
+    transmission: 0.1,
+    ior: 1.5,
+    thickness: 1.5,
+    transparent: true,
+    wireframe: false,
+    depthWrite: false,
+    depthTest: true,
+})
+
+const animationMoonRiggingDepthMaterial = new CustomShaderMaterial({
+    baseMaterial: THREE.MeshDepthMaterial,
+    vertexShader: animationMoonRiggingVertexShader,
+    uniforms: animationMoonRiggingUniforms,
+    silent: true,
+    depthPacking: THREE.RGBADepthPacking
+})
+
+// Animation Moon - Animation - Materials
+const animationMoonAnimationUniforms = {
+    uPositionFrequency: new THREE.Uniform(0.65),
+    uStrength: new THREE.Uniform(0.15),
+    uColorLow: new THREE.Uniform(new THREE.Color(planetAnimationColors.colorG)),
+    uColorHigh: new THREE.Uniform(new THREE.Color(planetAnimationColors.colorH))
+}
+const animationMoonAnimationMat = new CustomShaderMaterial({
+    // CustomShaderMaterial
+    baseMaterial: THREE.MeshPhysicalMaterial,
+    vertexShader: animationMoonAnimationVertexShader,
+    fragmentShader: animationMoonAnimationFragmentShader,
+    uniforms: animationMoonAnimationUniforms,
+    silent: true,
+    
+    //MeshPhysicalMaterial
+    metalness: 0.0,
+    roughness: 1.0,
+    color: 0xffffff,
+    emissive: 0x000000,
+    transmission: 0.1,
+    ior: 1.5,
+    thickness: 1.5,
+    transparent: true,
+    wireframe: false,
+    depthWrite: false,
+    depthTest: true,
+})
+
+const animationMoonAnimationDepthMaterial = new CustomShaderMaterial({
+    baseMaterial: THREE.MeshDepthMaterial,
+    vertexShader: animationMoonAnimationVertexShader,
+    uniforms: animationMoonAnimationUniforms,
+    silent: true,
+    depthPacking: THREE.RGBADepthPacking
+})
+
+// Animation Moon - Edit - Materials
+const animationMoonEditUniforms = {
+    uPositionFrequency: new THREE.Uniform(0.65),
+    uStrength: new THREE.Uniform(0.2),
+    uColorLow: new THREE.Uniform(new THREE.Color(planetAnimationColors.colorI)),
+    uColorHigh: new THREE.Uniform(new THREE.Color(planetAnimationColors.colorJ)),
+    uColorLowRoughness: new THREE.Uniform(planetAnimationColors.colorLowRoughness),
+    uColorHighRoughness: new THREE.Uniform(planetAnimationColors.colorHighRoughness)
+}
+
+
+
+const animationMoonEditMat = new CustomShaderMaterial({
+    // CustomShaderMaterial
+    baseMaterial: THREE.MeshPhysicalMaterial,
+    vertexShader: animationMoonEditVertexShader,
+    fragmentShader: animationMoonEditFragmentShader,
+    uniforms: animationMoonEditUniforms,
+    silent: true,
+    
+    //MeshPhysicalMaterial
+    metalness: 0.0,
+    roughness: 1.0,
+    color: 0xffffff,
+    emissive: 0x000000,
+    transmission: 0.1,
+    ior: 1.5,
+    thickness: 1.5,
+    transparent: true,
+    wireframe: false,
+    depthWrite: false,
+    depthTest: true,
+})
+
+const animationMoonEditDepthMaterial = new CustomShaderMaterial({
+    baseMaterial: THREE.MeshDepthMaterial,
+    vertexShader: animationMoonEditVertexShader,
+    uniforms: animationMoonEditUniforms,
+    silent: true,
+    depthPacking: THREE.RGBADepthPacking
+})
+
+// Planet Photography Materials
 const planetAMat = new CustomShaderMaterial({
     // CustomShaderMaterial
     baseMaterial: THREE.MeshPhysicalMaterial,
@@ -150,15 +463,125 @@ const planetAMat = new CustomShaderMaterial({
     
     //MeshPhysicalMaterial
     metalness: 0.0,
-    roughness: 0.3,
+    roughness: 1.0,
     color: 0xffffff,
     emissive: 0x000000,
-    transmission: 0,
+    transmission: 0.1,
     ior: 1.5,
     thickness: 1.5,
     transparent: true,
-    wireframe: false
+    wireframe: false,
+    depthWrite: false,
+    depthTest: true,
+})
 
+//planetAMat.alphaTest = 0.01
+
+// Photo Moon Pet Material
+const photoMoonPetMat = new CustomShaderMaterial({
+    // CustomShaderMaterial
+    baseMaterial: THREE.MeshPhysicalMaterial,
+    vertexShader: photoMoonPetVertexShader
+,
+    fragmentShader: photoMoonPetFragmentShader,
+    uniforms: photoMoonPetUniforms,
+    silent: true,
+    
+    //MeshPhysicalMaterial
+    metalness: 0.0,
+    roughness: 0.3,
+    color: 0xffffff,
+    emissive: 0x000000,
+    transmission: 0.1,
+    ior: 1.5,
+    thickness: 1.5,
+    transparent: true,
+    wireframe: false,
+})
+
+// photo moon A mat product photos
+const photoMoonProductMat = new CustomShaderMaterial({
+    // CustomShaderMaterial
+    baseMaterial: THREE.MeshPhysicalMaterial,
+    vertexShader: photoMoonProductVertexShader
+,
+    fragmentShader: photoMoonProductFragmentShader,
+    uniforms: photoMoonProductUniforms,
+    silent: true,
+    
+    //MeshPhysicalMaterial
+    metalness: 0.0,
+    roughness: 0.3,
+    color: 0xffffff,
+    emissive: 0x000000,
+    transmission: 0.1,
+    ior: 1.5,
+    thickness: 1.5,
+    transparent: true,
+    wireframe: false,
+})
+
+// wildlife photo mat
+const photoMoonWildlifeMat = new CustomShaderMaterial({
+    // CustomShaderMaterial
+    baseMaterial: THREE.MeshPhysicalMaterial,
+    vertexShader: photoMoonWildlifeVertexShader,
+    fragmentShader: photoMoonWildlifeFragmentShader,
+    uniforms: photoMoonWildlifeUniforms,
+    silent: true,
+    
+    //MeshPhysicalMaterial
+    metalness: 0.0,
+    roughness: 0.3,
+    color: 0xffffff,
+    emissive: 0x000000,
+    transmission: 0.1,
+    ior: 1.5,
+    thickness: 1.5,
+    transparent: true,
+    wireframe: false,
+})
+
+// photo moon portrait mat
+const photoMoonPortraitMat = new CustomShaderMaterial({
+    // CustomShaderMaterial
+    baseMaterial: THREE.MeshPhysicalMaterial,
+    vertexShader: photoMoonPortraitVertexShader,
+    fragmentShader: photoMoonPortraitFragmentShader,
+    uniforms: photoMoonPortraitUniforms,
+    silent: true,
+    
+    //MeshPhysicalMaterial
+    metalness: 0.0,
+    roughness: 0.3,
+    color: 0xffffff,
+    emissive: 0x000000,
+    transmission: 0.1,
+    ior: 1.5,
+    thickness: 1.5,
+    transparent: true,
+    wireframe: false,
+})
+
+// photo moon misc mat
+const photoMoonMiscMat = new CustomShaderMaterial({
+    // CustomShaderMaterial
+    baseMaterial: THREE.MeshPhysicalMaterial,
+    vertexShader: photoMoonMiscVertexShader,
+    fragmentShader: photoMoonMiscFragmentShader,
+    uniforms: photoMoonMiscUniforms,
+    silent: true,
+    
+    //MeshPhysicalMaterial
+    metalness: 0.0,
+    roughness: 0.3,
+    color: 0xffffff,
+    emissive: 0x000000,
+    transmission: 0.1,
+    ior: 1.5,
+    thickness: 1.5,
+    transparent: true,
+    wireframe: false,
 })
 
 const wobbleMat = new CustomShaderMaterial({
@@ -173,7 +596,7 @@ const wobbleMat = new CustomShaderMaterial({
     metalness: 0.4,
     roughness: 1.0,
     color: 0xffffff,
-    transmission: 0,
+    transmission: 0.1,
     ior: 1.5,
     thickness: 1.5,
     transparent: true,
@@ -195,7 +618,23 @@ const depthMaterial = new CustomShaderMaterial({
 
 })
 
-const sunColor = textureLoader.load("./planetMaps/sun_2k.jpg")
+const photoPlanetDepthMaterial = new CustomShaderMaterial({
+    baseMaterial: THREE.MeshDepthMaterial,
+    vertexShader: planetVertexShader,
+    uniforms: photoMoonPetUniforms,
+    silent: true,
+    depthPacking: THREE.RGBADepthPacking
+})
+
+const photoMoonPetDepthMaterial = new CustomShaderMaterial({
+    baseMaterial: THREE.MeshDepthMaterial,
+    vertexShader: photoMoonPetVertexShader,
+    uniforms: photoMoonPetUniforms,
+    silent: true,
+    depthPacking: THREE.RGBADepthPacking
+})
+
+const sunColor = textureLoader.load("./planetMaps/sun_1k.jpg")
 const sunMat = new THREE.MeshPhysicalMaterial({
     color:0xffffff,
     emissive: 0xffffff,
@@ -242,6 +681,7 @@ const contactMesh = new THREE.Mesh(
     contactPlanetGeo,
     wobbleMat
 )
+contactMesh.customDepthMaterial = depthMaterial
 contactMesh.castShadow = true
 contactMesh.receiveShadow = true
 contactMesh.rotation.order = "ZYX"
@@ -312,24 +752,39 @@ const landscapeAmplitude = 25
 const landscapeSpeed = .1
 const landscapeOffset = Math.PI * 1.4
 
-// Animation Planet
+// Animation Planet (3D Generalist Planet)
 let animOrbitPath
 const animOrbit = new THREE.Group()
 scene.add(animOrbit)
-const animTilt = 20 * (Math.PI / 180)
-const animOrbitAmplitude = 100
-const animSpeed = .0005
-const animOffset = Math.PI * .05
+const animTilt = 20 * (Math.PI / 180) // axis tilt (degrees? * (Math.PI / 180))
+const animOrbitAmplitude = 100 // distance from Sun
+const planetAnimationOrbitSpeed = 0.0 //.0005 // controls orbit speed
+const animOffset = Math.PI * 0.01 // offsets planet position in orbit
 
+// Modeling Moon
 let mayaOrbitPath
 const mayaAmplitude = 6
 const mayaSpeed = 0.1
-const mayaOffset = 0
+const mayaOffset = Math.PI * 1.5
 
+// Rigging Moon
 let aeOrbitPath
 const aeAmplitude = 15
-const aeSpeed = 0.1
-const aeOffset = 0
+const aeSpeed = 0.09
+const aeOffset = Math.PI * 1.25
+
+// Animation Moon
+let animationMoonOrbitPath
+const animationMoonAmplitude = 22
+const animationMoonOrbitSpeed = 0.1
+const animationMoonOffset = Math.PI * 0.6
+
+// Edit Moon
+let editMoonOrbitPath
+const editMoonAmplitude = 27
+const editMoonOrbitSpeed = 0.01
+const editMoonOffset = Math.PI * 0.5
+
 
 
 modelLoader.load(
@@ -339,7 +794,7 @@ modelLoader.load(
         fbx.traverse((child)=>{
             if(child instanceof THREE.Line){
                 child.material = orbitPathMat
-                for(let i = 0; i < 14; i ++){
+                for(let i = 0; i < 16; i ++){
                     const childClone = child.clone()
                     scene.add(childClone)
                     orbitPaths.push(childClone)
@@ -357,8 +812,10 @@ modelLoader.load(
                     portraitOrbitPath,
                     landscapeOrbitPath,
                     animOrbitPath,
-                    mayaOrbitPath,
-                    aeOrbitPath,
+                    mayaOrbitPath,//modeling
+                    aeOrbitPath,//rigging
+                    animationMoonOrbitPath,//animation
+                    editMoonOrbitPath
                 ] = orbitPaths
             }
         })
@@ -419,6 +876,12 @@ function setAnimOrbits(){
 
     aeOrbitPath.scale.set(aeAmplitude, aeAmplitude, aeAmplitude)
     aeOrbitPath.rotation.set(0,0, animTilt)
+
+    animationMoonOrbitPath.scale.set(animationMoonAmplitude, animationMoonAmplitude, animationMoonAmplitude)
+    animationMoonOrbitPath.rotation.set(0, 0, animTilt)
+
+    editMoonOrbitPath.scale.set(editMoonAmplitude, editMoonAmplitude, editMoonAmplitude)
+    editMoonOrbitPath.rotation.set(0, 0, animTilt)
 }
 
 
@@ -437,55 +900,113 @@ const sunMesh = new THREE.Mesh(
     sunMat
 )
 sunMesh.position.set(0,0,0)
+sunMesh.name = "Sun Mesh"
 scene.add(sunMesh)
 
 //sunMesh.castShadow = true
+
+// Planet Photography Geometry
 let icosahedron = new THREE.IcosahedronGeometry(5, 50)
 icosahedron = mergeVertices(icosahedron)
 icosahedron.computeTangents()
-const cameraMesh = new THREE.Mesh(// photography planet geo
+const planetPhotography = new THREE.Mesh(// photography planet geo
     //new THREE.SphereGeometry(5, 64, 64), 
     icosahedron,
-    planetAMat
+    planetAMat,
     //material
     //planetAMat
 )
-cameraMesh.customDepthMaterial = depthMaterial;
-cameraMesh.castShadow = true
-cameraMesh.receiveShadow = true
-scene.add(cameraMesh)
+planetPhotography.customDepthMaterial = photoPlanetDepthMaterial
+planetPhotography.receiveShadow = true
+planetPhotography.castShadow = true
+planetPhotography.frustumCulled = false
+planetPhotography.name = "Planet Photography"
+scene.add(planetPhotography)
 
-//cameraMesh.rotation.reorder("ZXY")
-//cameraMesh.rotation.z = photoAngle + (Math.PI / 4.0)
-cameraMesh.rotation.z = photoAngle * (Math.PI/180)
+planetPhotography.geometry.computeBoundingSphere()
+planetPhotography.geometry.boundingSphere.radius *= 3
+//const boxHelper = new THREE.BoxHelper(planetPhotography
+//, 0xff00ff)
+//scene.add(boxHelper)
+planetPhotography.rotation.z = photoAngle * (Math.PI/180)
 
-
-const animMesh = new THREE.Mesh(
-    new THREE.BoxGeometry(5,5,5), 
-    material
-    //planetAMat
+// Animation Planet
+let animationPlanetGeo = new THREE.IcosahedronGeometry(4, 50)
+animationPlanetGeo = mergeVertices(animationPlanetGeo)
+animationPlanetGeo.computeTangents()
+const planetAnimation = new THREE.Mesh( 
+    //new THREE.BoxGeometry(5,5,5), 
+    animationPlanetGeo,
+    //material
+    planetAnimationMat
 )
-animMesh.castShadow = true
-animMesh.receiveShadow = true
-scene.add(animMesh)
+planetAnimation.depthMaterial = planetAnimationDepthMaterial
+planetAnimation.castShadow = true
+planetAnimation.receiveShadow = true
+scene.add(planetAnimation)
 
+
+// Animation Moon 3D (Modeling)
+let animationMoon3DGeo = new THREE.IcosahedronGeometry(1, 50)
+animationMoon3DGeo = mergeVertices(animationMoon3DGeo)
+animationMoon3DGeo.computeTangents()
 const animMoonA = new THREE.Mesh(
-    new THREE.SphereGeometry(1, 10, 10),
-    material
+    //new THREE.SphereGeometry(1, 10, 10),
+    animationMoon3DGeo,
+    animationMoon3DMat
 )
 
+animMoonA.depthMaterial = animationMoon3DDepthMaterial
 animMoonA.castShadow = true
 animMoonA.receiveShadow = true
 scene.add(animMoonA)
 
-const animMoonB = new THREE.Mesh(
-    new THREE.SphereGeometry(1, 10, 10),
-    material
+// Animation Moon 2D (Rigging)
+let animationMoonRiggingGeo = new THREE.IcosahedronGeometry(1, 50)
+animationMoonRiggingGeo = mergeVertices(animationMoon3DGeo)
+animationMoonRiggingGeo.computeTangents()
+const animationMoonRiggingMesh = new THREE.Mesh(
+    //new THREE.SphereGeometry(1, 10, 10),
+    animationMoonRiggingGeo,
+    animationMoonRiggingMat
 )
 
-animMoonB.castShadow = true
-animMoonB.receiveShadow = true
-scene.add(animMoonB)
+animationMoonRiggingMesh.depthMaterial = animationMoonRiggingDepthMaterial
+animationMoonRiggingMesh.castShadow = true
+animationMoonRiggingMesh.receiveShadow = true
+scene.add(animationMoonRiggingMesh)
+
+// Animation Moon - Animation
+let animationMoonAnimationGeo = new THREE.IcosahedronGeometry(1, 50)
+animationMoonAnimationGeo = mergeVertices(animationMoonAnimationGeo)
+animationMoonAnimationGeo.computeTangents()
+const animationMoonAnimationMesh = new THREE.Mesh(
+    //new THREE.SphereGeometry(1, 10, 10),
+    animationMoonAnimationGeo,
+    animationMoonAnimationMat
+)
+
+animationMoonAnimationMesh.depthMaterial = animationMoonAnimationDepthMaterial
+animationMoonAnimationMesh.castShadow = true
+animationMoonAnimationMesh.receiveShadow = true
+scene.add(animationMoonAnimationMesh)
+
+// Animation Moon - Edit
+let animationMoonEditGeo = new THREE.IcosahedronGeometry(1, 50)
+animationMoonEditGeo = mergeVertices(animationMoonEditGeo)
+animationMoonEditGeo.computeTangents()
+const animationMoonEditMesh = new THREE.Mesh(
+    //new THREE.SphereGeometry(1, 10, 10),
+    animationMoonEditGeo,
+    animationMoonEditMat
+)
+
+animationMoonEditMesh.depthMaterial = animationMoonEditDepthMaterial
+animationMoonEditMesh.castShadow = true
+animationMoonEditMesh.receiveShadow = true
+scene.add(animationMoonEditMesh)
+
+
 
 modelLoader.load(
     "./models/Cassini.fbx",
@@ -631,13 +1152,6 @@ instaGroup.rotation.z = contactRadians
 
 scene.add(instaGroup)
 
-// const linkedInMesh = new THREE.Mesh(
-//     new THREE.BoxGeometry(1, 1, 1), 
-//     material
-// )
-// linkedInMesh.castShadow = true
-// linkedInMesh.receiveShadow = true
-// linkedInGroup.add(linkedInMesh)
 linkedInGroup.scale.set(0.25, 0.25, 0.25)
 linkedInGroup.rotation.z = contactRadians
 scene.add(linkedInGroup)
@@ -646,63 +1160,100 @@ emailGroup.scale.set(0.25, 0.25, 0.25)
 emailGroup.rotation.z = contactRadians
 scene.add(emailGroup)
 
-const dogColor = textureLoader.load("./textures/Labrador.jpg")
-let dogModel = new THREE.Mesh()
+// const dogColor = textureLoader.load("./textures/Labrador.jpg")
+// let dogModel = new THREE.Mesh()
 
-modelLoader.load(
-    "./models/dogRun.fbx",
-    (fbx) =>{
-        //console.log(fbx)
-        fbx.traverse((child)=>{
-            if(child instanceof THREE.Mesh){
-                let geo = child.geometry
-                let mat = new THREE.MeshBasicMaterial({
-                    color:0xffffff,
-                    map: dogColor,
-                    //emissive: 0xffffff,
-                    //emissiveIntensity: 1,
-                    //emissiveMap: dogColor
-                })
-                dogModel = new THREE.Mesh(geo, mat)
-                dogModel.castShadow = true
-                dogModel.receiveShadow = true
-                dogModel.scale.x = 0.015
-                dogModel.scale.y = 0.015
-                dogModel.scale.z = 0.015
-                scene.add(dogModel)
-            }
-        })
-    }
+// modelLoader.load(
+//     "./models/dogRun.fbx",
+//     (fbx) =>{
+//         //console.log(fbx)
+//         fbx.traverse((child)=>{
+//             if(child instanceof THREE.Mesh){
+//                 let geo = child.geometry
+//                 let mat = new THREE.MeshBasicMaterial({
+//                     color:0xffffff,
+//                     map: dogColor,
+//                     //emissive: 0xffffff,
+//                     //emissiveIntensity: 1,
+//                     //emissiveMap: dogColor
+//                 })
+//                 dogModel = new THREE.Mesh(geo, mat)
+//                 dogModel.castShadow = true
+//                 dogModel.receiveShadow = true
+//                 dogModel.scale.x = 0.015
+//                 dogModel.scale.y = 0.015
+//                 dogModel.scale.z = 0.015
+//                 scene.add(dogModel)
+//             }
+//         })
+//     }
+// )
+
+let petPhotoMoonGeo = new THREE.IcosahedronGeometry(1, 20)
+petPhotoMoonGeo = mergeVertices(petPhotoMoonGeo)
+petPhotoMoonGeo.computeTangents()
+const petMoon = new THREE.Mesh(
+    //new THREE.SphereGeometry(1, 16, 16), 
+    petPhotoMoonGeo,
+    photoMoonPetMat
 )
 
+petMoon.customDepthMaterial = photoMoonPetDepthMaterial
+petMoon.castShadow = true
+petMoon.receiveShadow = true
+
+scene.add(petMoon)
+
+// Product Moon
+let productPhotoMoonGeo = new THREE.IcosahedronGeometry(1, 20)
+productPhotoMoonGeo = mergeVertices(productPhotoMoonGeo)
+productPhotoMoonGeo.computeTangents()
 const productMoon = new THREE.Mesh(
-    new THREE.SphereGeometry(1, 16, 16), 
-    material
+    //new THREE.SphereGeometry(1, 16, 16), 
+    productPhotoMoonGeo,
+    photoMoonProductMat
 )
+
 productMoon.castShadow = true
 productMoon.receiveShadow = true
 
 scene.add(productMoon)
 
+
+let wildlifePhotoMoonGeo = new THREE.IcosahedronGeometry(1, 20)
+wildlifePhotoMoonGeo = mergeVertices(wildlifePhotoMoonGeo)
+wildlifePhotoMoonGeo.computeTangents()
 const wildlifeMoon = new THREE.Mesh(
-    new THREE.SphereGeometry(1, 16, 16),
-    material
+    //new THREE.SphereGeometry(1, 16, 16),
+    wildlifePhotoMoonGeo,
+    photoMoonWildlifeMat
 )
 wildlifeMoon.castShadow = true
 wildlifeMoon.receiveShadow = true
 scene.add(wildlifeMoon)
 
+
+//Photo Portrait Moon
+let portraitPhotoMoonGeo = new THREE.IcosahedronGeometry(1,20)
+portraitPhotoMoonGeo = mergeVertices(portraitPhotoMoonGeo)
+portraitPhotoMoonGeo.computeTangents()
 const portraitMoon = new THREE.Mesh(
-    new THREE.SphereGeometry(1, 16, 16),
-    material
+    //new THREE.SphereGeometry(1, 16, 16),
+    portraitPhotoMoonGeo,
+    photoMoonPortraitMat
 )
 portraitMoon.castShadow = true
 portraitMoon.receiveShadow = true
 scene.add(portraitMoon)
 
+// Photo Moon Misc
+let miscPhotoMoonGeo = new THREE.IcosahedronGeometry(1,20)
+miscPhotoMoonGeo = mergeVertices(miscPhotoMoonGeo)
+miscPhotoMoonGeo.computeTangents()
 const landscapeMoon = new THREE.Mesh(
-    new THREE.SphereGeometry(1, 16, 16),
-    material
+    //new THREE.SphereGeometry(1, 16, 16),
+    miscPhotoMoonGeo,
+    photoMoonMiscMat
 )
 landscapeMoon.castShadow = true
 landscapeMoon.receiveShadow = true
@@ -716,7 +1267,7 @@ PointLight.shadow.mapSize.height = 4096
 PointLight.position.set(0 ,0, 0)
 scene.add(PointLight)
 
-const ambientLight = new THREE.AmbientLight(0xffffff, .02)
+const ambientLight = new THREE.AmbientLight(0xffffff, .08)
 scene.add(ambientLight)
 
 const spotLight = new THREE.SpotLight(0xffffff, 200,80,Math.PI * 0.3,1,2)
@@ -771,7 +1322,10 @@ window.addEventListener("mousemove", (e) =>{
 })
 
 // Handles 3D object clicking
+// prevent raycasting till first click
+let raycastEnabled = false
 window.addEventListener("mousedown", () => {
+    raycastEnabled = true
     if (currentIntersect){
         switch(currentIntersect.object){
             case sunMesh:
@@ -780,11 +1334,14 @@ window.addEventListener("mousedown", () => {
             case contactMesh:
                 clickContacts(contactMesh)
                 break
-            case cameraMesh:
-                clickPhotography(cameraMesh)
+            case planetPhotography
+        :
+                clickPhotography(planetPhotography
+                
+                )
                 break
-            case animMesh:
-                clickAnimation(animMesh)
+            case planetAnimation:
+                clickAnimation(planetAnimation)
                 break
             default:
                 break
@@ -808,6 +1365,7 @@ function hideAllSections() {
 }
 
 function clickSection(sectionId, targetObject, posOffsetX, posOffsetY, posOffsetZ, rotOffsetY) {
+    console.log("click Selection")
     hideAllSections() // Hide all sections before showing the target one
 
     // Set section visibility
@@ -863,11 +1421,13 @@ document.getElementById("homeButton").addEventListener("click", function(){
 })
 
 document.getElementById("animationButton").addEventListener("click", function(){
-    clickAnimation(animMesh)
+    clickAnimation(planetAnimation)
 })
 
 document.getElementById("photographyButton").addEventListener("click", function(){
-    clickPhotography(cameraMesh)
+    clickPhotography(planetPhotography
+    
+    )
 })
 
 document.getElementById("blogButton").addEventListener("click", function(){
@@ -894,13 +1454,13 @@ document.getElementById("photographyProductButton").addEventListener("click", fu
 })
 
 document.getElementById("animation3DButton").addEventListener("click", function(){
-    window.location.href="/animation-3d.html#animation3D"
+    window.location.href="/animation-3d.html"
 })
 document.getElementById("animationSimButton").addEventListener("click", function(){
-    window.location.href="/animation-3d.html#animationSim"
+    window.location.href="/animation-3d.html"
 })
 document.getElementById("animation2DButton").addEventListener("click", function(){
-    window.location.href="/animation-3d.html#animation2D"
+    window.location.href="/animation-3d.html"
 })
 document.getElementById("youtubeButton").addEventListener("click", function(){
     //window.location.href="/contact.html"
@@ -925,12 +1485,17 @@ closeButtons.forEach(button =>{
 })
 
 // Camera
-const camera = new THREE.PerspectiveCamera(45, sizes.width / sizes.height) 
+const camera = new THREE.PerspectiveCamera(
+    45, 
+    sizes.width / sizes.height,
+    0.01,
+    5000
+) 
 
 camera.position.z = 140
 camera.position.y = 10
 camera.position.x = 0
-camera.lookAt(0,0,0)
+camera.lookAt(0,100, 0) // seems to be overridden somewhere
 scene.add(camera) 
 
 //renderer 
@@ -960,8 +1525,15 @@ flyControls.rollSpeed = Math.PI / 24
 flyControls.dragToLook = false
 
 let currentIntersect
-const clickable = [sunMesh, contactMesh, cameraMesh, animMesh]
+// Clickable Objects
+const clickable = [
+    sunMesh, 
+    contactMesh, 
+    planetPhotography, 
+    planetAnimation
+]
 const clock = new THREE.Clock() 
+
 //animation 
 //tick is basically an update function 
 const tick = () =>{
@@ -980,9 +1552,9 @@ const tick = () =>{
     photographyOrbit.position.z = photoAmplitude * Math.cos((elapsedTime * photoSpeed) + photoOffset)
     
     //animOrbit
-    animOrbit.position.x = animOrbitAmplitude * Math.sin((elapsedTime * animSpeed) + animOffset)
-    //animOrbit.position.y = animOrbitAmplitude * Math.sin((animTilt) * Math.sin((elapsedTime * animSpeed)))
-    animOrbit.position.z = animOrbitAmplitude * Math.cos((elapsedTime * animSpeed) + animOffset)
+    animOrbit.position.x = animOrbitAmplitude * Math.sin((elapsedTime * planetAnimationOrbitSpeed) + animOffset)
+    //animOrbit.position.y = animOrbitAmplitude * Math.sin((animTilt) * Math.sin((elapsedTime * planetAnimationOrbitSpeed)))
+    animOrbit.position.z = animOrbitAmplitude * Math.cos((elapsedTime * planetAnimationOrbitSpeed) + animOffset)
 
     // contanct Orbits
     contactMesh.position.x = contactOrbit.position.x 
@@ -1049,9 +1621,16 @@ const tick = () =>{
     emailGroup.position.y = contactOrbit.position.y + (emailAmplitude * Math.sin(contactRadians) * Math.sin((elapsedTime * emailSpeed) + emailOffset))
 
     // photo moon orbits
-    cameraMesh.position.x = photographyOrbit.position.x
-    cameraMesh.position.y = photographyOrbit.position.y
-    cameraMesh.position.z = photographyOrbit.position.z
+    //planetPhotography
+    //.rotation.y += elapsedTime
+    planetPhotography
+.position.x = photographyOrbit.position.x
+    planetPhotography
+.position.y = photographyOrbit.position.y
+    planetPhotography
+.position.z = photographyOrbit.position.z
+
+    //boxHelper.update()
 
     if(petOrbitPath){
         petOrbitPath.position.x = photographyOrbit.position.x
@@ -1060,10 +1639,17 @@ const tick = () =>{
     }
 
     const petMoonRadius = (Math.sin(photoRadians) * petAmplitude) / (Math.tan(photoRadians)) 
-    dogModel.rotation.set(0,0,photoRadians)
-    dogModel.position.x = photographyOrbit.position.x + (petMoonRadius * Math.sin((elapsedTime * petSpeed) + petOffset)) // X position of the moon
-    dogModel.position.z = photographyOrbit.position.z + (petAmplitude * Math.cos((elapsedTime * petSpeed) + petOffset)) // Z position of the moon
-    dogModel.position.y = photographyOrbit.position.y + (petAmplitude * Math.sin(photoRadians) * Math.sin((elapsedTime * petSpeed) + petOffset))
+    //dogModel.rotation.set(0,0,photoRadians)
+    //dogModel.position.x = photographyOrbit.position.x + (petMoonRadius * Math.sin((elapsedTime * petSpeed) + petOffset)) // X position of the moon
+    //dogModel.position.z = photographyOrbit.position.z + (petAmplitude * Math.cos((elapsedTime * petSpeed) + petOffset)) // Z position of the moon
+    //dogModel.position.y = photographyOrbit.position.y + (petAmplitude * Math.sin(photoRadians) * Math.sin((elapsedTime * petSpeed) + petOffset))
+
+    petMoon.rotation.set(0,0, (photoRadians + 20.0))
+    petMoon.rotation.y = elapsedTime * 0.5
+    
+    petMoon.position.x = photographyOrbit.position.x + (petMoonRadius * Math.sin((elapsedTime * petSpeed) + petOffset)) // X position of the moon
+    petMoon.position.z = photographyOrbit.position.z + (petAmplitude * Math.cos((elapsedTime * petSpeed) + petOffset)) // Z position of the moon
+    petMoon.position.y = photographyOrbit.position.y + (petAmplitude * Math.sin(photoRadians) * Math.sin((elapsedTime * petSpeed) + petOffset))
 
     if(productOrbitPath){
         productOrbitPath.position.x = photographyOrbit.position.x
@@ -1073,6 +1659,7 @@ const tick = () =>{
 
     // Calculate the moon's position around photographyOrbit
     const productMoonRadius = (Math.sin(photoRadians) * productAmplitude) / (Math.tan(photoRadians)) 
+    productMoon.rotation.y = elapsedTime * 0.25
     productMoon.position.x = photographyOrbit.position.x + (productMoonRadius * Math.sin((elapsedTime * productSpeed) + productOffset)) // X position of the moon
     productMoon.position.z = photographyOrbit.position.z + (productAmplitude * Math.cos((elapsedTime * productSpeed) + productOffset)) // Z position of the moon
     productMoon.position.y = photographyOrbit.position.y + (productAmplitude * Math.sin(photoRadians) * Math.sin((elapsedTime * productSpeed) + productOffset)) // Y position based on tilt
@@ -1085,7 +1672,7 @@ const tick = () =>{
     }
 
     const wildlifeMoonRadius = (Math.sin(photoRadians) * wildlifeAmplitude) / (Math.tan(photoRadians))
-
+    wildlifeMoon.rotation.y = elapsedTime * 0.05
     wildlifeMoon.position.x = photographyOrbit.position.x + (wildlifeMoonRadius * Math.sin((elapsedTime * wildlifeSpeed) + wildlifeOffset))
     wildlifeMoon.position.z = photographyOrbit.position.z + (wildlifeAmplitude * Math.cos((elapsedTime * wildlifeSpeed) + wildlifeOffset))
     wildlifeMoon.position.y = photographyOrbit.position.y + (wildlifeAmplitude * Math.sin(photoRadians) * Math.sin((elapsedTime * wildlifeSpeed) + wildlifeOffset))
@@ -1097,7 +1684,7 @@ const tick = () =>{
     }
 
     const portraitMoonRadius = (Math.sin(photoRadians) * portraitAmplitude) / (Math.tan(photoRadians))
-
+    portraitMoon.rotation.y = elapsedTime * 0.04
     portraitMoon.position.x = photographyOrbit.position.x + (portraitMoonRadius * Math.sin((elapsedTime * portraitSpeed) + portraitOffset))
     portraitMoon.position.z = photographyOrbit.position.z + (portraitAmplitude * Math.cos((elapsedTime * portraitSpeed) + portraitOffset))
     portraitMoon.position.y = photographyOrbit.position.y + (portraitAmplitude * Math.sin(photoRadians) * Math.sin((elapsedTime * portraitSpeed) + portraitOffset))
@@ -1109,26 +1696,39 @@ const tick = () =>{
     }
 
     const landscapeMoonRadius = (Math.sin(photoRadians) * landscapeAmplitude) / (Math.tan(photoRadians))
-
+    landscapeMoon.rotation.y = elapsedTime * 0.3
     landscapeMoon.position.x = photographyOrbit.position.x + (landscapeMoonRadius * Math.sin((elapsedTime * landscapeSpeed) + landscapeOffset))
     landscapeMoon.position.z = photographyOrbit.position.z + (landscapeAmplitude * Math.cos((elapsedTime * landscapeSpeed) + landscapeOffset))
     landscapeMoon.position.y = photographyOrbit.position.y + (landscapeAmplitude * Math.sin(photoRadians) * Math.sin((elapsedTime * landscapeSpeed) + landscapeOffset))
 
     //anim
-    animMesh.position.x = animOrbit.position.x
-    animMesh.position.y = animOrbit.position.y
-    animMesh.position.z = animOrbit.position.z
+    planetAnimation.position.x = animOrbit.position.x
+    planetAnimation.position.y = animOrbit.position.y
+    planetAnimation.position.z = animOrbit.position.z
 
     const animMoonAOrbitRadius = (Math.sin(animTilt) * mayaAmplitude) / (Math.tan(animTilt))
     animMoonA.position.x = animOrbit.position.x + (animMoonAOrbitRadius * Math.sin((elapsedTime * mayaSpeed) + mayaOffset))
     animMoonA.position.z = animOrbit.position.z + (mayaAmplitude * Math.cos((elapsedTime * mayaSpeed) + mayaOffset))
     animMoonA.position.y = animOrbit.position.y + (mayaAmplitude * Math.sin(animTilt) * Math.sin((elapsedTime * mayaSpeed) + mayaOffset))
 
-    const animMoonBOrbitRadius = (Math.sin(animTilt) * aeAmplitude) / (Math.tan(animTilt))
-    animMoonB.position.x = animOrbit.position.x + (animMoonBOrbitRadius * Math.sin((elapsedTime * aeSpeed) + aeOffset))
-    animMoonB.position.z = animOrbit.position.z + (aeAmplitude * Math.cos((elapsedTime * aeSpeed) + aeOffset))
-    animMoonB.position.y = animOrbit.position.y + (aeAmplitude * Math.sin(animTilt) * Math.sin((elapsedTime * aeSpeed) + aeOffset))
+    const animationMoonRiggingMeshOrbitRadius = (Math.sin(animTilt) * aeAmplitude) / (Math.tan(animTilt))
+    animationMoonRiggingMesh.position.x = animOrbit.position.x + (animationMoonRiggingMeshOrbitRadius * Math.sin((elapsedTime * aeSpeed) + aeOffset))
+    animationMoonRiggingMesh.position.z = animOrbit.position.z + (aeAmplitude * Math.cos((elapsedTime * aeSpeed) + aeOffset))
+    animationMoonRiggingMesh.position.y = animOrbit.position.y + (aeAmplitude * Math.sin(animTilt) * Math.sin((elapsedTime * aeSpeed) + aeOffset))
     
+    const animationMoonAnimationOrbitRadius = (Math.sin(animTilt) * animationMoonAmplitude) / (Math.tan(animTilt))
+    animationMoonAnimationMesh.position.x = animOrbit.position.x + (animationMoonAnimationOrbitRadius * Math.sin((elapsedTime * animationMoonOrbitSpeed) + animationMoonOffset))
+    animationMoonAnimationMesh.position.z = animOrbit.position.z + (animationMoonAmplitude * Math.cos((elapsedTime * animationMoonOrbitSpeed) + animationMoonOffset))
+    animationMoonAnimationMesh.position.y = animOrbit.position.y + (animationMoonAmplitude * Math.sin(animTilt) * Math.sin((elapsedTime * animationMoonOrbitSpeed) + animationMoonOffset))
+
+    //
+
+    const animationMoonEditOrbitRadius = (Math.sin(animTilt) * editMoonAmplitude) / (Math.tan(animTilt))
+    animationMoonEditMesh.position.x = animOrbit.position.x + (animationMoonEditOrbitRadius * Math.sin((elapsedTime * editMoonOrbitSpeed) + editMoonOffset))
+    animationMoonEditMesh.position.z = animOrbit.position.z + (editMoonAmplitude * Math.cos((elapsedTime * editMoonOrbitSpeed) + editMoonOffset))
+    animationMoonEditMesh.position.y = animOrbit.position.y + (editMoonAmplitude * Math.sin(animTilt) * Math.sin((elapsedTime * editMoonOrbitSpeed) + editMoonOffset))
+    
+
     if(mayaOrbitPath){
         mayaOrbitPath.position.x = animOrbit.position.x
         mayaOrbitPath.position.y = animOrbit.position.y
@@ -1141,33 +1741,49 @@ const tick = () =>{
         aeOrbitPath.position.y = animOrbit.position.y
         aeOrbitPath.position.z = animOrbit.position.z
     }
+
+    if(animationMoonOrbitPath){
+        animationMoonOrbitPath.position.x = animOrbit.position.x
+        animationMoonOrbitPath.position.y = animOrbit.position.y
+        animationMoonOrbitPath.position.z = animOrbit.position.z
+    }
+
+    if(editMoonOrbitPath){
+        editMoonOrbitPath.position.x = animOrbit.position.x
+        editMoonOrbitPath.position.y = animOrbit.position.y
+        editMoonOrbitPath.position.z = animOrbit.position.z
+    }
+
     // Raycaster
-    raycaster.setFromCamera(mouse, camera)
+    if(raycastEnabled){
+        raycaster.setFromCamera(mouse, camera)
 
-    const intersects = raycaster.intersectObjects(clickable)
+        const intersects = raycaster.intersectObjects(clickable)
 
-    for(const obj of clickable){
-        obj.scale.set(1,1,1)
-    }
+        for(const obj of clickable){
+            obj.scale.set(1,1,1)
+        }
 
-    for(const intersect of intersects){
-        intersect.object.scale.set(1.5, 1.5, 1.5)
-    }
+        for(const intersect of intersects){
+            intersect.object.scale.set(1.5, 1.5, 1.5)
+        }
 
-    if(intersects.length){ 
-        if(currentIntersect === null){ 
-            console.log("enter") 
+        if(intersects.length){ 
+            if(currentIntersect === null){ 
+                console.log("enter") 
              
+            } 
+            currentIntersect = intersects[0] 
         } 
-        currentIntersect = intersects[0] 
-    } 
-    else{ 
-        if(currentIntersect){ 
-            //mouse leave 
-            console.log("leave") 
-        } 
-        currentIntersect = null 
+        else{ 
+            if(currentIntersect){ 
+                //mouse leave 
+                console.log(`leave ${currentIntersect.object.name || 'unnamed object'}`) 
+            } 
+            currentIntersect = null 
+        }
     }
+    
 
     //flyControls.update(delta)
     orbitControls.update(delta)

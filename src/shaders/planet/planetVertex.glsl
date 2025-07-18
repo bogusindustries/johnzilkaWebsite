@@ -1,3 +1,4 @@
+// Planet Photography Shader
 uniform float uPositionFrequency;
 uniform float uStrength;
 
@@ -10,6 +11,8 @@ float amplitude = 0.9;
 #include ../includes/simplexNoise4d.glsl
 
 float getWobble(vec3 position){
+    
+    
     return simplexNoise4d(vec4(
         position.x * (uPositionFrequency * 0.5),
         position.y * (uPositionFrequency * 5.0),

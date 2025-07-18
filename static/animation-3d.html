@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Animation3D</title>
+    <title>Animation</title>
     <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
     
@@ -18,35 +21,213 @@
             <li><button id="aboutButton">About</button></li>
         </ul>
     </div>
-    <div class="animationContent">
-        <span>animation page coming soon</span>
-        <section id="animation3D">
-            <h2>3D Animation</h2>
-            <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias magnam id ratione, eaque impedit magni quibusdam necessitatibus minus mollitia, obcaecati nam ipsam dolor tenetur omnis officiis enim. Vero, dolor commodi!
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste consectetur esse optio, culpa quae adipisci necessitatibus autem! Culpa quam nisi illum, sed quo fuga illo, magnam distinctio animi suscipit necessitatibus.
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sequi adipisci dolorem, nostrum enim sunt explicabo. Fugit, vero amet ex quaerat laudantium magni nisi corporis facere quis a sit aut commodi.
-                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Deserunt accusantium libero eos officiis vero? Cum temporibus facilis a, officia incidunt sequi iure repellendus eius consequatur! Natus at quaerat esse explicabo?
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Hic nulla doloremque blanditiis in ea velit sit neque reprehenderit, omnis repudiandae est obcaecati doloribus iste error ad itaque nam ipsa similique!
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Id quae et atque quos aperiam vero impedit non consequuntur deleniti, vel sed dolore nemo laudantium totam reprehenderit nesciunt possimus! Delectus, quidem!
-                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nihil asperiores cupiditate repellat error itaque. Unde, natus. Fugit corrupti consequatur expedita, velit ea id quidem eligendi commodi nam quos facilis eveniet.
-            </p>
-        </section>
-        <section id="animationSim">
-            <h2>Simulation</h2>
-            <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Laudantium doloremque sunt praesentium minus. Dolores, explicabo iste accusamus excepturi expedita sed perferendis ducimus, autem optio, odit maiores minus illo adipisci iure?
-            </p>
-        </section>
-        <section id="animation2D">
-            <h2>2D Animation</h2>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatum delectus labore voluptatem consequuntur itaque provident sint corrupti ullam accusantium. Officia repellat illo inventore recusandae delectus nihil ducimus in eum hic?
-                
-            </p>
-        </section>
-    </div>
     
+    <div class="animationContent">
+        <div class="demoReel">
+            <iframe src="https://www.youtube.com/embed/6HvdM0MnC8M?si=hhCbS42vn1VZ-t5U" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="scrollerContainer">
+            <button class="scrollLeft">
+                <img src="UI/arrow_left.png">
+            </button>
+            <div class="imageScrollerH">
+                
+                <div class="scrollContentDiv">
+                    <button class="imageScrollerHButton" id="riggingButton">
+                        <img src="images/RiggingThumb_v01.jpg" alt="Thumbnail 1">
+                        <span>Rigging</span>
+                    </button>
+                </div>
+                
+                <div class="scrollContentDiv">
+                    <button class="imageScrollerHButton">
+                        <img src="images/SimulationsThumb_v01.jpg" alt="Thumbnail 2">
+                        <span>Simulation</span>
+                    </button>
+                </div>
+                
+                <div class="scrollContentDiv">
+                    <button class="imageScrollerHButton">
+                        <img src="images/Animation2DThumb_v01.jpg" alt="Thumbnail 3">
+                        <span>2D</span>
+                    </button>
+                </div>
+                
+                <div class="scrollContentDiv">
+                    <button class="imageScrollerHButton">
+                        <img src="images/AppDevThumb_v01.jpg" alt="Thumbnail 4">
+                        <span>Interactive</span>
+                    </button>
+                </div>
+                
+                <div class="scrollContentDiv">
+                    <button class="imageScrollerHButton">
+                        <img src="images/comingSoon_HD.jpg" alt="Thumbnail 5">
+                        <span>Medical</span>
+                    </button>
+                </div>
+                
+                
+            </div>
+            <button class="scrollRight">
+                <img src="UI/arrow_right.png">
+            </button>
+        </div>
+        <!-- Sections -->
+
+        <div class="animationDiv">
+            <section id="3D">
+                <div class="writeupImageRightDiv">
+                    <h1>3D Generalist</h1>
+                    <div class="writeupImageRightContent">
+                        <p>
+                            A lot goes into 3D animation from modeling, rigging, and animation, 
+                            to rendering, compositing, and editing. Over the past two decades I've done it all.
+                        </p>
+                        <div class="scrollerContainer">
+                            <button class="scrollLeft" id="animationScrollLeftButton">
+                                <img src="UI/arrow_left.png">
+                            </button>
+                            <div class="imageScrollerSingleH">
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton" >
+                                        <img src="images/RiggingThumb_v01.jpg" alt="Thumbnail 1">
+                                        <span>Modeling</span>
+                                    </button>
+                                </div>
+                
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/SimulationsThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Rigging</span>
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/SimulationsThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Animation</span>
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/EditThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Edit</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <button class="scrollRight" id="animationScrollRightButton">
+                                <img src="UI/arrow_right.png">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="simulation">
+                <div class="writeupImageRightDiv">
+                    <h1>Simulation</h1>
+                    <div class="writeupImageRightContent">
+                        <div class="scrollerContainer">
+                            <button class="scrollLeft" id="simulationScrollLeftButton">
+                                <img src="UI/arrow_left.png">
+                            </button>
+                            <div class="imageScrollerSimulation">
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/LiquidSimThumb_v01.jpg" alt="Thumbnail 1">
+                                        <span>Liquid</span>
+                                    </button>
+                                </div>
+                
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/FireSimThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Fire</span>
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/DestructionThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Destruction</span>
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/SmokeSimThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Smoke</span>
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/ParticlesThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Particles</span>
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/RidgidBodiesThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Ridgid Bodies</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <button class="scrollRight" id="simulationScrollRightButton">
+                                <img src="UI/arrow_right.png">
+                            </button>
+                        </div>
+                        <p>
+                            Smoke! Fire! Water! If I keep going I'll summon a super hero. Making things beliveable
+                            relies on things feeling right. Physics-based simulations are the touch that can push something
+                            into the feeling like it belongs in whatever world you're in.
+                        </p>
+                        
+                    </div>
+                </div>
+            </section>
+
+            <section id="interactive">
+                <div class="writeupImageRightDiv">
+                    <h1>Interactive</h1>
+                    <div class="writeupImageRightContent">
+                        <p>
+                            One of the most powerfull tools in any pipeline is code. Writing a simple tool
+                            to automate a repetative task all the way to a full-blown interactive experience
+                            is going to require a bit of programming. Nearly every sofware has the ability to
+                            read user-generated code and it's a tool I reach for often.
+                        </p>
+                        <div class="scrollerContainer">
+                            <button class="scrollLeft" id="interactiveScrollLeftButton">
+                                <img src="UI/arrow_left.png">
+                            </button>
+                            <div class="imageScrollerInteractive">
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/AppDevThumb_v01.jpg" alt="Thumbnail 1">
+                                        <span>Augmented Reality</span>
+                                    </button>
+                                </div>
+                
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/SimulationsThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Web</span>
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/SimulationsThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Develoment</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <button class="scrollRight" id="interactiveScrollRightButton">
+                                <img src="UI/arrow_right.png">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
     
     <script type="module" src="./script-trad.js"></script>
 </body>
