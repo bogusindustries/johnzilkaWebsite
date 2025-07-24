@@ -19,16 +19,16 @@ export default [
         type: "texture",
         path: "textures/foil_n.png"
     },
-    {
-        name: "dog",
-        type: "fbx",
-        path: "models/dogRun.fbx"
-    },
-    {
-        name: "dogColorTexture",
-        type: "texture",
-        path: "textures/Labrador.jpg"
-    },
+    // {
+    //     name: "dog",
+    //     type: "fbx",
+    //     path: "models/dogRun.fbx"
+    // },
+    // {
+    //     name: "dogColorTexture",
+    //     type: "texture",
+    //     path: "textures/Labrador.jpg"
+    // },
     {//environment sphere map
         name: "environmentMapTexture",
         type: "cubeTexture",
@@ -40,5 +40,22 @@ export default [
             "planetMaps/Env_MilkyWay/pz.png",
             "planetMaps/Env_MilkyWay/nz.png",
         ]
+    },
+    {
+        name: "environmentMapTextureStars",
+        type: "cubeTexture",
+        path: [
+            "planetMaps/Env_Stars/px.png",
+            "planetMaps/Env_Stars/nx.png",
+            "planetMaps/Env_Stars/py.png",
+            "planetMaps/Env_Stars/ny.png",
+            "planetMaps/Env_Stars/pz.png",
+            "planetMaps/Env_Stars/nz.png",
+        ]
+    },
+    {
+        name: "sunTexture",
+        type: "texture",
+        path: "planetMaps/sun_1k.jpg"
     },
 ]

@@ -1,6 +1,13 @@
+* {
+  box-sizing: border-box; /* includes padding/borders inside widths */
+}
+
 body{
     background-color: rgb(0, 0, 0);
     font-family: 'Montserrat', sans-serif;
+    /* not sure about this */
+    margin: 0;
+    height: 100%;
 }
 
 
@@ -81,15 +88,152 @@ body{
     margin: auto;
 }
 
+.header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 10vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 2vw;
+    color: white;
+    z-index: 2;
+    background-color: black;
+    overflow: visible;
+}
+
+.mobileHeader {
+    font-family: 'Montserrat', sans-serif;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    min-height: 8vh; /* or auto */
+    display: flex;
+    flex-direction: column; /* if vertical list */
+    align-items: flex-start;
+    padding: 10px 2vw; /* some vertical padding */
+    background-color: black;
+    z-index: 9999; /* high to stay on top */
+    box-sizing: border-box;
+}
+
+.mobileButtonsListDiv {
+    display: none;
+    width: 100%;
+}
+
+.alwaysOnMobileButtonsListDiv {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.mobileButtonsListDiv.open{
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    overflow: hidden;
+    background-color: black;
+}
+
+.alwaysOnMobileButtonsList {
+  display: flex;
+  flex-direction: row !important;
+  justify-content: space-between;
+  padding: 0;
+  margin: 0;
+  flex-wrap: nowrap;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.alwaysOnMobileButtonsList li {
+  display: inline-flex;
+  margin-right: 10px;
+}
+
+.alwaysOnMobileButtonsList li:last-child {
+    margin-right: 0;
+}
+
+.header ul{
+    display: flex;
+    list-style-type: none;
+}
+
+.mobileHeader button {
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: 2.5vh; /* 2.5rem */
+    background: transparent;
+    /* background-color: red; */
+    border: none;
+    color: white;
+    cursor: pointer;
+    margin-left: 5px; /* space between buttons and hamburger */
+    padding: 0;
+}
+
+#hamburgerButton {
+    /* background-color: green; */
+    height: 100%;               
+    aspect-ratio: 1 / 1;        /* Makes it square */
+    font-size: 5vh;             
+}
+
+/* Don't Delete just yet*/
+/* .mobileHeader button {
+  white-space: nowrap;
+  padding: 8px 12px;
+  font-size: 1.8vh;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+} */
+
+.mobileButtonsList {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 15vw;
+    list-style: none;
+    padding: 10px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.mobileButtonsList li {
+    display: inline-flex;
+}
+
 ul{
     list-style-type: none;
 }
 
 .header li{
-    /*float: left;*/
     overflow:hidden;
 }
 
+/* list items that have links within them shouldn't be blue with an underline */
 li a{
     text-decoration: none;
     color: inherit;
@@ -99,7 +243,7 @@ li button{
     background-color: transparent;
     color: white;
     border-style: none;
-    padding: 16px;
+    padding: 12px 16px;
     font-size: 2vh;
     min-height: 40px;
 
@@ -112,19 +256,6 @@ li button:hover{
     border-color: rgb(255, 255, 255);
 }
 
-.header{
-    position: absolute;
-    width: 100vw;
-    height: 10vh;
-    color: white;
-    z-index: 2;
-    /*background-color: green;*/
-}
-
-.header ul{
-    display: flex;
-}
-
 .webgl{
     position: absolute;
     top: 0;
@@ -135,18 +266,21 @@ li button:hover{
 
 .introDiv{
     position: absolute;
+    display: flex;
     top: 20%;
-    left: 50%;
+    width: 100%;
     color: white;
     z-index: 2;
     visibility: hidden;
+    justify-content: center;
+    align-items: center;
 }
 
 .planetDiv{
     position: absolute;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     background-color: rgba(30, 30, 30, .9);
     color: white;
@@ -156,9 +290,9 @@ li button:hover{
     border-style: solid;
     border-radius: 20px;
     border-color: rgb(60, 60, 60);
-    top: 15%;
-    bottom: 15%;
-    width: 400px;
+    top: 20vh;
+    bottom: 4vh; /* 15% */
+    width: 35vw;
     padding: 20px;
     box-sizing: border-box;
 }
@@ -169,45 +303,77 @@ li button:hover{
     margin: 0; 
 }
 
-.planetDiv ul li{
-    margin: 10px 0;
-}
-
-.planetTitleDiv{
+.planetTitleDiv {
+    /* background-color: red; */
     width:100%;
     display:flex;
     justify-content:center;
-    align-items: flex-start;
-    height: 20%;
-    flex-shrink: 1;
-    flex-grow: 1;
-    overflow: auto;
+    align-items: center;
+    flex: 0 0 auto;
     min-height: 0;
+    padding: 0.5em 1.0em;
+    box-sizing: border-box;
 }
 
 .planetTitleDiv span{
-    font-size: 4vh;
+    font-size: clamp(10px, 3vh, 6vw);
+    line-height: 1;
+    margin: 0;
 }
 
-.planetVerticalButtonsDiv{
+.planetNameDiv {
+    /* background-color: blue; */
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items: center;
+    flex: 0 0 auto;
+    min-height: 0;
+    padding: 0.5em 1.0em;
+    box-sizing: border-box;
+}
+
+.planetNameDiv span{
+    font-size: clamp(10px, 2vh, 3vw);
+    line-height: 1;
+    margin: 0;
+}
+
+.planetDescriptionDiv {
+    /* background-color: orange; */
+    flex: 1 1 auto;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.documentedMoonsDiv {
+    /* background-color: purple; */
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items: center;
+    flex: 0 0 auto;
+    min-height: 0;
+    padding: 0.5em 1.0em;
+    box-sizing: border-box;
+}
+
+.documentedMoonsDiv span {
+    font-size: clamp(10px, 2vh, 3vw);
+    line-height: 1;
+    margin: 0;
+}
+
+.planetVerticalButtonsDiv {
+    /* background-color: green; */
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 60%;
-    flex-shrink: 1;
-    flex-grow: 1;
-    overflow: auto;
+    width: 100%;
+    flex: 1 1 auto; /*supposedly lets it fill the space */
+    overflow: hidden;
     min-height: 0;
-}
-
-.planetVerticalButtonsDiv button{
-    font-size: 3vh;
-    width: 100%;            
-    padding: 1vh;
-    color: white;
-    border: solid;
-    border-color: transparent;
-    cursor: pointer;
 }
 
 .planetHorizontalButtonsDiv{
@@ -216,15 +382,42 @@ li button:hover{
     align-items: flex-end;
     height: 20%;
     width: 100%;
-
     flex-shrink: 1;
     flex-grow: 1;
     overflow: auto;
     min-height: 0;
 }
 
-.planetHorizontalButtonsDiv li{
-    float: left;
+.planetVerticalButtonsDiv button{
+    font-size: clamp(10px, 3vh, 48px); /* clamp(min, preffered, max)*/
+    width: 100%;
+    height: 100%;            
+    padding: 0;
+    margin: 0;
+    color: white;
+    border: none;
+    border-color: transparent;
+    cursor: pointer;
+}
+
+.planetVerticalButtonsDiv ul {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  height: 100%;
+  width: 100%;
+  gap: 0.5vh; /* optional spacing between buttons */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planetVerticalButtonsDiv ul li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .rightSideButton {
@@ -249,30 +442,21 @@ li button:hover{
     background-color: rgba(90, 90, 90, .9);
 }
 
-/*.animationContent{
-    color:white;
-    position: absolute;
-    top: 100px; 
-}*/
 /*Animation Page*/
-
 .animationContent{
     position: absolute;
     top: 10vh;
     width: 100vw;
     height: 90vh;
-    /* background-color: red; */
+    color: white;
 }
 
-
 .demoReel{
-    /*position: relative;*/
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
     height: 55vh;
-    /* background: orange; */
 }
 
 .demoReel iframe{
@@ -283,15 +467,12 @@ li button:hover{
 }
 
 /* horizontal scroll gallery */
-
 .scrollerContainer {
     position: relative;
     display: flex;
     justify-content: center;
-    /* align-items: center; */
     width: 100vw;
     overflow: hidden;
-    /* background: yellow; */
     margin: 0 auto;
     border-radius: 10px; /* optional for rounded container */
 }
@@ -332,28 +513,6 @@ li button:hover{
     padding-right: 10px; /* optional */
 }
 
-/* Swap with div? */
-/* .imageScrollerHButton {
-    width: calc((90vw - 20px) / 3);
-    aspect-ratio: 16 / 9;
-    border-radius: 10px;
-    overflow: hidden;
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    flex-shrink: 0;
-} */
-
-
-/* .imageScrollerHButton img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 10px;
-    display: block;
-} */
-
 .scrollLeft,
 .scrollRight {
   position: absolute;
@@ -369,8 +528,6 @@ li button:hover{
   cursor: pointer;
   z-index: 5;
   font-size: 40px;
-  /* text-align: center;
-  line-height: 7vh; */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -397,11 +554,8 @@ li button:hover{
 /* Scoll Content Div */
 
 .scrollContentDiv {
-    /* display: flex;
-    color: white; */
-    /* background-color: purple; */
     position: relative;
-    width: calc((90vw - 20px) / 3);
+    width: calc((90vw - 20px) / 3); /* make roughly 3 visible regardless of width*/
     aspect-ratio: 16 / 9;
     border-radius: 10px;
     overflow: hidden;
@@ -443,7 +597,7 @@ li button:hover{
     border: none;
     overflow: hidden;
     display: block;
-    background-color: red;
+    /* background-color: red; */
 }
 
 .scrollContentDiv button img {
@@ -491,15 +645,10 @@ li button:hover{
 }
 
 /* The text parts of the animation page */
-/* .animationDiv {
-    color: white;
-} */
-
 /* write up sections of animation page */
 .writeupImageRightDiv {
   width: 100%;
   height: 50vh;
-  /* background-color: red; */
   display: flex;
   flex-direction: column;
   color: white;
@@ -513,7 +662,6 @@ li button:hover{
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  
 }
 
 .writeupImageRightContent {
@@ -525,33 +673,15 @@ li button:hover{
 .writeupImageRightContent p {
   flex: 0 0 46%;
   margin: 0;
-  /* background-color: #cceeff; */
   overflow-y: auto;
   padding: 1em;
 }
-
-/* .writeupImageRightContent img {
-  flex: 1 1 auto;
-  max-width: 54%; 
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-} */
-
-
-/* left version */
-
-
 
 /* Photography */
 .photographyContent{
     position: absolute;
     color:white;
     top: 10vh;
-    /*  */
-    /* position: absolute; */
-    /* top: 10vh; */
     width: 100vw;
     height: 90vh;
 }
@@ -573,28 +703,24 @@ Animation
     top: 10vh;
     width: 100vw;
     height: 100vh;
-    background-color: red;
-
+    /* background-color: red; */
 }
+
 .blogEntry {
     display: flex;
     flex-direction: row;
     height: 50vh;
-    background-color: orange;
-    /* overflow: hidden; */
+    /* background-color: orange; */
 }
 
 .blogTextDiv {
-    background-color: rgba(149, 255, 0, 0.5);
+    /* background-color: rgba(149, 255, 0, 0.5); */
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
     height: 100%;
     width: 60vw;
     padding: 2vh;
-    /* gap: 1em;
-    margin: 0; */
-    /* overflow: hidden; */
     font-family: 'Montserrat', sans-serif;
 }
 
@@ -604,7 +730,7 @@ Animation
 }
 
 .blogImageDiv {
-    background-color: green;
+    /* background-color: green; */
     display: flex;
     width: 40vw;
     justify-content: center;
@@ -617,8 +743,609 @@ Animation
     object-fit: cover;
 }
 
+/* About */
+.aboutContent{
+    /* background-color: yellow; */
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 16vh;
+    width: 100%;
+    color: white;
+    /* risky */
+    /* height: 100vh; */
+}
+
+.aboutHeaderDiv {
+    background-color: red;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1vh;
+}
+
+.aboutNameDiv {
+    background-color: orange;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(20px, 20vw, 50px);
+}
+
+.aboutTitleDiv {
+    background-color: turquoise;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* reused block */
+.aboutSectionDiv {
+    background-color: blue;
+    display: flex;
+    flex-direction: row;
+    padding: 1vh;
+    gap: 1vw;
+}
+
+.aboutPortraitDiv {
+    background-color: green;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    aspect-ratio: 4 / 6;
+    max-height: 40vh;
+    overflow: hidden;
+}
+
+.aboutPortraitDiv img {
+    display: block;
+    height: 100%;
+    width: auto;
+    max-height: 40vh;
+    object-fit: cover;
+    object-position: center;
+}
+
+.aboutSectionTextDiv {
+    background-color: purple;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 50%;
+    height: 100%;
+    padding: 1vh;
+    gap: 2vh;
+}
+
+.aboutSectionTitleDiv {
+    background-color: limegreen;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.aboutEducationImageDiv {
+    background-color: green;
+    display: flex;
+    /* flex: 0 0 auto; */
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    aspect-ratio: 16 / 9;
+    max-height: 40vh;
+    overflow: hidden;
+}
+
+.aboutEducationImageDiv img {
+    display: block;
+    height: 100%;
+    width: auto;
+    max-height: 40vh;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* RESUME
+
+    
+
+*/
+
+/* this section contains the resume document */
+.aboutResumeDiv {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* padding: 1vw; */
+    width: 100%;
+    box-sizing: border-box;
+    /* risky */
+    /* height: 100vh;
+    min-height: 0; */
+}
+/* this IS the resume document */
+.resumeWrapper {
+    /* background-color: #388ac4;  */
+    background-color: gray;
+    display: flex;
+    flex-direction: row;      /* left and right side by side */
+    width: 95%;              /* take up most of the horizontal space */
+    height: auto;
+    max-width: 900px;        /* limit max width so it’s not too wide on big screens */
+    /*aspect-ratio: 8.5 / 13;*/  /* typical paper aspect ratio */
+    margin: 2rem auto;        /* center horizontally with vertical margin */
+    /*padding: 0.5rem; */            /* inner padding  1rem*/
+    box-sizing: border-box;   /* include padding in width */
+    border-radius: 8px;       /* slightly rounded corners */
+    overflow: hidden;         /* clip overflow */
+}
+
+/* Stuff on the left side */
+.resumeLeftDiv {
+    /* background-color: gray; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 25%;
+    /* Ensure it fills the parent's height */
+    height: 100%;  /* This lets the left div fill the full height of .resumeWrapper */
+    box-sizing: border-box;
+    /* padding: 1rem 0; */
+    padding: 0.5rem;
+    min-height: 0;
+    overflow: hidden;
+    gap: 0px;
+}
+
+/* Tiny left side portrait image */
+.resumeLeftImageWrapper {
+    /* background-color: red; */
+    width: 80%;               /* scales with parent width */
+    aspect-ratio: 1 / 1;      /* keeps it square */
+    border-radius: 50%;       /* makes it a perfect circle */
+    overflow: hidden;         /* clips overflow */
+    /*margin: 1.5rem 0; */         /* vertical spacing */
+    flex-shrink: 0;           /* prevent shrinking when flexed 1 = allow*/
+}
+
+.resumeLeftImageWrapper img {
+  width: 100%;             /* fill the wrapper */
+  height: 100%;            /* fill the wrapper */
+  object-fit: cover;       /* cover area without distortion */
+  display: block;          /* remove inline img gaps */
+}
+
+.resumeLeftLinksSection {
+    /* background-color: red; */
+    width: 100%;
+    margin-top: 1vh;
+    flex-shrink: 1;     /* allow it to shrink */
+    min-height: 0;      /* allow vertical shrinking */
+    overflow: hidden;   /* optional safety net */
+    display: flex;
+    flex-direction: column;
+}
+
+.resumeLeftSectionTitle {
+  font-weight: 700;
+  font-size: 1.25rem;
+  /* margin-bottom: 1rem; */
+  text-align: left;
+  color: #222;
+  flex-shrink: 1;
+  min-height: 0;
+  font-size: clamp(12px, 1.5vw, 16px); 
+}
+
+.resumeLeftLink {
+  display: flex;
+  flex-direction: column; /* stack vertically */
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #ccc;
+  gap: 0.2rem; /* small spacing between name and link */
+  flex-shrink: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.resumeLeftLinkName {
+  font-weight: 600;
+  color: #444;
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+.resumeLeftLinkUrl {
+  word-wrap: break-word;   /* allow breaking long URLs */
+  white-space: normal;     /* allow multiline text */
+  overflow-wrap: break-word; /* extra safety for long words */
+  max-width: 100%;         /* don't exceed parent's width */
+  display: inline-block;   /* keep link block-like for clickable area */
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+.resumeLeftLinkName,
+.resumeLeftLinkUrl {
+  flex-shrink: 1;
+  min-height: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-wrap: break-word;
+  white-space: normal;
+  font-size: clamp(10px, 1.5vw, 14px);
+}
+
+.resumeLeftLinkUrl a {
+  display: inline-block;   /* ensures entire text block is clickable */
+  width: 100%;             /* fill container width */
+  color: blue;             /* example link color */
+  text-decoration: underline;
+  word-break: break-word;  /* breaks long words/URLs */
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+.resumeLeftHobbiesSection {
+  width: 100%;
+  margin-top: 1vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;  /* align children (including title) to left */
+  flex-shrink: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.resumeLeftHobbiesSection > div {
+  display: flex;
+  justify-content: center; /* centers the ul container */
+}
+
+.resumeLeftHobbiesListWrapper {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  flex-shrink: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.resumeLeftHobbiesSection ul {
+  list-style-type: disc;   /* normal bullet points */
+  padding-left: 0em;     /* indent so bullets are visible 1.2em*/
+  margin: 0;               /* remove default top/bottom margin if you want */
+  color: #222;             /* text color (optional) */
+  font-size: clamp(12px, 1.5vw, 16px); /* responsive font size */
+  
+}
+.resumeLeftHobbiesSection li {
+  margin-bottom: 0.3em;    /* space between hobbies */
+  font-size: clamp(10px, 1.5vw, 16px);
+}
 
 
+/* RESUME RIGHT SIDE */
+.resumeRightDiv {
+    background-color: rgb(220, 220, 220);
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;     /* allow grow and shrink */
+    min-height: 0;
+    overflow: hidden;
+    width: 75%;
+    padding: 0.5rem;
+}
+
+.resumeRightDiv > div {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+}
+
+.resumeRightDiv > .resumeHeaderDiv {
+    width: 100%;
+    display: flex;
+    flex: 0 0 auto;
+    color:#222;
+    padding: 0.5rem;
+}
+
+.resumeSectionTitle {
+    background-color: #444;
+    /* font-size: clamp(10px, 2vh, 30px); */
+    font-size: clamp(14px, 2vw, 30px);
+    font-weight: bold;
+
+}
+
+.resumeRightDiv > .resumeWorkDiv,
+.resumeRightDiv > .resumeEducationDiv {
+    display: flex;
+    flex-direction: column;
+    /* flex: 0 0 auto; */
+    flex: 0 1 auto;
+}
+
+/* .resumeHeaderDiv {
+    background-color: red;
+    height: 20%;
+} */
+
+.resumeHeaderDiv > div {
+    display: flex;
+}
+
+.resumeNameTitleDiv {
+    /* background-color: rgb(0, 255, 255, 0.5); */
+    display: flex;
+    flex-direction: column;
+    width: 45%;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.resumeNameDiv {
+    font-size: clamp(12px, 5vw, 40px);
+    font-weight: bold;
+}
+
+.resumeTitleDiv{
+    font-size: clamp(10px, 4vw, 20px);
+}
+
+.resumeSubtitleDiv{
+    font-size: clamp(6px, 2vw, 10px);
+}
+
+
+.resumeContactDiv {
+    /* background-color: rgba(64, 255, 0, 0.5); */
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    /* flex: 1 1 auto; */
+    justify-content: center;
+    align-items: flex-start;
+    width: 55%;
+    gap: 1vh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.resumeContactDiv > div {
+    /* background-color: green; */
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    /* gap: 1vw; */
+    font-size: clamp(10px, 2vh, 30px);
+    /* flex: 1;
+    overflow: hidden; */
+}
+
+/* Contact entries */
+/* these holed an icon and an address/phone/etc */
+.resumeContactEntryDiv {
+    display: flex;
+    align-items: center;
+    /* height: 25%; */
+    height: auto;
+    min-height: 0;
+    gap: 1vw;
+    overflow: hidden;
+    font-size: clamp(8px, 1.2vh, 30px);
+}
+/* images */
+/* Tiny icons */
+.resumeRightImageWrapper {
+    /* background-color: red; */
+    /* width: 20%; */
+    /* height: 100%; */
+    width: clamp(25px, 4vh, 100px);
+    height: clamp(25px, 4vh, 100px);
+    aspect-ratio: 1 / 1;      /* keeps it square */
+    border-radius: 50%;       /* makes it a perfect circle */
+    overflow: hidden;         /* clips overflow */
+    /*margin: 1.5rem 0; */         /* vertical spacing */
+    flex-shrink: 1;           /* prevent shrinking when flexed 1 = allow*/
+    min-height: 0;
+}
+
+.resumeRightImageWrapper img {
+  width: 100%;             /* fill the wrapper */
+  height: 100%;            /* fill the wrapper */
+  object-fit: cover;       /* cover area without distortion */
+  display: block;          /* remove inline img gaps */
+}
+
+.resumeContactEntryTextDiv {
+    font-size: clamp(8px, 1.2vw, 30px);
+}
+
+/* WORK EXPERIENCE */
+.resumeWorkDiv {
+    /* background-color: orange; */
+    flex-direction: column;
+    /* new */
+    flex: 0 1 auto;
+    min-height: 0;
+}
+
+/* Each place I've worked */
+.resumeJobDiv {
+    /* background-color: cornflowerblue; */
+    color:#222;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0.5vh;
+    /* new stuff */
+    flex: 0 1 auto;
+    min-height: 0;
+}
+
+/* Contains employer name and dates worked */
+.resumeWorkEmployerDiv {
+    /* background-color: rgb(215, 131, 21); */
+    display: flex;
+    flex-direction: column;
+    width: 40%;
+}
+
+.resumeEmployerNameDiv {
+    font-size: clamp(14px, 2vw, 30px);
+}
+/* Contains dates worked/attended */
+.resumeDatesDiv {
+    font-size: clamp(6px, 2vw, 15px);
+
+}
+/* this is where title and tasks bullet list for jobs go */
+.resumeWorkJobDiv {
+    /* background-color: brown; */
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    width: 60%;
+    height: 100%;
+    margin: 0px;
+    padding: 0px;
+    gap: 0vh;
+    font-size: clamp(8px, 1.2vh, 15px);
+}
+
+.resumeJobTitle {
+    /* background-color: green; */
+    /* font-weight: bold; */
+    min-height: 0;
+    overflow: hidden;
+    margin: 0px;
+    padding: 0px;
+    font-size: clamp(14px, 2vw, 30px);
+}
+
+/* Contains the unordered list element (ul)  */
+.resumeJobTasksDiv {
+    /* background-color: blue; */
+    display: flex;
+    /* new */
+    flex-direction: column;
+    flex: 1 1 auto;
+    justify-content: stretch;
+    /* end new */
+    /* align-items: center; */
+    margin: 0px;
+    padding: 0px;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.resumeJobTasksDiv ul {
+    /* background-color: purple; */
+    list-style-type: disc; /* ensures bullet points */
+    padding-left: 2.5em;   /* adds space for bullets */
+    padding-top: 0;
+    flex: 1 1 auto;
+    /* new */
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* end new */
+    margin: 0;
+}
+
+.resumeJobTasksDiv li {
+    color: black;
+    flex: 0 1 auto;                 /* allows growing/shrinking */
+    min-height: 0;                 /* allows shrinking */
+    overflow: hidden;              /* avoids overflow mess */
+    word-wrap: break-word;         /* wraps long words */
+    font-size: clamp(10px, 2vh, 20px); /* responsive size */
+    display: flex;                /* optional: for vertical centering */
+    /*align-items: center; */        /* optional: center vertically */
+    padding: 0 0.5em;              /* optional: side spacing */
+    display: list-item;
+    list-style-type: disc;
+    list-style-position: inside; /* or 'outside' if you want bullets aligned left */
+    
+    text-overflow: ellipsis;
+}
+
+
+/* .resumeEducationDiv {
+    background-color: rgb(136, 178, 0);
+    
+} */
+
+.resumeSkillsDiv,
+.resumeToolsDiv {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.resumeSkillsDiv {
+    /* background-color: blue; */
+    display: flex;
+    flex: 0 1 auto;
+}
+
+.resumeToolsDiv {
+    /* background-color: green; */
+    display: flex;
+    flex: 0 1 auto;
+}
+
+.resumeSkillsGrid,
+.resumeToolsGrid {
+    /* background-color: purple; */
+    color: #222;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /*grid-auto-rows: minmax(0, 1fr);*/ /* THIS allows rows to shrink */
+    /* grid-auto-rows: 1fr;  this makes all rows equal size*/
+    grid-auto-rows: auto;
+    height: 100%;    /* fills parent height */
+    min-height: 0;   /* allows shrinking */
+    overflow: hidden;
+    padding: 0em;
+}
+
+.resumeSkillsGrid > div,
+.resumeToolsGrid > div {
+  min-width: 0; /* allow shrinking */
+  overflow-wrap: break-word; /* break long words to avoid overflow */
+}
+
+.resumeGridItem {
+    /* background-color: rgb(61, 134, 61); */
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 auto;
+    min-width: 0; /* allow shrinking */
+    overflow-wrap: break-word; /* break long words to avoid overflow */
+    margin: 1vh;
+    /* font-size: clamp(8px, 2vh, 30px); */
+    /* font-size: clamp(8px, 1.7vh, 20px); */
+    font-size: clamp(12px, 2vh, 20px);
+
+}
+
+
+/* Animation */
 
 @keyframes fadeIn{
     from{opacity:0; transform: translateX(-100%);}
@@ -732,5 +1459,54 @@ Animation
     100% {
         transform: scale(1);
         animation-timing-function: linear;
+    }
+}
+
+
+/* Responsive */
+
+/* Mobile */
+@media (max-width : 767px){
+    .header {
+        display: none;
+    }
+
+    .planetDiv {
+        background-color: rgba(30, 30, 30, .7);
+        width: 90vw;
+    }
+
+    .demoReel {
+        /* width: 100vw; */
+        aspect-ratio: 16 / 9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: auto;
+    }
+
+    .scrollContentDiv {
+        /* display: flex;
+        color: white; */
+        /* background-color: purple; */
+        position: relative;
+        width: calc((90vw - 20px) / 2); /* make roughly 3 visible regardless of width*/
+        aspect-ratio: 16 / 9;
+        border-radius: 10px;
+        overflow: hidden;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+    .mobileHeader {
+        display: none;
     }
 }

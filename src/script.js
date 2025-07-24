@@ -29,7 +29,7 @@ import photoMoonPortraitFragmentShader from "./shaders/photoMoonPortrait/photoMo
 import photoMoonMiscVertexShader from "./shaders/photoMoonMisc/photoMoonMiscVertex.glsl"
 import photoMoonMiscFragmentShader from "./shaders/photoMoonMisc/photoMoonMiscFragment.glsl"
 
-// Planet Animaton - Mat
+// Planet Animaton Mat
 import planetAnimationVertexShader from "./shaders/animationPlanet/planetAnimationVertex.glsl"
 import planetAnimationFragmentShader from "./shaders/animationPlanet/planetAnimationFragment.glsl"
 
@@ -58,20 +58,67 @@ import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js"
 //console.log('Three.js version:', THREE.REVISION);
 
 const experience = new Experience(document.querySelector("canvas.webgl"))
-
+//console.log(experience.resources.sources)
 const loadingContainer = document.querySelector(".loadingContainer")
 const loadingType = document.querySelector(".loader--percent")
 
+
+// const menu = document.getElementById("slideMenu")
+// function toggleMenu(){
+//     const menu = document.getElementById("slideMenu")
+//     menu.classList.toggle("open")
+// }
+
+const instructions = document.getElementById("instructions")
+
+
+// responsive hamburger menu stuff
+const hamburgerButton = document.getElementById("hamburgerButton")
+const mobileDiv = document.querySelector(".mobileDiv")
+
+
+// Loading Manager
 const loadingManager = new THREE.LoadingManager(
     () =>{
         gsap.to(overlayMat.uniforms.uAlpha,{
             duration: 5, 
             value: 0,
             onComplete: function(){
-                document.getElementById("instructions").style.visibility = "visible"
-                document.getElementById("instructions").style.animation="opacityFadeIn 1s ease 0s 1 forwards"  
+                //document.getElementById("instructions").style.visibility = "visible"
+                //document.getElementById("instructions").style.animation="opacityFadeIn 1s ease 0s 1 forwards"
+                instructions.style.visibility = "visible"
+                //instructions.style.animation="opacityFadeIn 1s ease 0s 1 forwards"  
+                
+                gsap.fromTo(instructions,
+                    { opacity: 0 },
+                    {
+                        opacity: 1,
+                        duration: 1,
+                        onComplete:() => {
+                            gsap.to(instructions, {
+                                delay:4,
+                                duration: 1,
+                                opacity: 0,
+                                onComplete: () => {
+                                    instructions.style.visibility = "hidden"
+                                }
+                            })
+                        }
+                    }
+                )
+
                 loadingContainer.style.opacity = 0
                 loadingContainer.style.zIndex = -1
+
+                // Fade back out
+                // gsap.to(instructions, {
+                //     delay: 4,
+                //     duration: 3,
+                //     opacity: 0,
+                //     onComplete: () => {
+                //         instructions.style.visibility = "hidden";
+                //     }
+                // })
             }
         })
         loadingContainer.style.opacity = 0
@@ -89,24 +136,42 @@ const loadingManager = new THREE.LoadingManager(
         console.log(e)
     }
 )
+
+
 const textureLoader = new THREE.TextureLoader(loadingManager)
 const modelLoader = new FBXLoader(loadingManager)
 const cubeTextureLoader = new THREE.CubeTextureLoader(loadingManager)
 
-const envMapTex = cubeTextureLoader.load([
-    "./planetMaps/Env_Stars/px.png",
-    "./planetMaps/Env_Stars/nx.png",
-    "./planetMaps/Env_Stars/py.png",
-    "./planetMaps/Env_Stars/ny.png",
-    "./planetMaps/Env_Stars/pz.png",
-    "./planetMaps/Env_Stars/nz.png",
+// this could be from resources
+// this works currently
+// const envMapTex = cubeTextureLoader.load([
+//     "./planetMaps/Env_Stars/px.png",
+//     "./planetMaps/Env_Stars/nx.png",
+//     "./planetMaps/Env_Stars/py.png",
+//     "./planetMaps/Env_Stars/ny.png",
+//     "./planetMaps/Env_Stars/pz.png",
+//     "./planetMaps/Env_Stars/nz.png",
 
-])
+// ])
 
-const foilNormal = textureLoader.load("./textures/foil_n.png")
+
+
+// this loads the texture again but it's impossible to work around
+// at least it gets it from sources though
+const envMapTex = experience.resources.loaders.cubeTextureLoader.load(
+    experience.resources.sources[5].path
+)
+
+//const foilNormal = textureLoader.load("./textures/foil_n.png")
+
+const foilNormal = experience.resources.loaders.textureLoader.load(
+    experience.resources.sources[3].path
+)
+
 foilNormal.wrapS = THREE.RepeatWrapping
 foilNormal.wrapT = THREE.RepeatWrapping
 foilNormal.repeat.set(5, 5)
+
 
 //create a Three.js Scene 
 const scene = new THREE.Scene() 
@@ -257,7 +322,7 @@ const planetAnimationColors = {
     colorH: '#76dee7', // moss lighter green
 
     colorI: '#515c38', // pine dark green
-    colorJ: '#eeff00ff',  // pine lighter green
+    colorJ: '#eeff00',  // pine lighter green
 
     colorLowRoughness: '0.1',
     colorHighRoughness: '0.9'
@@ -634,7 +699,12 @@ const photoMoonPetDepthMaterial = new CustomShaderMaterial({
     depthPacking: THREE.RGBADepthPacking
 })
 
-const sunColor = textureLoader.load("./planetMaps/sun_1k.jpg")
+//const sunColor = textureLoader.load("./planetMaps/sun_1k.jpg")
+const sunColor = experience.resources.loaders.textureLoader.load(
+    experience.resources.sources[6].path
+)
+
+
 const sunMat = new THREE.MeshPhysicalMaterial({
     color:0xffffff,
     emissive: 0xffffff,
@@ -642,7 +712,7 @@ const sunMat = new THREE.MeshPhysicalMaterial({
     emissiveMap: sunColor
 })
 
-const geometry = new THREE.BoxGeometry(1, 1, 1) 
+//const geometry = new THREE.BoxGeometry(1, 1, 1) 
 const material = new THREE.MeshStandardMaterial({
     color: 0xffffff,
     //roughness: 0.5,
@@ -725,7 +795,7 @@ const photoAngle = -23.5
 const photoRadians = photoAngle * (Math.PI / 180)
 const photoAmplitude = 70
 const photoSpeed = 0
-const photoOffset = Math.PI * 1.25
+const photoOffset = Math.PI * 1.2
 
 let petOrbitPath
 const petAmplitude = 9
@@ -1415,26 +1485,61 @@ function clickAnimation(targetObject){
     clickSection("animationDiv", targetObject, -20, 3, 30, -8)
 }
 
-//HTML button functions
+// HTML button functions
+
+// document.getElementById("hamburgerDiv").addEventListener("click", function(){
+//     if(menu != null){
+//         menu.classList.toggle("open")
+//     }
+// })
+
+
+// hamburgerButton.addEventListener("click", () => {
+//     mobileDiv.classList.toggle("active")
+// })
+
+document.getElementById("hamburgerButton").addEventListener("click", function(){
+    console.log("clicked hamburger")
+    const menu = document.querySelector(".mobileButtonsListDiv")
+    menu.classList.toggle("open")
+})
+
 document.getElementById("homeButton").addEventListener("click", function(){
-    window.location.href="/"
+    window.location.href="./"
+})
+
+document.getElementById("homeButtonMobile").addEventListener("click", function(){
+    window.location.href="./"
 })
 
 document.getElementById("animationButton").addEventListener("click", function(){
     clickAnimation(planetAnimation)
 })
+document.getElementById("animationButtonMobile").addEventListener("click", function(){
+    clickAnimation(planetAnimation)
+})
 
 document.getElementById("photographyButton").addEventListener("click", function(){
-    clickPhotography(planetPhotography
-    
-    )
+    clickPhotography(planetPhotography)
+})
+
+document.getElementById("photographyButtonMobile").addEventListener("click", function(){
+    clickPhotography(planetPhotography)
 })
 
 document.getElementById("blogButton").addEventListener("click", function(){
-    window.location.href="/blog.html"
+    window.location.href="./blog.html"
+})
+
+document.getElementById("blogButtonMobile").addEventListener("click", function(){
+    window.location.href="./blog.html"
 })
 
 document.getElementById("contactButton").addEventListener("click", function(){
+    clickContacts(contactMesh)
+})
+
+document.getElementById("contactButtonMobile").addEventListener("click", function(){
     clickContacts(contactMesh)
 })
 
@@ -1442,25 +1547,33 @@ document.getElementById("aboutButton").addEventListener("click", function(){
     clickAbout(sunMesh)
 })
 
+document.getElementById("aboutButtonMobile").addEventListener("click", function(){
+    clickAbout(sunMesh)
+})
+
+document.getElementById("bioButton").addEventListener("click", function(){
+    window.location.href="./about.html"
+})
+
 document.getElementById("photographyPetButton").addEventListener("click", function(){
-    window.location.href="/photography.html#pets"
+    window.location.href="./photography.html#pets"
 })
 
 document.getElementById("photographyPeopleButton").addEventListener("click", function(){
-    window.location.href="/photography.html#people"
+    window.location.href="./photography.html#people"
 })
 document.getElementById("photographyProductButton").addEventListener("click", function(){
-    window.location.href="/photography.html#products"
+    window.location.href="./photography.html#products"
 })
 
 document.getElementById("animation3DButton").addEventListener("click", function(){
-    window.location.href="/animation-3d.html"
+    window.location.href="./animation-3d.html"
 })
 document.getElementById("animationSimButton").addEventListener("click", function(){
-    window.location.href="/animation-3d.html"
+    window.location.href="./animation-3d.html"
 })
 document.getElementById("animation2DButton").addEventListener("click", function(){
-    window.location.href="/animation-3d.html"
+    window.location.href="./animation-3d.html"
 })
 document.getElementById("youtubeButton").addEventListener("click", function(){
     //window.location.href="/contact.html"
