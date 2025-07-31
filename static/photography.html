@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Photography</title>
-    <link rel="stylesheet" href="./style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     
@@ -43,14 +43,14 @@
 
 
     <div class="photographyContent">
-        <div>
+        <!-- <div>
             <p>
                 Lorem ipsum dolor sit amet consectetur, adipisicing elit. 
                 Commodi, assumenda repellat numquam deleniti mollitia nisi 
                 illo vel suscipit dignissimos. Voluptatum vero totam aliquam 
                 ipsa et dignissimos eum voluptatem repellendus impedit!
             </p>
-        </div>
+        </div> -->
         <!-- Gallery Section-->
         <section id="gallerySection">
             <div class="scrollerContainer">
@@ -58,28 +58,28 @@
                     <img src="UI/arrow_left.png">
                 </button>
                 <div class="imageScrollerH" id="galleryImageScroller">
-                    <div class="scrollContentDiv">
+                    <div class="scrollContentFullDiv">
                         <button class="imageScrollerHButton" id="petButton">
                             <img src="images/PetImagesThumb.jpg" alt="Thumbnail 1">
                             <span>Pets</span>
                         </button>
                     </div>
                 
-                    <div class="scrollContentDiv">
+                    <div class="scrollContentFullDiv">
                         <button class="imageScrollerHButton" id="peopleButton">
                             <img src="images/PeopleThumb_v01.jpg" alt="Thumbnail 2">
                             <span>People</span>
                         </button>
                     </div>
                 
-                    <div class="scrollContentDiv">
+                    <div class="scrollContentFullDiv">
                         <button class="imageScrollerHButton" id="productButton">
                             <img src="images/ProductImagesThumb_v01.jpg" alt="Thumbnail 3">
                             <span>Products</span>
                         </button>
                     </div>
                 
-                    <div class="scrollContentDiv">
+                    <div class="scrollContentFullDiv">
                         <button class="imageScrollerHButton" id="miscButton">
                             <img src="images/MiscImagesThumb_v02.jpg" alt="Thumbnail 4">
                             <span>MISC</span>
@@ -154,20 +154,22 @@
                                 <div class="scrollContentSingleDiv">
                                     <button class="imageScrollerHButton">
                                         <img src="images/People_Martina.jpg" alt="Thumbnail 1">
-                                        
                                     </button>
                                 </div>
                 
                                 <div class="scrollContentSingleDiv">
                                     <button class="imageScrollerHButton">
                                         <img src="images/People_Kramers.jpg" alt="Thumbnail 2">
-                                        
                                     </button>
                                 </div>
                                 <div class="scrollContentSingleDiv">
                                     <button class="imageScrollerHButton">
-                                        <img src="images/People_Joe.jpg" alt="Thumbnail 2">
-                                        
+                                        <img src="images/People_Joe.jpg" alt="Thumbnail 2">  
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/People_Simon.jpg" alt="Thumbnail 2">
                                     </button>
                                 </div>
                                 <div class="scrollContentSingleDiv">
@@ -176,21 +178,15 @@
                                     </button>
                                 </div>
                                 
-                                
                             </div>
                             <button class="scrollRight" id="peopleScrollRightButton">
                                 <img src="UI/arrow_right.png">
                             </button>
                         </div>
                         <p>
-                            Lorem ipsum dolor sit amet consectetur adipisicing
-                            elit. Voluptatem qui minus repudiandae sed 
-                            repellendus libero deserunt dignissimos, 
-                            velit excepturi eos? Non rem architecto illo 
-                            et quasi! Consectetur nemo perspiciatis 
-                            consequuntur.
+                            I get it, not everyone likes their photo taken. I do my best to capture
+                            authentic portraits for work sites, online profiles, and "Mom's making me do this."
                         </p>
-                        
                     </div>
                 </div>
         </section>
@@ -201,12 +197,10 @@
                     <h1>Products</h1>
                     <div class="writeupImageRightContent">
                         <p>
-                            You already know how important images are. Weather you're trying
-                            to get a client's attention, or directing your own, an image is always
-                            more engaging. An image is only one piece of the puzzle and it needs to
-                            match your message. 
-                            My experience in the advertising industry helps you get
-                            usable, on-brand images.
+                            Images are important. Getting a client's attention, or directing your own,
+                            an image is always more engaging than text alone. They're only one piece
+                            of the puzzle and they need to match your message. My experience in the
+                            advertising industry helps you get usable, on-brand images.
                         </p>
                         <div class="scrollerContainer">
                             <button class="scrollLeft" id="productScrollLeftButton">
@@ -283,19 +277,13 @@
                                     </button>
                                 </div>
                                 
-                                
                             </div>
                             <button class="scrollRight" id="miscScrollRightButton">
                                 <img src="UI/arrow_right.png">
                             </button>
                         </div>
                         <p>
-                            Lorem ipsum dolor sit amet consectetur adipisicing
-                            elit. Voluptatem qui minus repudiandae sed 
-                            repellendus libero deserunt dignissimos, 
-                            velit excepturi eos? Non rem architecto illo 
-                            et quasi! Consectetur nemo perspiciatis 
-                            consequuntur.
+                            Somtimes I take photos for fun! Here are a few.
                         </p>
                         
                     </div>
@@ -303,7 +291,6 @@
         </section>
     </div>
     
-    
-    <script type="module" src="./script-photography.js"></script>
+    <script type="module" src="/script-photography.js"></script>
 </body>
 </html>

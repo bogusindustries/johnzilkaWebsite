@@ -442,7 +442,7 @@ li button:hover{
     background-color: rgba(90, 90, 90, .9);
 }
 
-/*Animation Page*/
+/* ANIMATION PAGE */
 .animationContent{
     position: absolute;
     top: 10vh;
@@ -464,6 +464,27 @@ li button:hover{
     aspect-ratio: 16 / 9;
     width: auto;
     max-width: 100%;
+}
+
+.animationPageSectionDiv {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.animationPageSectionTitleDiv {
+    background: rgb(60, 60, 60);
+    padding-left: 1vw;
+}
+
+.animationPageSectionTextAndScrollerDiv {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.animationPageSectionTextDiv {
+    width: 50%;
 }
 
 /* horizontal scroll gallery */
@@ -553,6 +574,20 @@ li button:hover{
 
 /* Scoll Content Div */
 
+.scrollContentFullDiv {
+    position: relative;
+    /* width: calc((90vw - 20px) / 3); */
+    width: 90vw;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
 .scrollContentDiv {
     position: relative;
     width: calc((90vw - 20px) / 3); /* make roughly 3 visible regardless of width*/
@@ -567,6 +602,7 @@ li button:hover{
 }
 
 .scrollContentSingleDiv {
+    background-color: red;
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -579,10 +615,23 @@ li button:hover{
     flex-shrink: 0;
 }
 
-.scrollContentDiv button {
+.scrollContentFullDiv button {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
+    padding: 0;
+    border: none;
+    overflow: hidden;
+    display: block;
+}
+
+.scrollContentDiv button {
+    position: relative;
+    width: 100%;
+    /* risky changes */
+    /* aspect-ratio: 16 / 9; */
+    height: 100%;
+    /* end risky changes */
     padding: 0;
     border: none;
     overflow: hidden;
@@ -600,6 +649,13 @@ li button:hover{
     /* background-color: red; */
 }
 
+.scrollContentFullDiv button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
 .scrollContentDiv button img {
     width: 100%;
     height: 100%;
@@ -610,11 +666,12 @@ li button:hover{
 .scrollContentSingleDiv button img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    /* object-fit: cover; */
+    object-fit: contain;
     display: block;
 }
 
-.scrollContentDiv button span {
+.scrollContentFullDiv button span {
   position: absolute;
   bottom: clamp(8px, 1.5%, 16px);
   left: 0;
@@ -629,9 +686,10 @@ li button:hover{
   pointer-events: none;
 }
 
-.scrollContentSingleDiv button span {
+.scrollContentDiv button span {
   position: absolute;
-  bottom: clamp(8px, 5.0%, 20px);
+  bottom: clamp(8px, 1.5vh, 16px);
+  /* bottom: 20%; */
   left: 0;
   width: 100%;
   background: rgba(0, 0, 0, 0.5);
@@ -644,14 +702,31 @@ li button:hover{
   pointer-events: none;
 }
 
+.scrollContentSingleDiv button span {
+  position: absolute;
+  bottom: clamp(8px, 1.5vh, 20px);
+  /* bottom: 10px; */
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  font-weight: bold;
+  padding: clamp(6px, 1vw, 12px);
+  text-align: center;
+  font-size: clamp(14px, 3vw, 24px);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
 /* The text parts of the animation page */
 /* write up sections of animation page */
 .writeupImageRightDiv {
-  width: 100%;
-  height: 50vh;
-  display: flex;
-  flex-direction: column;
-  color: white;
+    /* background-color: red; */
+    width: 100%;
+    height: 50vh;
+    display: flex;
+    flex-direction: column;
+    color: white;
 }
 
 .writeupImageRightDiv h1 {
@@ -665,9 +740,11 @@ li button:hover{
 }
 
 .writeupImageRightContent {
-  flex: 1;
-  display: flex;
-  overflow: hidden;
+    /* background-color: red; */
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
 }
 
 .writeupImageRightContent p {
@@ -675,6 +752,7 @@ li button:hover{
   margin: 0;
   overflow-y: auto;
   padding: 1em;
+  font-size: clamp(12px, 2vw, 20px);
 }
 
 /* Photography */
@@ -685,15 +763,120 @@ li button:hover{
     width: 100vw;
     height: 90vh;
 }
-.contactContent{
-    color:white;
+/* CONTACT PAGE*/
+
+.contactContent {
     position: absolute;
-    top: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    top: 16vh;
+    gap: 3vh;
+    color:white;
+    width: 100%;
 }
 
-/*
-Animation
-*/
+.contactHeader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* This Div is for each contact site */
+.contactDiv {
+    background-color: rgba(60, 60, 60, 1.0);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    gap: 3vh;
+    padding: 1rem;
+    border-radius: 8px;
+    border-width: 2px;
+    border-style: solid;
+    border-color: rgb(127, 127, 127);
+}
+
+
+
+.contactImageWrapper {
+    /* background-color: red; */
+    width: clamp(50px, 4vw, 300px);
+    height: clamp(50px, 4vw, 300px);
+    aspect-ratio: 1 / 1;      /* keeps it square */
+    border-radius: 50%;       /* makes it a perfect circle */
+    overflow: hidden;         /* clips overflow */
+    /*margin: 1.5rem 0; */         /* vertical spacing */
+    flex-shrink: 1;           /* prevent shrinking when flexed 1 = allow*/
+    min-height: 0;
+}
+
+.contactImageWrapper img {
+  width: 100%;             /* fill the wrapper */
+  height: 100%;            /* fill the wrapper */
+  object-fit: cover;       /* cover area without distortion */
+  display: block;          /* remove inline img gaps */
+}
+
+.contactTitleDiv span {
+    font-weight: bold;
+}
+
+.contactLinkDiv button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.6em 1.5em;
+    font-size: clamp(14px, 2vw, 18px); /* responsive text */
+    font-weight: 600;
+
+    background-color: #595959;
+    color: white;
+    border: none;
+    border-radius: 9999px; /* pill shape */
+    border-width: 2px;
+    border-style: solid;
+    border-color: rgb(127, 127, 127);
+    cursor: pointer;
+    white-space: nowrap;
+
+    min-height: 2.75em;    /* consistent height */
+    min-width: 120px;      /* prevents tiny buttons with short text */
+
+    /* display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6em 1.5em;
+    height: clamp(35px, 4vh, 200px);
+    background-color: #595959;
+    border-radius: 9999px; */
+    
+}
+
+.contactLinkDiv button:hover {
+    background-color: white;
+    color: black;
+}
+
+.contactLinkDiv button:hover a{
+    text-decoration: none;
+    color: black;
+    cursor: pointer;
+}
+
+.contactLinkDiv a {
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+}
+
+.contactLinkDiv a:hover {
+    text-decoration: none;
+    color: black;
+    cursor: pointer;
+}
 
 /* Blog */
 
@@ -743,7 +926,7 @@ Animation
     object-fit: cover;
 }
 
-/* About */
+/* ABOUT PAGE*/
 .aboutContent{
     /* background-color: yellow; */
     font-family: 'Montserrat', sans-serif;
@@ -758,7 +941,7 @@ Animation
 }
 
 .aboutHeaderDiv {
-    background-color: red;
+    /* background-color: red; */
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -767,7 +950,7 @@ Animation
 }
 
 .aboutNameDiv {
-    background-color: orange;
+    /* background-color: orange; */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -775,15 +958,16 @@ Animation
 }
 
 .aboutTitleDiv {
-    background-color: turquoise;
+    /* background-color: turquoise; */
     display: flex;
     justify-content: center;
     align-items: center;
+    text-align: center;
 }
 
 /* reused block */
 .aboutSectionDiv {
-    background-color: blue;
+    /* background-color: blue; */
     display: flex;
     flex-direction: row;
     padding: 1vh;
@@ -791,7 +975,7 @@ Animation
 }
 
 .aboutPortraitDiv {
-    background-color: green;
+    /* background-color: green; */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -811,7 +995,7 @@ Animation
 }
 
 .aboutSectionTextDiv {
-    background-color: purple;
+    /* background-color: purple; */
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -822,16 +1006,20 @@ Animation
 }
 
 .aboutSectionTitleDiv {
-    background-color: limegreen;
+    /* background-color: limegreen; */
     display: flex;
     justify-content: center;
     align-items: center;
+    font-weight: bold;
 }
 
-.aboutEducationImageDiv {
+#educationText {
+    width: 100%;
+}
+
+/* .aboutEducationImageDiv {
     background-color: green;
     display: flex;
-    /* flex: 0 0 auto; */
     justify-content: center;
     align-items: center;
     width: 50%;
@@ -847,13 +1035,9 @@ Animation
     max-height: 40vh;
     object-fit: cover;
     object-position: center;
-}
+} */
 
-/* RESUME
-
-    
-
-*/
+/* RESUME PAGE */
 
 /* this section contains the resume document */
 .aboutResumeDiv {
@@ -1130,7 +1314,7 @@ Animation
 }
 
 /* Contact entries */
-/* these holed an icon and an address/phone/etc */
+/* these hold an icon and an address/phone/etc */
 .resumeContactEntryDiv {
     display: flex;
     align-items: center;
@@ -1271,7 +1455,7 @@ Animation
     min-height: 0;                 /* allows shrinking */
     overflow: hidden;              /* avoids overflow mess */
     word-wrap: break-word;         /* wraps long words */
-    font-size: clamp(10px, 2vh, 20px); /* responsive size */
+    font-size: clamp(6px, 2vw, 15px); /* responsive size */
     display: flex;                /* optional: for vertical centering */
     /*align-items: center; */        /* optional: center vertically */
     padding: 0 0.5em;              /* optional: side spacing */
@@ -1500,6 +1684,34 @@ Animation
         padding: 0;
         cursor: pointer;
         flex-shrink: 0;
+    }
+
+    .animationPageSectionTextAndScrollerDiv {
+        flex-direction: column;
+    }
+    .animationPageSectionTextDiv {
+        width: 100%;
+    }
+
+    #simulationTextAndScrollerDiv {
+        flex-direction: column-reverse;
+    }
+
+    .writeupImageRightContent {
+        flex-direction: column;
+    }
+
+    .aboutSectionDiv {
+        flex-direction: column;
+    }
+
+    .aboutPortraitDiv {
+        width: 100%;
+    }
+
+    .aboutSectionTextDiv {
+        width: 100%;
+
     }
 
 }

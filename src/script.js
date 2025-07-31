@@ -223,6 +223,12 @@ const redMat = new THREE.MeshPhysicalMaterial({
     metalness: .4
 })
 
+const blueMat = new THREE.MeshPhysicalMaterial({
+    color: 0x0078d4,
+    roughness: .2,
+    metalness: .4,
+})
+
 const debugObject = {}
 debugObject.colorA = '#4fa5d8'//lower
 debugObject.colorB = '#0855b1'// raised
@@ -1179,7 +1185,7 @@ modelLoader.load(
                     linkedInGroup.add(mesh)
                 }
                 if(child.name == "Linkedin_Outside_Geo"){
-                    let mesh = new THREE.Mesh(geo, redMat)
+                    let mesh = new THREE.Mesh(geo, blueMat)
                     mesh.castShadow = true
                     mesh.receiveShadow = true
                     linkedInGroup.add(mesh)
@@ -1505,11 +1511,11 @@ document.getElementById("hamburgerButton").addEventListener("click", function(){
 })
 
 document.getElementById("homeButton").addEventListener("click", function(){
-    window.location.href="./"
+    window.location.href="/"
 })
 
 document.getElementById("homeButtonMobile").addEventListener("click", function(){
-    window.location.href="./"
+    window.location.href="/"
 })
 
 document.getElementById("animationButton").addEventListener("click", function(){
@@ -1528,11 +1534,11 @@ document.getElementById("photographyButtonMobile").addEventListener("click", fun
 })
 
 document.getElementById("blogButton").addEventListener("click", function(){
-    window.location.href="./blog.html"
+    window.location.href="/blog.html"
 })
 
 document.getElementById("blogButtonMobile").addEventListener("click", function(){
-    window.location.href="./blog.html"
+    window.location.href="/blog.html"
 })
 
 document.getElementById("contactButton").addEventListener("click", function(){
@@ -1552,28 +1558,28 @@ document.getElementById("aboutButtonMobile").addEventListener("click", function(
 })
 
 document.getElementById("bioButton").addEventListener("click", function(){
-    window.location.href="./about.html"
+    window.location.href="/about.html"
 })
 
 document.getElementById("photographyPetButton").addEventListener("click", function(){
-    window.location.href="./photography.html#pets"
+    window.location.href="/photography.html#pets"
 })
 
 document.getElementById("photographyPeopleButton").addEventListener("click", function(){
-    window.location.href="./photography.html#people"
+    window.location.href="/photography.html#people"
 })
 document.getElementById("photographyProductButton").addEventListener("click", function(){
-    window.location.href="./photography.html#products"
+    window.location.href="/photography.html#products"
 })
 
 document.getElementById("animation3DButton").addEventListener("click", function(){
-    window.location.href="./animation-3d.html"
+    window.location.href="/animation-3d.html"
 })
 document.getElementById("animationSimButton").addEventListener("click", function(){
-    window.location.href="./animation-3d.html"
+    window.location.href="/animation-3d.html"
 })
 document.getElementById("animation2DButton").addEventListener("click", function(){
-    window.location.href="./animation-3d.html"
+    window.location.href="/animation-3d.html"
 })
 document.getElementById("youtubeButton").addEventListener("click", function(){
     //window.location.href="/contact.html"
@@ -1587,6 +1593,11 @@ document.getElementById("linkedinButton").addEventListener("click", function(){
     //window.location.href="/contact.html"
     window.open("https://www.linkedin.com/in/therealjz/", "_blank")
 })
+
+document.getElementById("emailButton").addEventListener("click", function() {
+    window.location.href = "mailto:johnzilka@gmail.com?subject=Nice%20Website&body=Hey!%20I'd%20like%20to%20know%20more%20about...";
+})
+
 
 
 const closeButtons = document.querySelectorAll(".rightSideButton")

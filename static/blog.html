@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog</title>
-    <link rel="stylesheet" href="./style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     
@@ -21,6 +21,26 @@
             <li><button id="aboutButton">About</button></li>
         </ul>
     </div>
+
+    <div class="mobileHeader">
+        <div class="alwaysOnMobileButtonsListDiv">
+            <ul class="alwaysOnMobileButtonsList">
+                <li><button id="homeButtonMobile">Home</button></li>
+                <li><button id="animationButtonMobile">Animation</button></li>
+                <li><button id="photographyButtonMobile">Photography</button></li>
+            </ul>
+            <button id="hamburgerButton">☰</button>
+        </div>
+        
+        <div class="mobileButtonsListDiv">
+            <ul class="mobileButtonsList">
+                <li><button id="blogButtonMobile">Blog</button></li>
+                <li><button id="contactButtonMobile">Contact</button></li>
+                <li><button id="aboutButtonMobile">About</button></li>
+            </ul>
+        </div>  
+    </div>
+
     <div class="blogContent">
         <div class="blogEntry">
             <div class="blogTextDiv">
@@ -37,7 +57,6 @@
         </div>
     </div>
     
-    
-    <script type="module" src="./script-trad.js"></script>
+    <script type="module" src="/script-trad.js"></script>
 </body>
 </html>

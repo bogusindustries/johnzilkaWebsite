@@ -5,51 +5,51 @@ document.getElementById("hamburgerButton").addEventListener("click", function(){
 })
 
 document.getElementById("homeButton").addEventListener("click", function(){
-    window.location.href="./"
+    window.location.href="/"
 })
 
 document.getElementById("homeButtonMobile").addEventListener("click", function(){
-    window.location.href="./"
+    window.location.href="/"
 })
 
 document.getElementById("animationButton").addEventListener("click", function(){
-    window.location.href="./animation-3d.html"
+    window.location.href="/animation-3d.html"
 })
 
 document.getElementById("animationButtonMobile").addEventListener("click", function(){
-    window.location.href="./animation-3d.html"
+    window.location.href="/animation-3d.html"
 })
 
 document.getElementById("photographyButton").addEventListener("click", function(){
-    window.location.href="./photography.html"
+    window.location.href="/photography.html"
 })
 
 document.getElementById("photographyButtonMobile").addEventListener("click", function(){
-    window.location.href="./photography.html"
+    window.location.href="/photography.html"
 })
 
 document.getElementById("blogButton").addEventListener("click", function(){
-    window.location.href="./blog.html"
+    window.location.href="/blog.html"
 })
 
 document.getElementById("blogButtonMobile").addEventListener("click", function(){
-    window.location.href="./blog.html"
+    window.location.href="/blog.html"
 })
 
 document.getElementById("contactButton").addEventListener("click", function(){
-    window.location.href="./contact.html"
+    window.location.href="/contact.html"
 })
 
 document.getElementById("contactButtonMobile").addEventListener("click", function(){
-    window.location.href="./contact.html"
+    window.location.href="/contact.html"
 })
 
 document.getElementById("aboutButton").addEventListener("click", function(){
-    window.location.href="./about.html"
+    window.location.href="/about.html"
 })
 
 document.getElementById("aboutButtonMobile").addEventListener("click", function(){
-    window.location.href="./about.html"
+    window.location.href="/about.html"
 })
 
 document.getElementById("riggingButton").addEventListener("click", function(){
@@ -140,7 +140,7 @@ if(simulationScroller != null){
     
     function updateSimulationScrollButtons(){
         const maxScrollLeft = simulationScroller.scrollWidth - simulationScroller.clientWidth
-        scrollLeftButton.disabled = simulationScroller.scrollLeft <=0
+        scrollLeftButton.disabled = simulationScroller.scrollLeft <= 0
         scrollRightButton.disabled = simulationScroller.scrollLeft >= maxScrollLeft
     }
 
