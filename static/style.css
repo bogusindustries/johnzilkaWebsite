@@ -492,10 +492,25 @@ li button:hover{
     position: relative;
     display: flex;
     justify-content: center;
-    width: 100vw;
+    /* width: 100vw; */
+    width: 50%;
     overflow: hidden;
     margin: 0 auto;
     border-radius: 10px; /* optional for rounded container */
+}
+
+/* Animation Page Scroll gellery */
+
+#animationPageScrollGallery,
+#photographyPageScrollGallery {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    /* width: 100vw; */
+    width: 100%;
+    overflow: hidden;
+    margin: 0 auto;
+    border-radius: 10px;
 }
 
 .imageScrollerH {
@@ -934,10 +949,8 @@ li button:hover{
     flex-direction: column;
     position: absolute;
     top: 16vh;
-    width: 100%;
+    width: 100vw;
     color: white;
-    /* risky */
-    /* height: 100vh; */
 }
 
 .aboutHeaderDiv {
@@ -969,9 +982,36 @@ li button:hover{
 .aboutSectionDiv {
     /* background-color: blue; */
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
+    width: 100%;
     padding: 1vh;
     gap: 1vw;
+}
+
+.aboutSectionTitleDiv {
+    background-color: rgb(60, 60, 60);
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.aboutSectionTitleDiv span{
+    font-size: clamp(12px, 3vw, 24px);
+}
+
+.aboutSectionTextAndImageDiv {
+    /* background-color: red; */
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: center;
+}
+
+.aboutSectionDescriptionDiv {
+    display: flex;
+    width: 50%;
 }
 
 .aboutPortraitDiv {
@@ -994,48 +1034,22 @@ li button:hover{
     object-position: center;
 }
 
-.aboutSectionTextDiv {
-    /* background-color: purple; */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 50%;
-    height: 100%;
-    padding: 1vh;
-    gap: 2vh;
-}
-
-.aboutSectionTitleDiv {
-    /* background-color: limegreen; */
+.aboutEducationDegreeDiv {
+    background-color: rgb(30, 30, 30);
     display: flex;
     justify-content: center;
     align-items: center;
-    font-weight: bold;
+    text-align: center;
+    width: 50%;
+    margin: 0 auto;
 }
 
-#educationText {
-    width: 100%;
-}
-
-/* .aboutEducationImageDiv {
-    background-color: green;
+.degreeWrapperDiv {
+    /* background-color: red; */
     display: flex;
     justify-content: center;
-    align-items: center;
-    width: 50%;
-    aspect-ratio: 16 / 9;
-    max-height: 40vh;
-    overflow: hidden;
+    width: 100%; /* or 100% if you want full width */
 }
-
-.aboutEducationImageDiv img {
-    display: block;
-    height: 100%;
-    width: auto;
-    max-height: 40vh;
-    object-fit: cover;
-    object-position: center;
-} */
 
 /* RESUME PAGE */
 
@@ -1684,6 +1698,10 @@ li button:hover{
         padding: 0;
         cursor: pointer;
         flex-shrink: 0;
+    }
+
+    .scrollerContainer {
+        width: 100%;
     }
 
     .animationPageSectionTextAndScrollerDiv {

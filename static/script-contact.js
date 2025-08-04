@@ -52,6 +52,10 @@ document.getElementById("aboutButtonMobile").addEventListener("click", function(
 })
 
 // Social buttons
+document.getElementById("emailButton").addEventListener("click", function() {
+    window.location.href = "mailto:johnzilka@gmail.com?subject=Nice%20Website&body=Hey!%20I'd%20like%20to%20know%20more%20about...";
+})
+
 document.getElementById("youtubeMediaButton").addEventListener("click", function(){
     window.open("https://youtube.com/bogusindustries", "_blank", "noopener,noreferrer");
 })
