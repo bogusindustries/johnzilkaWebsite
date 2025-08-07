@@ -1,3 +1,4 @@
+// Main class for Experience that creates everything
 import * as THREE from "three"
 import Sizes from "./Utils/Sizes.js"
 import Time from "./Utils/Time.js"
@@ -5,20 +6,27 @@ import Camera from "./Camera.js"
 import Renderer from "./Renderer.js"
 import World from "./World/World.js"
 import Resources from "./Utils/Resources.js"
-//import Debug from "./Utils/Debug.js"
 import sources from "./sources.js"
 
+//import Debug from "./Utils/Debug.js"
+
+//Singleton of Experience class
 let instance = null
 
 export default class Experience{
     constructor(canvas){
-        console.log("Experience Class")
+        
         if(instance){
+            //console.log("Experience Class Singleton")
             return instance
         }
         instance = this
+        //console.log("Experience Class")
 
+        // Options
         this.canvas = canvas
+
+        // Setup
         this.sizes = new Sizes()
         this.time = new Time()
         this.scene = new THREE.Scene()
@@ -27,14 +35,20 @@ export default class Experience{
         this.renderer = new Renderer()
         this.world = new World()
 
-        this.sizes.addEventListener("resize", (event) => {
-            console.log(event.message)
+        //profanity
+        //this.scene.background = new THREE.Color(0x111111)
+
+        // Subscribe to Sizes class resize event
+        //event was in the arument of the arrow function
+        this.sizes.addEventListener("resize", () => {
+            //console.log(event.message)
+            // Funtion to run when resize event occurs
             this.resize()
         })
        
-
-        this.time.addEventListener("tick", (event) => {
-            console.log(event.message)
+        // Subscribe to Time class tick event
+        this.time.addEventListener("tick", () => {
+            //console.log(event.message)
             this.update()
         })
     }
@@ -46,7 +60,7 @@ export default class Experience{
 
     update(){
         this.camera.update()
-        this.renderer.update()
         this.world.update()
+        this.renderer.update()
     }
 }

@@ -1,11 +1,12 @@
 import * as THREE from "three"
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js"
 import { FlyControls } from "three/examples/jsm/controls/FlyControls.js"
+// Get access to other classes inside the experience class Singleton method
 import Experience from "./Experience.js"
 
 export default class Camera{
     constructor(){
-        console.log("Camera Class")
+        //console.log("Camera Class")
         this.experience = new Experience()
         this.sizes = this.experience.sizes
         this.scene = this.experience.scene
@@ -14,13 +15,13 @@ export default class Camera{
         this.setInstance()
         this.setOrbitControls()
     }
-
+    // Set the camera instance
     setInstance(){
         this.instance = new THREE.PerspectiveCamera(
             45,
             this.sizes.width / this.sizes.height,
-            0.1,
-            1000
+            0.01, // Near Clip
+            1000   // Far Clip
         )
 
         this.instance.position.set(0, 10, 140)
@@ -33,6 +34,7 @@ export default class Camera{
         this.controls.enableDamping = true
     }
 
+    // For future capabilities
     setFlyControls(){
         this.controls = new FlyControls(this.instance, this.canvas)
         this.controls.movementSpeed = 4

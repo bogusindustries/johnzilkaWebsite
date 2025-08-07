@@ -1,14 +1,21 @@
+/*
+    Handles width, height, and pixel ratio.
+    Informs Experience of resize events
+    Assumes full viewport (window.innerWidth, window.innerHeight)
+*/
 import { EventDispatcher } from "three"
 
 export default class Sizes extends EventDispatcher{
     constructor(){
         super()
-        console.log("Sizes Class")
+        //console.log("Sizes Class")
+        // Setup
         this.width = window.innerWidth
-        this.heigt = window.innerHeight
+        this.height = window.innerHeight
         this.pixelRatio = Math.min(window.devicePixelRatio, 2)
 
-        this.resizeEvent = new Event("resize")
+        // Resize Event
+        //this.resizeEvent = new Event("resize")
 
         window.addEventListener("resize", () =>{
             this.width = window.innerWidth
@@ -19,6 +26,8 @@ export default class Sizes extends EventDispatcher{
                 type: 'resize',
                 message: 'dispatch resize event'
             })
+            //this works
+            //this.dispatchEvent(new Event("resize"))
         })
     }
 }

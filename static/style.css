@@ -12,11 +12,16 @@ body{
 
 
 .loadingContainer{
+    position: absolute;
+    /* AI ADDED */
+    top: 0;
+    left: 0;
     height: 100vh;
     width: 100vw; 
-    position: absolute;
-    font-family: Helvetica;
-    background-color: transparent;
+    
+    /* font-family: Helvetica; */
+    /* background-color: transparent; */
+    background-color: black;
     z-index: 1;
 }
 
@@ -68,6 +73,7 @@ body{
     right: 0;
     width: 4rem;
     margin: auto;
+    font-family: 'Montserrat', sans-serif;
 }
 
 .loader--text:after{
@@ -256,12 +262,22 @@ li button:hover{
     border-color: rgb(255, 255, 255);
 }
 
+/* ai bullshit */
+canvas{
+    background: black !important;
+}
+
 .webgl{
     position: absolute;
     top: 0;
     left: 0;
     outline: none;
     z-index: 0;
+
+    width: 100vw;
+    height: 100vh;
+    display: block; /* to remove any inline spacing issues */
+    background: transparent !important;
 }
 
 .introDiv{
@@ -1564,14 +1580,35 @@ li button:hover{
     0%{
         content:"Loading"
     }
-    25%{
+    10%{
         content:"Loading."
     }
-    75%{
+    20%{
         content:"Loading.."
     }
-    100%{
+    30%{
         content:"Loading..."
+    }
+    40%{
+        content:"Loading...."
+    }
+    50%{
+        content:"Loading....."
+    }
+    60%{
+        content:"Loading......"
+    }
+    70%{
+        content:"Loading......."
+    }
+    80%{
+        content:"Loading........"
+    }
+    90%{
+        content:"Loading.........."
+    }
+    100%{
+        content:"Loading..........."
     }
 }
 

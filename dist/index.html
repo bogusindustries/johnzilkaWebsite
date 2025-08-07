@@ -4,11 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>John Zilka</title>
-    <link rel="stylesheet" href="./style.css">
-  <script type="module" crossorigin src="./assets/index-JiT4d4w-.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    
+  <script type="module" crossorigin src="/assets/index-8jW0AsQq.js"></script>
 </head>
 <body>
     <canvas class="webgl"></canvas>
+    
     <div class="header">
         <ul>
             <li><button id="homeButton">Home</button></li>
@@ -19,6 +24,27 @@
             <li><button id="aboutButton">About</button></li>
         </ul>
     </div>
+
+    <div class="mobileHeader">
+        <div class="alwaysOnMobileButtonsListDiv">
+            <ul class="alwaysOnMobileButtonsList">
+                <li><button id="homeButtonMobile">Home</button></li>
+                <li><button id="animationButtonMobile">Animation</button></li>
+                <li><button id="photographyButtonMobile">Photography</button></li>
+            </ul>
+            <button id="hamburgerButton">☰</button>
+        </div>
+        
+        <div class="mobileButtonsListDiv">
+            <ul class="mobileButtonsList">
+                <li><button id="blogButtonMobile">Blog</button></li>
+                <li><button id="contactButtonMobile">Contact</button></li>
+                <li><button id="aboutButtonMobile">About</button></li>
+            </ul>
+        </div>
+        
+    </div>
+
     <div class="loadingContainer">
         <div class="loader">
             <div>
@@ -31,43 +57,50 @@
             <div class="loader--percent"></div>
         </div>
     </div>
+
     <div class="introDiv" id="instructions">
         <span>Click a planet to explore</span>
     </div>
+    
     <div class="planetDiv" id="aboutDiv">
         <div class="planetTitleDiv">
             <span>About</span>
         </div>
-        <div>
+        <div class="planetNameDiv">
+            <span>Planet Vissar</span>
+        </div>
+        <div class="planetDescriptionDiv">
             <p>Discovered: 1985</p>
-            <p>The odd force making the whole system possible.</p>
+            <p>Derived from Latin "vis" meaning raw force or power, Planet Vissar holds the whole system together.</p>
+        </div>
+        <div class="documentedMoonsDiv">
+            <span>Documented Moons :</span>
         </div>
         <div class="planetVerticalButtonsDiv">
             <ul>
-                <li><button>Bio</button></li>
-                <li><button>Education</button></li>
-                <li><button>Resume</button></li>
+                <li><button id="bioButton">Bio</button></li>
+                <li><button id="educationButton">Education</button></li>
+                <li><button id="resumeButton">Resume</button></li>
             </ul> 
         </div>
-        <!-- <div class="planetHorizontalButtonsDiv">
-            <ul>
-                <li><button>Switch Planet</button></li>
-                <li><button>Idunno</button></li>
-                <li><button>Back</button></li>
-            </ul>
-        </div> -->
+        
         <button class="rightSideButton">x</button>
     </div>
     <div class="planetDiv" id="contactDiv">
         <div class="planetTitleDiv">
             <span>Contact</span>
         </div>
-        <div>
+        <div class="planetNameDiv">
+            <span>Planet Conexis</span>
+        </div>
+        <div class="planetDescriptionDiv">
             <p>Discovered: Known from Antiquity</p>
             <p>
                 The system that never sleeps. If you're looking to talk, this is the place.
-                Documented Moons:
             </p>
+        </div>
+        <div class="documentedMoonsDiv">
+            <span>Documented Moons :</span>
         </div>
         <div class="planetVerticalButtonsDiv">
             <ul>
@@ -89,16 +122,19 @@
     <div class="planetDiv" id="animationDiv">
         <div class="planetTitleDiv">
             <span>3D Production</span>
-            <!-- <span>Planet Vertexia</span> -->
         </div>
-        <div>
+        <div class="planetNameDiv">
+            <span>Planet Vertexia</span>
+        </div>
+        <div class="planetDescriptionDiv">
             <p>Discovered: 2007</p>
             <p>
                 Forged over nearly two decades in the Media Arts Universe, this planet thrives at the 
                 intersection of artistry and technical precision.
-
-                Documented Moons:
             </p>
+        </div>
+        <div class="documentedMoonsDiv">
+            <span> Documented Moons :</span>
         </div>
         <div class="planetVerticalButtonsDiv">
             <ul>
@@ -118,16 +154,22 @@
     </div>
     <div class="planetDiv" id="photographyDiv">
         <div class="planetTitleDiv">
+            <!-- <span>Planet Photerra</span> -->
+             <span>Photography</span>
+        </div>
+        <div class="planetNameDiv">
             <span>Planet Photerra</span>
         </div>
-        <div>
+        <div class="planetDescriptionDiv">
             <p>Discovered: 2019</p>
             <p>
                 Photerra is the perfect destination for travellers seeking images.
                 From memories of pets to images for your online presence, to an image 
                 people can share for when you go missing, Photerra has you covered.
-                Documented Moons:
             </p>
+        </div>
+        <div class="documentedMoonsDiv">
+            <span>Documented Moons :</span>
         </div>
         <div class="planetVerticalButtonsDiv">
             <ul>
