@@ -22,7 +22,7 @@ homeButton.addEventListener("click", () => {
 })
 
 const homeButtonMobile = document.getElementById("homeButtonMobile")
-homeButton.addEventListener("click", () => {
+homeButtonMobile.addEventListener("click", () => {
     window.location.href="/"
 })
 

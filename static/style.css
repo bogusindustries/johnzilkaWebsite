@@ -1,3 +1,5 @@
+/* clamp(min, preffered, max)*/
+
 * {
   box-sizing: border-box; /* includes padding/borders inside widths */
 }
@@ -5,22 +7,29 @@
 body{
     background-color: rgb(0, 0, 0);
     font-family: 'Montserrat', sans-serif;
-    /* not sure about this */
     margin: 0;
     height: 100%;
 }
 
+.webgl{
+    position: absolute;
+    top: 0;
+    left: 0;
+    outline: none;
+    z-index: 0;
+
+    width: 100vw;
+    height: 100vh;
+    display: block; /* to remove any inline spacing issues */
+    background: transparent !important;
+}
 
 .loadingContainer{
     position: absolute;
-    /* AI ADDED */
     top: 0;
     left: 0;
     height: 100vh;
-    width: 100vw; 
-    
-    /* font-family: Helvetica; */
-    /* background-color: transparent; */
+    width: 100vw;
     background-color: black;
     z-index: 1;
 }
@@ -182,6 +191,7 @@ body{
     list-style-type: none;
 }
 
+
 .mobileHeader button {
     font-family: 'Montserrat', sans-serif;
     display: flex;
@@ -231,6 +241,7 @@ body{
     display: inline-flex;
 }
 
+/* Remove Dots from all unordered lists  */
 ul{
     list-style-type: none;
 }
@@ -245,40 +256,44 @@ li a{
     color: inherit;
 }
 
-li button{
+/* All Buttons that are list items */
+/* Seems to override things */
+/* li button{
     background-color: transparent;
     color: white;
     border-style: none;
     padding: 12px 16px;
     font-size: 2vh;
     min-height: 40px;
+} */
 
+/* seems to override things */
+/* li button:hover{
+    background-color: rgb(30, 30, 30);
+    border-style: solid;
+    border-radius: 10px;
+    border-color: rgb(255, 255, 255);
+} */
+
+.navigationButton{
+    background-color: transparent;
+    color: white;
+    border-style: none;
+    padding: 12px 16px;
+    font-size: 2vh;
+    min-height: 40px;
 }
 
-li button:hover{
+.navigationButton:hover{
     background-color: rgb(30, 30, 30);
     border-style: solid;
     border-radius: 10px;
     border-color: rgb(255, 255, 255);
 }
 
-/* ai bullshit */
-canvas{
+/* canvas{
     background: black !important;
-}
-
-.webgl{
-    position: absolute;
-    top: 0;
-    left: 0;
-    outline: none;
-    z-index: 0;
-
-    width: 100vw;
-    height: 100vh;
-    display: block; /* to remove any inline spacing issues */
-    background: transparent !important;
-}
+} */
 
 .introDiv{
     position: absolute;
@@ -296,6 +311,7 @@ canvas{
     position: absolute;
     display: flex;
     flex-direction: column;
+    /* gap: 2vh; */
     justify-content: center;
     align-items: center;
     background-color: rgba(30, 30, 30, .9);
@@ -307,17 +323,18 @@ canvas{
     border-radius: 20px;
     border-color: rgb(60, 60, 60);
     top: 20vh;
-    bottom: 4vh; /* 15% */
+    /* bottom: 4vh; */
     width: 35vw;
     padding: 20px;
     box-sizing: border-box;
 }
 
-.planetDiv ul {
-    list-style: none;       /* Removes default bullet points */
+
+/* .planetDiv ul {
+    list-style: none;       
     padding: 0;             
     margin: 0; 
-}
+} */
 
 .planetTitleDiv {
     /* background-color: red; */
@@ -357,9 +374,13 @@ canvas{
 
 .planetDescriptionDiv {
     /* background-color: orange; */
-    flex: 1 1 auto;
-    padding: 10px;
-    box-sizing: border-box;
+    /* flex: 1 1 auto; */
+    display: flex;
+    flex-direction: column;
+    padding: 0px;
+    /* box-sizing: border-box; */
+    text-wrap: balance;
+    gap: 2vh;
 }
 
 .documentedMoonsDiv {
@@ -380,19 +401,10 @@ canvas{
     margin: 0;
 }
 
-.planetVerticalButtonsDiv {
-    /* background-color: green; */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    flex: 1 1 auto; /*supposedly lets it fill the space */
-    overflow: hidden;
-    min-height: 0;
-}
 
-.planetHorizontalButtonsDiv{
+
+/* Currently Unused */
+.planetHorizontalButtonsDiv{ 
     display: flex;
     justify-content: center;
     align-items: flex-end;
@@ -404,36 +416,101 @@ canvas{
     min-height: 0;
 }
 
-.planetVerticalButtonsDiv button{
-    font-size: clamp(10px, 3vh, 48px); /* clamp(min, preffered, max)*/
+.planetVerticalButtonsDiv {
+    /* background-color: green; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1vh;
+    align-items: center;
     width: 100%;
+    flex: 1 1 auto; /*supposedly lets it fill the space */
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* .planetVerticalButtonsDiv button{
+    width: 50%;
     height: 100%;            
-    padding: 0;
+    padding: 0px;
     margin: 0;
+
+    background-color: rgb(60,60,60);
+
+    font-size: clamp(10px, 3vh, 48px); 
     color: white;
-    border: none;
-    border-color: transparent;
+
+    border-style: solid;
+    border: 1px;
+    border-color: white;
+    border-radius: 10px;
+
     cursor: pointer;
-}
+} */
 
-.planetVerticalButtonsDiv ul {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: stretch;
-  height: 100%;
-  width: 100%;
-  gap: 0.5vh; /* optional spacing between buttons */
-  margin: 0;
-  padding: 0;
+
+/* .planetVerticalButtonsDiv ul {
+    background-color: red;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    gap: 2vh; 
+    margin: 0;
+    padding: 0;
   list-style: none;
-}
+} */
 
-.planetVerticalButtonsDiv ul li {
+/* .planetVerticalButtonsDiv li {
+    display: flex;
+} */
+
+/* .planetVerticalButtonsDiv ul li {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+} */
+
+/* temp */
+/* .planetVerticalButtonsDiv button{
+    width: 50%;
+    height: 100%;            
+    padding: 0px;
+    margin: 0;
+
+    background-color: rgb(60,60,60);
+
+    font-size: clamp(10px, 1vh, 48px);
+    color: white;
+
+    border-style: solid;
+    border: 1px;
+    border-color: white;
+    border-radius: 10px;
+
+    cursor: pointer;
+} */
+
+.planetDivVerticalButton {
+    display: flex;
+    width: 50%;
+    height: 5vh;            
+    padding: 0px;
+    margin: 0;
+
+    background-color: rgb(60,60,60);
+
+    font-size: clamp(24px, 2vw, 48px);
+    justify-content: center;
+    align-items: center;
+    color: white;
+
+    border: 1px solid rgb(90, 90, 90);
+    border-radius: 10px;
+    cursor: pointer;
 }
 
 .rightSideButton {
@@ -763,7 +840,7 @@ canvas{
 .writeupImageRightDiv h1 {
   height: 16%;
   margin: 0;
-  background-color: rgba(40, 40, 40, 0.5);
+  background-color: rgba(60, 60, 60, 1.0);
   padding-left: clamp(10px, 2vw, 30px);
   display: flex;
   align-items: center;
@@ -1014,7 +1091,7 @@ canvas{
 }
 
 .aboutSectionTitleDiv span{
-    font-size: clamp(12px, 3vw, 24px);
+    font-size: clamp(24px, 3vw, 48px);
 }
 
 .aboutSectionTextAndImageDiv {
@@ -1756,6 +1833,12 @@ canvas{
         flex-direction: column;
     }
 
+    #peopleTextAndImageDiv,
+    #miscTextAndImageDiv {
+        /* reverse */
+        flex-direction: column-reverse;
+    }
+
     .aboutSectionDiv {
         flex-direction: column;
     }
@@ -1766,7 +1849,13 @@ canvas{
 
     .aboutSectionTextDiv {
         width: 100%;
+    }
+    .aboutSectionTextAndImageDiv {
+        flex-direction: column;
+    }
 
+    .aboutSectionDescriptionDiv {
+        width: 100%;
     }
 
 }
