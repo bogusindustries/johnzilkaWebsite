@@ -113,6 +113,8 @@ export class PlanetAnimation{
         )
         this.mesh.castShadow = true
         this.mesh.receiveShadow = true
+        this.mesh.rotation.order = "ZYX"
+        this.mesh.rotation.z = 20 * (Math.PI / 180)
         this.scene.add(this.mesh)
     }
 
@@ -284,6 +286,8 @@ export class MoonAnimationModeling{
         )
         this.mesh.castShadow = true
         this.mesh.receiveShadow = true
+        this.mesh.rotation.order = "ZYX"
+        this.mesh.rotation.z = this.planetTilt
         this.scene.add(this.mesh)
     }
     

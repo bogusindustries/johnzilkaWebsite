@@ -32,6 +32,12 @@ export default class Camera{
     setOrbitControls(){
         this.controls = new OrbitControls(this.instance, this.canvas)
         this.controls.enableDamping = true
+        //this.controls.maxTargetRadius = 200
+        //this.controls.enableZoom = false
+        this.controls.maxDistance = 310
+        this.controls.rotateSpeed = 0.18
+        // Listen to keyboard events
+        this.controls.listenToKeyEvents(window)
     }
 
     // For future capabilities

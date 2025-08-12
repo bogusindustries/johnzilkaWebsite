@@ -871,6 +871,12 @@ li a{
     width: 100vw;
     height: 90vh;
 }
+
+#petSection,
+#peopleSection,
+#productSection {
+    scroll-margin-top: 8vh;
+}
 /* CONTACT PAGE*/
 
 .contactContent {
@@ -1635,6 +1641,20 @@ li a{
 
 }
 
+/* Recipe Generator */
+.recipeOutputDiv{
+    display: flex;
+    flex-direction: column;
+}
+#recipeTitle,
+#recipeDescription,
+#recipeIngredients {
+    display: flex;
+    flex-direction: column;
+    color: white;
+    gap: 1vh;
+}
+
 
 /* Animation */
 
@@ -1837,6 +1857,12 @@ li a{
     #miscTextAndImageDiv {
         /* reverse */
         flex-direction: column-reverse;
+    }
+    /* Photography */
+    #petSection,
+    #peopleSection,
+    #productSection {
+        scroll-margin-top: 16vh;
     }
 
     .aboutSectionDiv {

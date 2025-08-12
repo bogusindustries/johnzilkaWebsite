@@ -76,12 +76,6 @@ export default class Resources extends EventDispatcher{
                     source.path,
                     (file) => {
                         this.sourceLoaded(source, file)
-                        // file.traverse((child)=>{
-                        //     if(child instanceof THREE.Mesh){
-                        //         console.log(child.name)
-                        //         //this.sourceLoaded(source, file)
-                        //     }
-                        // })
                     },
                     () =>{
                         console.log("loading fbx file")

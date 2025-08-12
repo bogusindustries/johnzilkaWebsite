@@ -74,17 +74,17 @@ photographyButtonMobile.addEventListener("click", () => {
 
 const petsButton = document.getElementById("photographyPetButton")
 petsButton.addEventListener("click", () => {
-    window.location.href="/photography.html#pets"
+    window.location.href="/photography.html#petSection"
 })
 
 const peopleButton = document.getElementById("photographyPeopleButton")
 peopleButton.addEventListener("click", () => {
-    window.location.href="/photography.html#people"
+    window.location.href="/photography.html#peopleSection"
 })
 
 const productsButton = document.getElementById("photographyProductButton")
 productsButton.addEventListener("click", () => {
-    window.location.href="/photography.html#products"
+    window.location.href="/photography.html#productSection"
 })
 
 // Contact Buttons

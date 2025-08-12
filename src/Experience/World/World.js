@@ -1,5 +1,4 @@
 // This class instantiates classes that create objects
-// Holds objects or instantiates classes that create objects in the world
 
 import * as THREE from 'three'
 import Experience from '../Experience.js'

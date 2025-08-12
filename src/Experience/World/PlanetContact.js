@@ -122,12 +122,14 @@ export class PlanetContact{
         )
         this.mesh.castShadow = true
         this.mesh.receiveShadow = true
+        this.mesh.rotation.order = "ZYX"
+        this.mesh.rotation.z = 14 * (Math.PI / 180)
         this.scene.add(this.mesh)
     }
 
     setPosition(){
         // Set the Parent Planet Parameters
-        this.planetTilt = 10 * (Math.PI / 180)
+        this.planetTilt = 14 * (Math.PI / 180)
         this.orbitDistance = 40
         this.orbitSpeed = 0.0
         this.offset = Math.PI * 0.75

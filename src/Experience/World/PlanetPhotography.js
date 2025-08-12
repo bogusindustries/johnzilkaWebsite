@@ -108,6 +108,7 @@ export class PlanetPhotography{
         this.mesh.receiveShadow = true
         this.mesh.rotation.order = "ZYX"
         this.mesh.rotation.z = -23.5 * (Math.PI / 180)
+        //this.mesh.rotation.z = this.planetTilt
         this.scene.add(this.mesh)
     }
 
