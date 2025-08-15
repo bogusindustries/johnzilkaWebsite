@@ -23,7 +23,10 @@ export class PlanetContact{
         this.orbitPath = this.orbitPathFile.children[0]
         this.orbits = []
         this.planetGroup = new THREE.Group()
+        this.planetAngle = 14
+        this.planetTilt = this.planetAngle * (Math.PI / 180)
 
+        // File containing models for moons
         this.moonFile = this.resources.items.contactModels
         //console.log(this.moonFile)
         this.moonAMesh01 = this.moonFile.children[6]
@@ -39,10 +42,10 @@ export class PlanetContact{
         this.moonDMesh02 = this.moonFile.children[5]
 
 
-        this.moonAOrbitDistance = 6
-        this.moonBOrbitDistance = 10
-        this.moonCOrbitDistance = 15
-        this.moonDOrbitDistance = 19
+        this.moonAOrbitDistance = 5
+        this.moonBOrbitDistance = 8
+        this.moonCOrbitDistance = 12
+        this.moonDOrbitDistance = 15
         
         // Subscribe to the tick function
         this.time.addEventListener("tick", ()=>{
@@ -123,13 +126,14 @@ export class PlanetContact{
         this.mesh.castShadow = true
         this.mesh.receiveShadow = true
         this.mesh.rotation.order = "ZYX"
-        this.mesh.rotation.z = 14 * (Math.PI / 180)
+        //this.mesh.rotation.z = 14 * (Math.PI / 180)
+        this.mesh.rotation.z = this.planetTilt
         this.scene.add(this.mesh)
     }
 
     setPosition(){
         // Set the Parent Planet Parameters
-        this.planetTilt = 14 * (Math.PI / 180)
+        //this.planetTilt = this.planetAngle * (Math.PI / 180)
         this.orbitDistance = 40
         this.orbitSpeed = 0.0
         this.offset = Math.PI * 0.75

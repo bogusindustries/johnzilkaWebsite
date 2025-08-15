@@ -46,7 +46,9 @@ export default class World{
         // Ready event is dispatched after all assets in sources.js are loaded
         this.resources.addEventListener("ready", () =>{
             //console.log("Resoures are ready in the World class")
-
+            // reset main content to display after content loads
+            this.mainContent.style.display = "block"
+            
             this.overlay = new Overlay()
 
             this.sun = new Sun()
@@ -71,21 +73,7 @@ export default class World{
 
 
             this.environment = new Environment()
-            //this.getDOMElements()
-            // if(this.animationButton){
-            //     this.animationButton.disabled = false
-            // }
-
-            // if(this.photographyButton){
-            //     this.photographyButton.disabled = false
-            // }
-            // if(this.contactButton){
-            //     this.contactButton.disabled = false
-            // }
-
-            // if(this.aboutButton){
-            //     this.aboutButton.disabled = false
-            // }
+            
         })
     }
 
@@ -96,132 +84,12 @@ export default class World{
     }
 
     getLoadingText(){
+        //prevent pre-load flash of unstyled page by hiding it till load completes
+        // it is initially hidden due to inline stlyling
+        this.mainContent = document.querySelector(".mainContent")
         this.loadingText = document.querySelector(".loader--percent")
-        // this.animationButton = document.getElementById("animationButton")
-        // if(this.animationButton){
-        //     this.animationButton.disabled = true
-        // }
         
-        // this.photographyButton = document.getElementById("photographyButton")
-        // if(this.photographyButton){
-        //     this.photographyButton.disabled = true
-        // }
-
-        // this.contactButton = document.getElementById("contactButton")
-        // if(this.contactButton){
-        //     this.contactButton.disabled = true
-        // }
-
-        // this.aboutButton = document.getElementById("aboutButton")
-        // if(this.aboutButton){
-        //     this.aboutButton.disabled = true
-        // }
     }
 
-    // getDOMElements(){
-    //     console.log("getDOMElements in World.js")
-    //     this.animationButton = document.getElementById("animationButton")
-    //     this.photographyButton = document.getElementById("photographyButton")
-    //     this.contactButton = document.getElementById("contactButton")
-    //     this.aboutButton = document.getElementById("aboutButton")
-
-    //     // if(!this.animationButton){
-    //     //     console.log("error inside the get DOM elements method")
-    //     //     return
-    //     // }
-
-    //     this.animationButton.addEventListener("click", () =>{
-    //         if(!this.planetAnimation){
-    //             console.log("Assets loading")
-    //             return
-    //         }
-    //         this.clickAnimation(this.planetAnimation.planetGroup)
-    //     })
-
-    //     this.photographyButton.addEventListener("click", () =>{
-    //         if(!this.planetPhotography){
-    //             console.log("Assets loading")
-    //             return
-    //         }
-    //         this.clickPhotography(this.planetPhotography.planetGroup)
-    //     })
-
-    //     this.contactButton.addEventListener("click", () =>{
-    //         if(!this.planetContact){
-    //             console.log("Assets loading")
-    //             return
-    //         }
-    //         this.clickContact(this.planetContact.planetGroup)
-    //     })
-
-    //     this.aboutButton.addEventListener("click", () =>{
-    //         if(!this.sun){
-    //             console.log("Assets loading")
-    //             return
-    //         }
-    //         this.clickAbout(this.sun.mesh)
-    //     })
-
-    // }
-
-    // clickAnimation(targetObject){
-    //     this.clickSection("animationDiv", targetObject, -20, 3, 30, -8)
-    // }
-
-    // clickPhotography(targetObject){
-    //     this.clickSection("photographyDiv", targetObject, 0, 6, 40, -10)
-    // }
-
-    // clickContact(targetObject){
-    //     this.clickSection("contactDiv", targetObject, 0, -3, 20, -3)
-    // }
-
-    // clickAbout(targetObject){
-    //     this.clickSection("aboutDiv", targetObject, 3, 3, 10, 0)
-    // }
-
-    // hideAllSections(){
-    //     const sections = ["animationDiv","photographyDiv","aboutDiv","contactDiv"]
-    //     sections.forEach(sectionId =>{
-    //         const element = document.getElementById(sectionId)
-    //         element.style.animation="fadeOut 1s ease 0s 1 forwards"
-    //         element.addEventListener("animationend", function(event){
-    //             if(event.animationName ==="fadeOut"){
-    //                 element.style.visibility="hidden"
-    //             }
-    //         }, {once: true})
-    //     })
-    // }
-
-    // clickSection(sectionId, targetObject, posOffsetX, posOffsetY, posOffsetZ, rotOffsetY){
-    //     this.hideAllSections()
-    //     if(!targetObject || !targetObject.position){
-    //         console.log("no target or position in clickSelection")
-    //         return
-    //     }
-
-    //     gsap.to(this.camera.position, {
-    //         x: targetObject.position.x + posOffsetX,
-    //         y: targetObject.position.y + posOffsetY,
-    //         z: targetObject.position.z + posOffsetZ,
-    //         duration: 5,
-    //         ease: "power2.inOut",
-    //         onComplete: () =>{
-    //             document.getElementById(sectionId).style.visibility = "visible"
-    //             document.getElementById(sectionId).style.animation="fadeIn 1s ease 0s 1 forwards"
-    //             //console.log("click selection complete")
-    //         }
-    //     })
-
-    //     gsap.to(this.orbitControls.target,{
-    //         x: targetObject.position.x + rotOffsetY,
-    //         y: targetObject.position.y,
-    //         z: targetObject.position.z,
-    //         duration: 4,
-    //         ease: "power2.inOut",
-    //         onUpdate: ()=>{
-    //             this.orbitControls.update()
-    //         }
-    //     })
-    // }
+    
 }

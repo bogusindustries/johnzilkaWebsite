@@ -4,11 +4,20 @@
   box-sizing: border-box; /* includes padding/borders inside widths */
 }
 
+/* body.loading{
+    display:none;
+} */
+
 body{
     background-color: rgb(0, 0, 0);
     font-family: 'Montserrat', sans-serif;
     margin: 0;
     height: 100%;
+}
+
+
+.mainContent{
+    display: none;
 }
 
 .webgl{
@@ -279,8 +288,9 @@ li a{
     background-color: transparent;
     color: white;
     border-style: none;
-    padding: 12px 16px;
-    font-size: 2vh;
+    padding: 1px 16px;
+    /* font-size: 2vh; */
+    font-size: clamp(10px, 2vw, 48px);
     min-height: 40px;
 }
 
@@ -1655,6 +1665,40 @@ li a{
     gap: 1vh;
 }
 
+
+/* Random recipe */
+.ingredientWrapper {
+    background-color: red;
+    display: flex;
+
+    width:50%;
+    transition-duration: 1s;
+    transition-timing-function: ease;
+}
+
+.ingredientWrapper:hover{
+    background-color: blue;
+    width: 100%;
+}
+
+/* .ingredientWrapper:active{
+    background-color: orange;
+} */
+
+.ingredientText {
+    display: flex;
+    flex-direction: column;
+}
+
+.ingredientImage {
+    width: 20vh;
+    aspect-ratio: 1/1;
+}
+
+.ingredientImage img {
+    width: 100%;
+    
+}
 
 /* Animation */
 

@@ -1,5 +1,10 @@
-import RecipeRandomizer from "../RecipeRandomizer/RecipeRandomizer.js"
-import recipes from "../RecipeRandomizer/recipes.js"
+import RecipeRandomizer from "./RecipeRandomizer/RecipeRandomizer.js"
+import recipes from "./RecipeRandomizer/recipes.js"
+import "./style.css"
+
+
+const mainContent = document.querySelector(".mainContent")
+mainContent.style.display = "block"
 
 const recipeRandomizer = new RecipeRandomizer(recipes)
 let randNum = 0
@@ -40,9 +45,29 @@ const setRecipeIngredients = () =>{
     if(recipeRandomizer.recipes[randNum].ingredients){
         recipeIngredients.textContent = ""
         for(const each of recipeRandomizer.recipes[randNum].ingredients){
-            let h1Element = document.createElement("span")
-            recipeIngredients.appendChild(h1Element)
-            h1Element.textContent = each
+            let containerElement = document.createElement("div")
+            recipeIngredients.appendChild(containerElement)
+            
+            let imageElement = document.createElement("div")
+            containerElement.appendChild(imageElement)
+            imageElement.innerHTML = `<img src = "${each.image}">`
+            imageElement.classList.add("ingredientImage")
+
+            let textElement = document.createElement("div")
+            containerElement.appendChild(textElement)
+            textElement.classList.add("ingredientText")
+
+
+            let nameElement = document.createElement("span")
+            textElement.appendChild(nameElement)
+            nameElement.textContent = each.name
+
+            let amountElement = document.createElement("span")
+            textElement.appendChild(amountElement)
+            amountElement.textContent = each.amount
+
+            containerElement.classList.add("ingredientWrapper")
+
         }
         
         //recipeIngredients.textContent = recipeRandomizer.recipes[randNum].ingredients

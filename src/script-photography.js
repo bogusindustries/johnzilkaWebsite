@@ -1,3 +1,5 @@
+import "./style.css"
+
 document.getElementById("hamburgerButton").addEventListener("click", function(){
     console.log("clicked hamburger")
     const menu = document.querySelector(".mobileButtonsListDiv")

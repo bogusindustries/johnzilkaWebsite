@@ -1,3 +1,5 @@
+import "./style.css"
+
 document.getElementById("hamburgerButton").addEventListener("click", function(){
     const menu = document.querySelector(".mobileButtonsListDiv")
     menu.classList.toggle("open")

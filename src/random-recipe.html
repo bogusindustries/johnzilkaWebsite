@@ -3,15 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog</title>
+    <title>Random Recipe</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css">
+    <style>
+        body{ background-color: rgb(0, 0, 0); }
+    </style>
 </head>
 <body>
-    
-    <div class="header">
+    <div class="mainContent">
+
+    <!-- <div class="header">
         <ul>
             <li><button class="navigationButton" id="homeButton">Home</button></li>
             <li><button class="navigationButton" id="animationButton">Animation</button></li>
@@ -21,7 +24,6 @@
             <li><button class="navigationButton" id="aboutButton">About</button></li>
         </ul>
     </div>
-
     <div class="mobileHeader">
         <div class="alwaysOnMobileButtonsListDiv">
             <ul class="alwaysOnMobileButtonsList">
@@ -38,25 +40,19 @@
                 <li><button class="navigationButton" id="contactButtonMobile">Contact</button></li>
                 <li><button class="navigationButton" id="aboutButtonMobile">About</button></li>
             </ul>
-        </div>  
-    </div>
-
-    <div class="blogContent">
-        <div class="blogEntry">
-            <div class="blogTextDiv">
-                <h1>I have a website!</h1>
-                <h2>August? 2025</h2>
-                <p>
-                    Right now I'm focusing on getting this site built.
-                    Look for more entries soon.
-                </p>
-            </div>
-            <div class="blogImageDiv">
-                <img src="images/comingSoon_HD.jpg">
-            </div>
         </div>
-    </div>
+    </div> -->  
+
+        <div class="recipeContent">
+            <button id="randomButton">button</button>
+        </div>
+        <div class="recipeOutputDiv">
+            <span id = "recipeTitle">text</span>
+            <span id = "recipeDescription">description</span>
+            <span id = "recipeIngredients">ingredients</span>
+        </div>
     
-    <script type="module" src="/script-trad.js"></script>
+    </div>
+    <script type="module" src="/script-recipe.js"></script>
 </body>
 </html>

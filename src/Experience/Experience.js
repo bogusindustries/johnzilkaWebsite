@@ -51,6 +51,7 @@ export default class Experience{
             //console.log(event.message)
             this.update()
         })
+
     }
 
     resize(){

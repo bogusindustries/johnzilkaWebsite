@@ -53,22 +53,79 @@ export default [
     {
         name: "tacos",
         ingredients: [
-            "Tortillas",
-            "Ground Beef",
-            "Taco Seasoning",
-            "Cheese",
-            "Tomatoes",
-            "Jalapenos",
-            "Salsa",
-            "Sour Cream",
-            "Hot Sauce"
+            {
+                name:"Tortillas",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name:"Ground Beef",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name:"Taco Seasoning",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name:"Cheese",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name:"Tomatoes",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name:"Jalapenos",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name:"Salsa",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name:"Sour Cream",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name:"Hot Sauce",
+                image: "images/tempIcon_01.jpg"
+            }
         ]
     },
     {
         name: "pizza"
     },
     {
-        name: "Buffalo Chicken Wraps"
+        name: "Buffalo Chicken Wraps",
+        type: "chicken",
+        descrpition: "Grilled chicken with Buffalo sauce wrapped in a tortilla.",
+        prepTime: "15 minutes",
+        ingredients:[
+            {
+                name: "Chicken Breast",
+                amount: "xx Ounces",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Romain Lettuce",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Blue Cheese Dressing",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Buffalo Sauce",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Tortilla Wraps",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            }
+        ]
     },
     {
         name: "Chicken Ceasar Wraps",
@@ -76,11 +133,31 @@ export default [
         descrpition: "Grilled chicken with Caesar salad dressing wrapped in a tortilla.",
         prepTime: "15 minutes",
         ingredients:[
-            "chicken breast",
-            "romaine lettuce",
-            "Caesar dressing",
-            "parmesan cheese",
-            "tortiall wraps"
+            {
+                name: "Chicken Breast",
+                amount: "xx Ounces",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Romain Lettuce",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Caesar Dressing",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Parmesan Cheese",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Tortilla Wraps",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            }
         ],
         instructions:[
             "Grill chicken breast and slice thinly,",
@@ -171,26 +248,104 @@ export default [
         name: "Chicken Fajitas"
     },
     {
-        name: "Shit Dip"
+        name: "Shit Dip",
+        description: "A Double Batch of Tammy's Famous Chip Dip",
+        prepTime: "xx minutes",
+        ingredients: [
+            {
+                name: "Sausage",
+                amount: "2 LBS",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Jalapeno",
+                amount: "2 Units",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Rotel Tomatoes",
+                amount: "2 xx oz Cans",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Cream Cheese",
+                amount: "2 xx oz pkg",
+                image: "images/tempIcon_01.jpg"
+            }
+        ]
     },
     {
         name: "Chicken Orzo",
         description: "Herbed chicken breast with cheezy zucchini and tomato medley",
         prepTime: "30 Minutes",
         ingredients:[
-            "1 Zucchini",
-            "1 Roma Tomato",
-            "1 Tablespoon Italian Seasoning",
-            "3 Ounces Orzo Pasta (Contains: Gluten)",
-            "12 Ounces Chicken Breast",
-            "4 ounces Fresh Mozzarella (Contains: Milk)",
-            "1 Lemon",
-            "1/4 Ounces Parsley",
-            "1/4 Cup Panko Breadcrumbs (Contains: Gluten)",
-            "1/4 Cup Parmesean Cheese (Contains: Milk)",
-            "4 Tablespoons Olive Oil",
-            "Salt",
-            "Pepper",
+            {
+                name: "Zucchini",
+                amount: "1 Unit",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Roma Tomato",
+                amount: "1 Unit",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Italian Seasoning",
+                amount: "1 Tablespoon",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Orzo Pasta",
+                amount: "3 Ounces",
+                allergen: "Contains Gluten",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Chicken Breast",
+                amount: "12 Ounces",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Fresh Mozzarella",
+                amount: "4 Ounces",
+                allergen: "Contains Milk",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Lemon",
+                amount: "1 Unit",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Parsley",
+                amount: "1/4 Ounce",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Panko Breadcrumbs",
+                amount: "1/4 Cup",
+                allergen: "Contains Gluten",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Parmesean Cheese",
+                amount: "1/4 Cup",
+                allergen: "Contains Milk",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Olive Oil",
+                amount: "4 Tablespoons",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Salt",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Pepper",
+                image: "images/tempIcon_01.jpg"
+            }
         ],
         utensils:[
             "Baking Sheet",

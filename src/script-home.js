@@ -3,7 +3,10 @@ import Experience from "./Experience/Experience.js"
 
 import gsap from "gsap"
 
+import "./style.css"
 
+
+//document.body.classList.remove('loading');
 // Instantiate Experience
 const experience = new Experience(document.querySelector("canvas.webgl"))
 
