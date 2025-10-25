@@ -21,7 +21,7 @@ export default class Environment{
         this.setStarsGeometry()
         this.setStarsMaterial()
         this.setStarfieldMesh()
-        this.setEnvironmentMap()
+        //this.setEnvironmentMap()
     }
 
     setAmbientLight(){

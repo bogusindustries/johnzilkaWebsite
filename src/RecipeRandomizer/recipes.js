@@ -4,101 +4,318 @@ export default [
         type: "chicken",
         description: "chicken and cheese on bread",
         prepTime: "20 minutes",
+        coverImage: "images/comingSoon_HD.jpg",
         ingredients: [
-            "chicken",
-            "cheese",
-            "bread",
-            "bbq sauce"
+            {
+                name: "Chicken",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Shredded Cheese",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Flat Bread",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "BBQ Sauce",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
         ]
     },
     {
-        name: "stuffed peppers",
-        type: "roast beef",
-        description: "roast beef stuffed bell peppers",
-        prepTime: "20 minutes",
-        ingredients: [
-            "bell peppers",
-            "mushrooms",
-            "roast beef",
-            "cheese"
-        ]
-    },
-    {
-        name: "breakfast burritos",
-        type: "eggs",
-        description: "eggs, sausage tortilla",
-        prepTime: "20 minutes",
-        ingredients: [
-            "tortillas",
-            "mushrooms",
-            "roast beef",
-            "cheese",
-            "tortillas"
-        ]
-    },
-    {
-        name: "burgers",
+        name: "Bulgogi Beef Noodle Stir-Fry",
         type: "beef",
-        description: "ground beef",
-        prepTime: "20 minutes",
-        ingredients: [
-            "buns",
-            "beef patties",
-            "lettuce"
-        ]
-    },
-    {
-        name: "spaghetti"
-    },
-    {
-        name: "tacos",
+        description: "with cabbage, carrots, lime & scallions",
+        prepTime:"20 minutes",
+        coverImage: "images/comingSoon_HD.jpg",
         ingredients: [
             {
-                name:"Tortillas",
+                name: "Lime",
+                amount: "1",
                 image: "images/tempIcon_01.jpg"
             },
             {
-                name:"Ground Beef",
+                name: "Scallions",
+                amount: "2",
                 image: "images/tempIcon_01.jpg"
             },
             {
-                name:"Taco Seasoning",
+                name: "Bulgogi Sauce",
+                amount: "4 oz",
                 image: "images/tempIcon_01.jpg"
             },
             {
-                name:"Cheese",
+                name: "Soy Sauce",
+                amount: "2 TBSP",
                 image: "images/tempIcon_01.jpg"
             },
             {
-                name:"Tomatoes",
+                name: "Sweet Thai Chilli Sauce",
+                amount: "1 oz",
                 image: "images/tempIcon_01.jpg"
             },
             {
-                name:"Jalapenos",
+                name: "Garlic Powder",
+                amount: "1 tsp",
                 image: "images/tempIcon_01.jpg"
             },
             {
-                name:"Salsa",
+                name: "Ground Beef",
+                amount: "10 oz",
                 image: "images/tempIcon_01.jpg"
             },
             {
-                name:"Sour Cream",
+                name: "Red Cabbage & Carrot Mix",
+                amount: "4 oz",
                 image: "images/tempIcon_01.jpg"
             },
             {
-                name:"Hot Sauce",
+                name: "Ramen Noodles",
+                amount: "4.5 oz",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Kosher Salt",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Black Pepper",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Cooking Oil",
+                amount: "1 tsp",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Butter",
+                amount: "1 TBSP",
                 image: "images/tempIcon_01.jpg"
             }
         ]
     },
     {
-        name: "pizza"
+        name: "Stuffed Peppers",
+        type: "roast beef",
+        description: "roast beef stuffed bell peppers",
+        prepTime: "20 minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients: [
+            {
+                name: "Bell Peppers",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Mushrooms",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Roast Beef",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Cheese",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+        ]
+    },
+    {
+        name: "Breakfast Burritos",
+        type: "eggs",
+        description: "eggs, sausage tortilla",
+        prepTime: "20 minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients: [
+            {
+                name: "Tortillas",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Eggs",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Sausage",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Shredded Cheese",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Salsa",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+        ]
+    },
+    {
+        name: "Burgers",
+        type: "beef",
+        description: "ground beef",
+        prepTime: "20 minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients: [
+            {
+                name: "Beef Patties",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Buns",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Lettuce",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Tomato",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Onion",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Cheese",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Condiments",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            }
+        ]
+    },
+    {
+        name: "Spaghetti",
+        type: "beef",
+        description: "ground beef",
+        prepTime: "20 minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name:"Spaghetti Noodles",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+        ]
+        
+    },
+    {
+        name: "Tacos",
+        type: "beef",
+        description: "ground beef",
+        prepTime: "20 minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients: [
+            {
+                name:"Tortillas",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name:"Ground Beef",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name:"Taco Seasoning",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name:"Cheese",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name:"Tomatoes",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name:"Jalapenos",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name:"Salsa",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name:"Sour Cream",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name:"Hot Sauce",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            }
+        ]
+    },
+    {
+        name: "Pizza",
+        type: "xx",
+        description: "Pizza.",
+        prepTime: "15 minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "Pizza Crust",
+                amount: "xx Ounces",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Pizza Sauce",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Pepperoni",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Banana Peppers",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            {
+                name: "Cheese",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            }
+        ]
     },
     {
         name: "Buffalo Chicken Wraps",
         type: "chicken",
-        descrpition: "Grilled chicken with Buffalo sauce wrapped in a tortilla.",
+        description: "Grilled chicken with Buffalo sauce wrapped in a tortilla.",
         prepTime: "15 minutes",
+        coverImage: "images/comingSoon_HD.jpg",
         ingredients:[
             {
                 name: "Chicken Breast",
@@ -130,8 +347,9 @@ export default [
     {
         name: "Chicken Ceasar Wraps",
         type: "chicken",
-        descrpition: "Grilled chicken with Caesar salad dressing wrapped in a tortilla.",
+        description: "Grilled chicken with Caesar salad dressing wrapped in a tortilla.",
         prepTime: "15 minutes",
+        coverImage: "images/comingSoon_HD.jpg",
         ingredients:[
             {
                 name: "Chicken Breast",
@@ -167,90 +385,631 @@ export default [
         ]
     },
     {
-        name: "brats n tots"
+        name: "Brats n Tots",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "baked potato"
+        name: "Baked Potato",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "curry"
+        name: "Curry",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "BLT"
+        name: "BLT",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "chicken fried rice"
+        name: "Chicken Fried Rice",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "panini sandwich"
+        name: "Panini Sandwich",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Baked Pasta"
+        name: "Baked Pasta",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Burrito Bowls"
+        name: "Burrito Bowls",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Taco Salad"
+        name: "Taco Salad",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Pizza Rolls"
+        name: "Pizza Rolls",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Gnocci"
+        name: "Gnocci",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Quesadillas"
+        name: "Quesadillas",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Rotini"
+        name: "Rotini",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Chicken Tikka Masala"
+        name: "Chicken Tikka Masala",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Baked Penne"
+        name: "Baked Penne",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Grilled Cheese and Tomato Soup"
+        name: "Grilled Cheese and Tomato Soup",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Marry Me Chicken"
+        name: "Marry Me Chicken",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Egg Sandwiches"
+        name: "Egg Sandwiches",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Strawberry Chicken Salad"
+        name: "Strawberry Chicken Salad",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Alfredo"
+        name: "Alfredo",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Chicken Fettucini"
+        name: "Chicken Fettucini",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Chili Cheese Dogs"
+        name: "Chili Cheese Dogs",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Chili"
+        name: "Chili",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Ravioli"
+        name: "Ravioli",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Avacado Toast"
+        name: "Avacado Toast",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Nachos"
+        name: "Nachos",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
-        name: "Chicken Fajitas"
+        name: "Chicken Fajitas",
+        description: "xx",
+        prepTime: "xx Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
+        ingredients:[
+            {
+                name: "xx",
+                amount: "xx",
+                image: "images/tempIcon_01.jpg"
+            },
+            
+        ],
+        utensils:[
+            "01",
+            "02",
+            "03",
+            "04"
+        ],
+        instructions: [
+            "Lorem ipsum"
+        ]
     },
     {
         name: "Shit Dip",
         description: "A Double Batch of Tammy's Famous Chip Dip",
         prepTime: "xx minutes",
+        coverImage: "images/comingSoon_HD.jpg",
         ingredients: [
             {
                 name: "Sausage",
@@ -278,6 +1037,7 @@ export default [
         name: "Chicken Orzo",
         description: "Herbed chicken breast with cheezy zucchini and tomato medley",
         prepTime: "30 Minutes",
+        coverImage: "images/comingSoon_HD.jpg",
         ingredients:[
             {
                 name: "Zucchini",

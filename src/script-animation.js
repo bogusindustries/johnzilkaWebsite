@@ -15,11 +15,11 @@ document.getElementById("homeButtonMobile").addEventListener("click", function()
 })
 
 document.getElementById("animationButton").addEventListener("click", function(){
-    window.location.href="/animation-3d.html"
+    window.location.href="/portfolio-gallery.html"
 })
 
 document.getElementById("animationButtonMobile").addEventListener("click", function(){
-    window.location.href="/animation-3d.html"
+    window.location.href="/portfolio-gallery.html"
 })
 
 document.getElementById("photographyButton").addEventListener("click", function(){
@@ -57,6 +57,7 @@ document.getElementById("aboutButtonMobile").addEventListener("click", function(
 document.getElementById("riggingButton").addEventListener("click", function(){
     console.log("rigging button")
 })
+
 
 // scroll gallery controls
 
@@ -177,5 +178,7 @@ if(interactiveScroller != null){
     updateInteractiveScrollButtons()
     interactiveScroller.addEventListener('scroll', updateInteractiveScrollButtons)
 }
+
+
 
 

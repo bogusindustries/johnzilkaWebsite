@@ -4,6 +4,7 @@ import Experience from "./Experience/Experience.js"
 import gsap from "gsap"
 
 import "./style.css"
+import { FlyControls, OrbitControls } from "three/examples/jsm/Addons.js"
 
 
 //document.body.classList.remove('loading');
@@ -44,23 +45,35 @@ animationButtonMobile.addEventListener("click", () =>{
 
 const animationPageButton = document.getElementById("animation3DButton")
 animationPageButton.addEventListener("click", () =>{
-    window.location.href = "/animation-3d.html"
+    window.location.href = "/portfolio-gallery.html"
 })
 
 const simulationPageButton = document.getElementById("animationSimButton")
 simulationPageButton.addEventListener("click", () =>{
-    window.location.href = "/animation-3d.html"
+    window.location.href = "/portfolio-gallery.html"
 })
 
 const interactivePageButton = document.getElementById("animationInteractiveButton")
 interactivePageButton.addEventListener("click", () =>{
-    window.location.href = "/animation-3d.html"
+    window.location.href = "/portfolio-gallery.html"
 })
 
 const postPageButton = document.getElementById("animationPostButton")
 postPageButton.addEventListener("click", () =>{
-    window.location.href = "/animation-3d.html"
+    window.location.href = "/portfolio-gallery.html"
 })
+
+// const observePlanetAnimationButton = document.getElementById("observePlanetAnimationButton")
+// observePlanetAnimationButton.addEventListener("click", ()=>{
+    
+//     const targetObject = experience.world.planetAnimation.planetGroup
+//     observePlanet(targetObject)
+    
+//     // console.log(experience.camera.controls)
+//     // enableFlyControls()
+//     // console.log(experience.camera.controls)
+// })
+
 
 // Photography Buttons
 const photographyButton = document.getElementById("photographyButton")
@@ -168,39 +181,143 @@ blogButtonMobile.addEventListener("click", () => {
     window.location.href="/blog.html"
 })
 
+// Lab Buttons
+const labButton = document.getElementById("labButton")
+labButton.addEventListener("click", () =>{
+    const targetObject = experience.world.planetLab.planetGroup
+    clickSection("labDiv", targetObject, -20, 3, 30, -8)
+})
+
+const labButtonMobile = document.getElementById("labButtonMobile")
+labButtonMobile.addEventListener("click", () =>{
+    const targetObject = experience.world.planetLab.planetGroup
+    clickSection("labDiv", targetObject, -20, 3, 30, -8)
+})
+
+const randomRecipeButton = document.getElementById("randomRecipeButton")
+randomRecipeButton.addEventListener("click", ()=>{
+    window.location.href="/random-recipe.html"
+})
+
+// Control Buttons
+const toggleCameraControlsButton = document.getElementById("toggleCameraControlsButton")
+if(toggleCameraControlsButton){
+    toggleCameraControlsButton.addEventListener("click", ()=>{
+        console.log("toggle camera controls")
+        if(experience.camera.controls instanceof OrbitControls){
+            experience.camera.setFlyControls()
+        }
+        else if (experience.camera.controls instanceof FlyControls){
+            experience.camera.setOrbitControls()
+        }
+    })
+}
+
 // Moves camera to targetObject plus offset values
 // Moves camera aim target to targetObject plus rotOffsetY
 // triggers fadeIn animation on sectionId which is a div
 const clickSection = (sectionId, targetObject, posOffsetX, posOffsetY, posOffsetZ, rotOffsetY)=>{
     //console.log("main script click section")
     hideAllSections()
-    gsap.to(experience.camera.instance.position, {
-        x: targetObject.position.x + posOffsetX,
-        y: targetObject.position.y + posOffsetY,
-        z: targetObject.position.z + posOffsetZ,
-        duration:5,
-        ease: "power2.inOut",
-        onComplete: () =>{
-            document.getElementById(sectionId).style.visibility = "visible"
-            document.getElementById(sectionId).style.animation = "fadeIn 1s ease 0s 1 forwards"
-        }
-    })
 
+    const transitionCamera = () =>{
+        gsap.to(experience.camera.instance.position, {
+            x: targetObject.position.x + posOffsetX,
+            y: targetObject.position.y + posOffsetY,
+            z: targetObject.position.z + posOffsetZ,
+            duration:5,
+            ease: "power2.inOut",
+            onComplete: () =>{
+                document.getElementById(sectionId).style.visibility = "visible"
+                document.getElementById(sectionId).style.animation = "fadeIn 1s ease 0s 1 forwards"
+            }
+        })
+
+        gsap.to(experience.camera.controls.target,{
+            x: targetObject.position.x + rotOffsetY,
+            y: targetObject.position.y,
+            z: targetObject.position.z,
+            duration: 4,
+            ease: "power2.inOut",
+            onUpdate: ()=>{
+                experience.camera.controls.update()
+            }
+        })
+    }
+
+    if(experience.camera.controls instanceof OrbitControls){
+        transitionCamera()
+        // gsap.to(experience.camera.instance.position, {
+        //     x: targetObject.position.x + posOffsetX,
+        //     y: targetObject.position.y + posOffsetY,
+        //     z: targetObject.position.z + posOffsetZ,
+        //     duration:5,
+        //     ease: "power2.inOut",
+        //     onComplete: () =>{
+        //         document.getElementById(sectionId).style.visibility = "visible"
+        //         document.getElementById(sectionId).style.animation = "fadeIn 1s ease 0s 1 forwards"
+        //     }
+        // })
+
+        // gsap.to(experience.camera.controls.target,{
+        //     x: targetObject.position.x + rotOffsetY,
+        //     y: targetObject.position.y,
+        //     z: targetObject.position.z,
+        //     duration: 4,
+        //     ease: "power2.inOut",
+        //     onUpdate: ()=>{
+        //         experience.camera.controls.update()
+        //     }
+        // })
+    }
+    else if (experience.camera.controls instanceof FlyControls){
+        experience.camera.setOrbitControls()
+        transitionCamera()
+        // gsap.to(experience.camera.instance.position, {
+        //     x: targetObject.position.x + posOffsetX,
+        //     y: targetObject.position.y + posOffsetY,
+        //     z: targetObject.position.z + posOffsetZ,
+        //     duration:5,
+        //     ease: "power2.inOut",
+        //     onComplete: () =>{
+        //         document.getElementById(sectionId).style.visibility = "visible"
+        //         document.getElementById(sectionId).style.animation = "fadeIn 1s ease 0s 1 forwards"
+        //     }
+        // })
+
+        // gsap.to(experience.camera.controls.target,{
+        //     x: targetObject.position.x + rotOffsetY,
+        //     y: targetObject.position.y,
+        //     z: targetObject.position.z,
+        //     duration: 4,
+        //     ease: "power2.inOut",
+        //     onUpdate: ()=>{
+        //         experience.camera.controls.update()
+        //     }
+        // })
+    }
+    
+}
+
+const observePlanet = (targetObject) =>{
+    hideAllSections()
     gsap.to(experience.camera.controls.target,{
-        x: targetObject.position.x + rotOffsetY,
-        y: targetObject.position.y,
+        x: targetObject.position.x,
+        y:targetObject.position.y,
         z: targetObject.position.z,
-        duration: 4,
+        duration: 2,
         ease: "power2.inOut",
         onUpdate: ()=>{
             experience.camera.controls.update()
         }
     })
+    // this will make the aim follow the target
+    //experience.camera.controls.target = experience.world.moonAnimationAnimation.mesh.position
 }
 
 // Turns all planet pop up menus off
 const hideAllSections = ()=>{
-    const sections = ["animationDiv", "photographyDiv", "aboutDiv", "contactDiv"]
+    const sections = ["animationDiv", "photographyDiv", "aboutDiv", "contactDiv", "labDiv"]
     sections.forEach((sectionId)=>{
         const element = document.getElementById(sectionId)
         element.style.animation = "fadeOut 1s ease 0s forwards"
@@ -221,6 +338,10 @@ closePopupButtons.forEach((button) =>{
         hideAllSections()
     })
 })
+
+const enableFlyControls = () =>{
+    experience.camera.setFlyControls()
+}
 
 // Refactor Deletion
 //const instructions = document.getElementById("instructions")

@@ -7,14 +7,14 @@ import Experience from "../Experience"
 //import OrbitPath from "./OrbitPath.js"
 
 import CustomShaderMaterial from "three-custom-shader-material/vanilla"
-import planetAnimationVertexShader from "../../shaders/animationPlanet/planetAnimationVertex.glsl"
-import planetAnimationFragmentShader from "../../shaders/animationPlanet/planetAnimationFragment.glsl"
+import planetAnimationVertexShader from "../../shaders/planetAnimation/planetAnimationVertex.glsl"
+import planetAnimationFragmentShader from "../../shaders/planetAnimation/planetAnimationFragment.glsl"
 
 import moonAnimationModelingVertexShader from "../../shaders/moonAnimationModeling/moonAnimationModelingVertex.glsl"
 import moonAnimationModelingFragmentShader from "../../shaders/moonAnimationModeling/moonAnimationModelingFragment.glsl"
 
-import moonAnimationRiggingVertexShader from "../../shaders/moonAnimationRigging/moonAnimationRiggingVertex.glsl"
-import moonAnimationRiggingFragmentShader from "../../shaders/moonAnimationRigging/moonAnimationRiggingFragment.glsl"
+//import moonAnimationRiggingVertexShader from "../../shaders/moonAnimationRigging/moonAnimationRiggingVertex.glsl"
+//import moonAnimationRiggingFragmentShader from "../../shaders/moonAnimationRigging/moonAnimationRiggingFragment.glsl"
 
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js"
 
@@ -28,14 +28,10 @@ export class PlanetAnimation{
         this.resources = this.experience.resources
         //this.orbitPath = new OrbitPath()
         this.orbitPathFile = this.resources.items.orbitModel
-        //console.log("OrbitPath Planet Animation")
-        //console.log(this.orbitPathFile)
         this.orbitPath = this.orbitPathFile.children[0]
-        //console.log("new Orbit path method")
-        //console.log(this.orbitPath)
         this.orbits = []
         this.planetGroup = new THREE.Group()
-        this.moonAOrbitDistance = 6
+        this.moonAOrbitDistance = 8
         this.moonBOrbitDistance = 15
         this.moonCOrbitDistance = 22
         this.moonDOrbitDistance = 27
@@ -72,8 +68,10 @@ export class PlanetAnimation{
         })
 
         this.colors = {}
-        this.colors.colorA = '#14532d'
-        this.colors.colorB = '#9ae62d'
+        // this.colors.colorA = '#14532d'
+        // this.colors.colorB = '#9ae62d'
+        this.colors.colorA = '#404436'
+        this.colors.colorB = '#91aa5f'
         this.colors.roughnessLow = '0.1'
         this.colors.roughnessHigh = '0.9'
 
@@ -86,6 +84,7 @@ export class PlanetAnimation{
         this.material = new CustomShaderMaterial({
             // CustomShaderMaterial
             baseMaterial: THREE.MeshPhysicalMaterial,
+            //baseMaterial: THREE.MeshStandardMaterial,
             vertexShader: planetAnimationVertexShader,
             fragmentShader: planetAnimationFragmentShader,
             uniforms: this.uniforms,
@@ -95,8 +94,8 @@ export class PlanetAnimation{
             metalness: 0.0,
             roughness: 0.0,
             color: 0xffffff,
-            emissive: 0x000000,
-            transmission: 0.0, // 0.001
+            emissive: 0x111111,
+            transmission: 0.0,
             ior: 1.5,
             thickness: 1.5,
             transparent: false,
@@ -140,7 +139,6 @@ export class PlanetAnimation{
         let tempMoonDPath
         
         for(let i = 0; i < 5; i ++){
-            //const childClone = this.orbitPath.model.clone()
             const childClone = this.orbitPath.clone()
             this.scene.add(childClone)
             this.orbits.push(childClone)
@@ -204,7 +202,6 @@ export class PlanetAnimation{
             this.moonDPath.position.x = this.planetGroup.position.x
             this.moonDPath.position.z = this.planetGroup.position.z
         }
-
     }
 }
 
@@ -226,7 +223,6 @@ export class MoonAnimationModeling{
             this.orbit()
         })
 
-        //console.log("Moon - Animation - Modeling")
         this.setGeometry()
         this.setTextures()
         this.setMaterials()
@@ -245,8 +241,8 @@ export class MoonAnimationModeling{
 
     setMaterials(){
         this.colors = {}
-        this.colors.colorA = '#332254'
-        this.colors.colorB = '#cdd01e'
+        this.colors.colorA = '#a79c86'
+        this.colors.colorB = '#d2cfda'
         this.colors.roughnessLow = '0.1'
         this.colors.roughnessHigh = '0.9'
 
@@ -292,7 +288,6 @@ export class MoonAnimationModeling{
     }
     
     setPosition(){
-        //this.planetTilt = 20 * (Math.PI / 180)
         this.orbitPlane = (Math.sin(this.planetTilt) * this.orbitDistance) / (Math.tan(this.planetTilt))
         this.orbitSpeed = 0.1
         this.offset = Math.PI * 1.5
@@ -303,7 +298,6 @@ export class MoonAnimationModeling{
     }
 
     orbit(){
-
         if(this.planetGroup){
             this.mesh.position.x = this.planetGroup.position.x + (this.orbitPlane * Math.sin(((this.time.elapsed * 0.001) * this.orbitSpeed) + this.offset))
             this.mesh.position.z = this.planetGroup.position.z + (this.orbitDistance * Math.cos(((this.time.elapsed * 0.001) * this.orbitSpeed) + this.offset))
@@ -333,7 +327,6 @@ export class MoonAnimationRigging{
             this.orbit()
         })
 
-        //console.log("Moon - Animation - Rigging")
         this.setGeometry()
         this.setTextures()
         this.setMaterials()
@@ -352,10 +345,13 @@ export class MoonAnimationRigging{
 
     setMaterials(){
         this.colors = {}
-        this.colors.colorA = '#9812fe'
-        this.colors.colorB = '#bb1ad0'
+        // this.colors.colorA = '#9812fe'
+        // this.colors.colorB = '#bb1ad0'
+        this.colors.colorA = '#3e66f9'
+        //this.colors.colorB = '#6081ff'
+        this.colors.colorB = '#89f3ff'
         this.colors.roughnessLow = '0.1'
-        this.colors.roughnessHigh = '0.9'
+        this.colors.roughnessHigh = '0.1'
 
         this.uniforms = {}
         this.uniforms.uPositionFrequency = new THREE.Uniform(0.9),
@@ -366,8 +362,10 @@ export class MoonAnimationRigging{
         this.material = new CustomShaderMaterial({
             // CustomShaderMaterial
             baseMaterial: THREE.MeshPhysicalMaterial,
-            vertexShader: moonAnimationRiggingVertexShader,
-            fragmentShader: moonAnimationRiggingFragmentShader,
+            // vertexShader: moonAnimationRiggingVertexShader,
+            // fragmentShader: moonAnimationRiggingFragmentShader,
+            vertexShader: moonAnimationModelingVertexShader,
+            fragmentShader: moonAnimationModelingFragmentShader,
             uniforms: this.uniforms,
             silent: true,
             
@@ -393,6 +391,8 @@ export class MoonAnimationRigging{
         )
         this.mesh.castShadow = true
         this.mesh.receiveShadow = true
+        this.mesh.rotation.order = "ZYX"
+        this.mesh.rotation.z = this.planetTilt
         this.scene.add(this.mesh)
     }
     
@@ -407,7 +407,6 @@ export class MoonAnimationRigging{
     }
 
     orbit(){
-
         if(this.planetGroup){
             this.mesh.position.x = this.planetGroup.position.x + (this.orbitPlane * Math.sin(((this.time.elapsed * 0.001) * this.orbitSpeed) + this.offset))
             this.mesh.position.z = this.planetGroup.position.z + (this.orbitDistance * Math.cos(((this.time.elapsed * 0.001) * this.orbitSpeed) + this.offset))
@@ -437,7 +436,6 @@ export class MoonAnimationAnimation{
             this.orbit()
         })
 
-        //console.log("Moon - Animation - Animation")
         this.setGeometry()
         this.setTextures()
         this.setMaterials()
@@ -456,8 +454,8 @@ export class MoonAnimationAnimation{
 
     setMaterials(){
         this.colors = {}
-        this.colors.colorA = '#3a3a1e'
-        this.colors.colorB = '#d9de4a'
+        this.colors.colorA = '#e27b58'
+        this.colors.colorB = '#ff9d6f'
         this.colors.roughnessLow = '0.1'
         this.colors.roughnessHigh = '0.9'
 
@@ -470,8 +468,10 @@ export class MoonAnimationAnimation{
         this.material = new CustomShaderMaterial({
             // CustomShaderMaterial
             baseMaterial: THREE.MeshPhysicalMaterial,
-            vertexShader: moonAnimationRiggingVertexShader,
-            fragmentShader: moonAnimationRiggingFragmentShader,
+            // vertexShader: moonAnimationRiggingVertexShader,
+            // fragmentShader: moonAnimationRiggingFragmentShader,
+            vertexShader: moonAnimationModelingVertexShader,
+            fragmentShader: moonAnimationModelingFragmentShader,
             uniforms: this.uniforms,
             silent: true,
             
@@ -511,7 +511,6 @@ export class MoonAnimationAnimation{
     }
 
     orbit(){
-
         if(this.planetGroup){
             this.mesh.position.x = this.planetGroup.position.x + (this.orbitPlane * Math.sin(((this.time.elapsed * 0.001) * this.orbitSpeed) + this.offset))
             this.mesh.position.z = this.planetGroup.position.z + (this.orbitDistance * Math.cos(((this.time.elapsed * 0.001) * this.orbitSpeed) + this.offset))
@@ -523,7 +522,6 @@ export class MoonAnimationAnimation{
     }
 }
 
-// sim
 export class MoonAnimationSimulation{
     constructor(parentPlanet){
         this.experience = new Experience()
@@ -542,7 +540,6 @@ export class MoonAnimationSimulation{
             this.orbit()
         })
 
-        //console.log("Moon - Animation - Simulation")
         this.setGeometry()
         this.setTextures()
         this.setMaterials()
@@ -561,8 +558,8 @@ export class MoonAnimationSimulation{
 
     setMaterials(){
         this.colors = {}
-        this.colors.colorA = '#3a3a1e'
-        this.colors.colorB = '#d9de4a'
+        this.colors.colorA = '#3b5d38'
+        this.colors.colorB = '#8cb1de'
         this.colors.roughnessLow = '0.1'
         this.colors.roughnessHigh = '0.9'
 
@@ -575,8 +572,10 @@ export class MoonAnimationSimulation{
         this.material = new CustomShaderMaterial({
             // CustomShaderMaterial
             baseMaterial: THREE.MeshPhysicalMaterial,
-            vertexShader: moonAnimationRiggingVertexShader,
-            fragmentShader: moonAnimationRiggingFragmentShader,
+            // vertexShader: moonAnimationRiggingVertexShader,
+            // fragmentShader: moonAnimationRiggingFragmentShader,
+            vertexShader: moonAnimationModelingVertexShader,
+            fragmentShader: moonAnimationModelingFragmentShader,
             uniforms: this.uniforms,
             silent: true,
             
@@ -616,7 +615,6 @@ export class MoonAnimationSimulation{
     }
 
     orbit(){
-
         if(this.planetGroup){
             this.mesh.position.x = this.planetGroup.position.x + (this.orbitPlane * Math.sin(((this.time.elapsed * 0.001) * this.orbitSpeed) + this.offset))
             this.mesh.position.z = this.planetGroup.position.z + (this.orbitDistance * Math.cos(((this.time.elapsed * 0.001) * this.orbitSpeed) + this.offset))

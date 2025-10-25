@@ -1,6 +1,6 @@
 // This class instantiates classes that create objects
 
-import * as THREE from 'three'
+//import * as THREE from 'three'
 import Experience from '../Experience.js'
 import Environment from "./Environment.js"
 import Overlay from "./Overlay.js"
@@ -24,7 +24,11 @@ import {
     MoonContactLinkedIn
  } from "./PlanetContact.js"
 
-import gsap from "gsap"
+ import {
+    PlanetLab
+ } from "./PlanetLab.js"
+
+//import gsap from "gsap"
 
 //import { overlay } from 'three/tsl'
 //import Floor from "./Floor.js"
@@ -71,6 +75,7 @@ export default class World{
             this.moonContactInstagram = new MoonContactInstagram(this.planetContact)
             this.moonContactLinkedIn = new MoonContactLinkedIn(this.planetContact)
 
+            this.planetLab = new PlanetLab()
 
             this.environment = new Environment()
             

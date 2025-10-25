@@ -25,10 +25,12 @@ export class PlanetContact{
         this.planetGroup = new THREE.Group()
         this.planetAngle = 14
         this.planetTilt = this.planetAngle * (Math.PI / 180)
+        this.orbitDistance = 40
+        this.orbitSpeed = 0.0
+        this.offsetRadians = 0.75 // 1 = 180 degrees
 
         // File containing models for moons
         this.moonFile = this.resources.items.contactModels
-        //console.log(this.moonFile)
         this.moonAMesh01 = this.moonFile.children[6]
         this.moonAMesh02 = this.moonFile.children[7]
 
@@ -41,7 +43,6 @@ export class PlanetContact{
         this.moonDMesh01 = this.moonFile.children[4]
         this.moonDMesh02 = this.moonFile.children[5]
 
-
         this.moonAOrbitDistance = 5
         this.moonBOrbitDistance = 8
         this.moonCOrbitDistance = 12
@@ -52,8 +53,6 @@ export class PlanetContact{
             this.rotate()
             this.orbit()
         })
-
-        //console.log("Planet Animation")
         
         this.setGeometry()
         this.setTextures()
@@ -98,6 +97,7 @@ export class PlanetContact{
         this.material = new CustomShaderMaterial({
             // CustomShaderMaterial
             baseMaterial: THREE.MeshPhysicalMaterial,
+            //baseMaterial: THREE.MeshStandardMaterial,
             vertexShader: planetContactVertexShader,
             fragmentShader: planetContactFragmentShader,
             uniforms: this.uniforms,
@@ -126,17 +126,12 @@ export class PlanetContact{
         this.mesh.castShadow = true
         this.mesh.receiveShadow = true
         this.mesh.rotation.order = "ZYX"
-        //this.mesh.rotation.z = 14 * (Math.PI / 180)
         this.mesh.rotation.z = this.planetTilt
         this.scene.add(this.mesh)
     }
 
     setPosition(){
-        // Set the Parent Planet Parameters
-        //this.planetTilt = this.planetAngle * (Math.PI / 180)
-        this.orbitDistance = 40
-        this.orbitSpeed = 0.0
-        this.offset = Math.PI * 0.75
+        this.offset = Math.PI * this.offsetRadians
         this.planetGroup.position.x = this.orbitDistance * Math.sin(((this.time.elapsed * 0.001) * this.orbitSpeed) + this.offset)
         this.planetGroup.position.z = this.orbitDistance * Math.cos(((this.time.elapsed * 0.001) * this.orbitSpeed) + this.offset)
         this.scene.add(this.planetGroup)
@@ -216,7 +211,6 @@ export class PlanetContact{
             this.moonDPath.position.x = this.planetGroup.position.x
             this.moonDPath.position.z = this.planetGroup.position.z
         }
-
     }
 }
 
@@ -231,6 +225,8 @@ export class MoonContactEmail{
         this.planetGroup = this.parentPlanet.planetGroup
         this.planetTilt = this.parentPlanet.planetTilt
         this.orbitDistance = this.parentPlanet.moonAOrbitDistance
+        this.orbitSpeed = 0.1
+        this.offsetRadians = 1.5 // 1 = 180 degrees
 
         //Need a group for this moon's multiple meshes
         this.moonGroup = new THREE.Group()
@@ -241,7 +237,6 @@ export class MoonContactEmail{
             this.orbit()
         })
 
-        //console.log("Moon - Photography - Pets")
         this.setGeometry()
         this.setTextures()
         this.setMaterials()
@@ -250,11 +245,6 @@ export class MoonContactEmail{
     }
 
     setGeometry(){
-        // let moonPhotographyPetsGeo = new THREE.IcosahedronGeometry(1, 50)
-        // this.geometry = mergeVertices(moonPhotographyPetsGeo)
-        // this.geometry.computeTangents()
-        //this.geometry = this.parentPlanet.moonAMesh
-        //console.log(this.geometry)
     }
 
     setTextures(){
@@ -267,10 +257,6 @@ export class MoonContactEmail{
             roughness: 0.2,
             metalness: 0.4
         })
-
-        // this.material02 = new THREE.MeshBasicMaterial({
-        //     color: 0xffffff,
-        // })
     }
 
     setMesh(){
@@ -281,7 +267,6 @@ export class MoonContactEmail{
         this.scene.add(this.mesh01)
 
         this.mesh02 = this.parentPlanet.moonAMesh02
-        //this.mesh02.material = this.material02
         this.mesh02.material = this.parentPlanet.unlitWhiteMat
         this.mesh02.castShadow = true
         this.mesh02.receiveShadow = true
@@ -291,14 +276,11 @@ export class MoonContactEmail{
         this.moonGroup.rotation.order = "ZYX"
         this.moonGroup.rotation.z = this.planetTilt
         this.moonGroup.add(this.mesh01, this.mesh02)
-
     }
     
     setPosition(){
         this.orbitPlane = (Math.sin(this.planetTilt) * this.orbitDistance) / (Math.tan(this.planetTilt))
-        this.orbitSpeed = 0.1
-        this.offset = Math.PI * 1.5
-
+        this.offset = Math.PI * this.offsetRadians
         this.scene.add(this.moonGroup)
     }
     
@@ -309,7 +291,6 @@ export class MoonContactEmail{
     orbit(){
 
         if(this.planetGroup){
-
             this.moonGroup.position.x = this.planetGroup.position.x + (this.orbitPlane * Math.sin(((this.time.elapsed * 0.001) * this.orbitSpeed) + this.offset))
             this.moonGroup.position.z = this.planetGroup.position.z + (this.orbitDistance * Math.cos(((this.time.elapsed * 0.001) * this.orbitSpeed) + this.offset))
             this.moonGroup.position.y = this.planetGroup.position.y + (this.orbitDistance * Math.sin(this.planetTilt) * Math.sin(((this.time.elapsed * 0.001) * this.orbitSpeed) + this.offset))
@@ -331,6 +312,8 @@ export class MoonContactYouTube{
         this.planetGroup = this.parentPlanet.planetGroup
         this.planetTilt = this.parentPlanet.planetTilt
         this.orbitDistance = this.parentPlanet.moonBOrbitDistance
+        this.orbitSpeed = 0.09
+        this.offsetRadians = 1.25 // 1 = 180 degrees
 
         //Need a group for this moon's multiple meshes
         this.moonGroup = new THREE.Group()
@@ -341,7 +324,6 @@ export class MoonContactYouTube{
             this.orbit()
         })
 
-        //console.log("Moon - Photography - People")
         this.setGeometry()
         this.setTextures()
         this.setMaterials()
@@ -372,7 +354,6 @@ export class MoonContactYouTube{
 
     setMesh(){
         this.mesh01 = this.parentPlanet.moonBMesh01
-        //this.mesh01.material = this.material01
         this.mesh01.material = this.parentPlanet.unlitWhiteMat
         this.mesh01.castShadow = true
         this.mesh01.receiveShadow = true
@@ -384,9 +365,7 @@ export class MoonContactYouTube{
         this.mesh02.receiveShadow = true
         this.scene.add(this.mesh02)
 
-        this.moonGroup.scale.x = 0.25
-        this.moonGroup.scale.y = 0.25
-        this.moonGroup.scale.z = 0.25
+        this.moonGroup.scale.set(0.25, 0.25, 0.25)
         this.moonGroup.rotation.order = "ZYX"
         this.moonGroup.rotation.z = this.planetTilt
         this.moonGroup.add(this.mesh01, this.mesh02)
@@ -395,9 +374,7 @@ export class MoonContactYouTube{
     
     setPosition(){
         this.orbitPlane = (Math.sin(this.planetTilt) * this.orbitDistance) / (Math.tan(this.planetTilt))
-        this.orbitSpeed = 0.09
-        this.offset = Math.PI * 1.25
-
+        this.offset = Math.PI * this.offsetRadians
         this.scene.add(this.moonGroup)
     }
     
@@ -406,7 +383,6 @@ export class MoonContactYouTube{
     }
 
     orbit(){
-
         if(this.planetGroup){
             this.moonGroup.position.x = this.planetGroup.position.x + (this.orbitPlane * Math.sin(((this.time.elapsed * 0.001) * this.orbitSpeed) + this.offset))
             this.moonGroup.position.z = this.planetGroup.position.z + (this.orbitDistance * Math.cos(((this.time.elapsed * 0.001) * this.orbitSpeed) + this.offset))
@@ -429,6 +405,8 @@ export class MoonContactInstagram{
         this.planetGroup = this.parentPlanet.planetGroup
         this.planetTilt = this.parentPlanet.planetTilt
         this.orbitDistance = this.parentPlanet.moonCOrbitDistance
+        this.orbitSpeed = 0.01
+        this.offsetRadians = 0.6 // 1 = 180 degrees
         
         //Need a group for this moon's multiple meshes
         this.moonGroup = new THREE.Group()
@@ -439,7 +417,6 @@ export class MoonContactInstagram{
             this.orbit()
         })
 
-        //console.log("Moon - Photography - Products")
         this.setGeometry()
         this.setTextures()
         this.setMaterials()
@@ -476,7 +453,6 @@ export class MoonContactInstagram{
         this.scene.add(this.mesh01)
 
         this.mesh02 = this.parentPlanet.moonCMesh02
-        //this.mesh02.material = this.material02
         this.mesh02.material = this.parentPlanet.unlitWhiteMat
         this.mesh02.castShadow = true
         this.mesh02.receiveShadow = true
@@ -491,9 +467,7 @@ export class MoonContactInstagram{
     
     setPosition(){
         this.orbitPlane = (Math.sin(this.planetTilt) * this.orbitDistance) / (Math.tan(this.planetTilt))
-        this.orbitSpeed = 0.1
-        this.offset = Math.PI * 0.6
-
+        this.offset = Math.PI * this.offsetRadians
         this.scene.add(this.moonGroup)
     }
     
@@ -525,6 +499,8 @@ export class MoonContactLinkedIn{
         this.planetGroup = this.parentPlanet.planetGroup
         this.planetTilt = this.parentPlanet.planetTilt
         this.orbitDistance = this.parentPlanet.moonDOrbitDistance
+        this.orbitSpeed = 0.01
+        this.offsetRadians = 0.5
 
         //Need a group for this moon's multiple meshes
         this.moonGroup = new THREE.Group()
@@ -544,9 +520,9 @@ export class MoonContactLinkedIn{
     }
 
     setGeometry(){
-        let moonAnimationRiggingGeo = new THREE.IcosahedronGeometry(1, 50)
-        this.geometry = mergeVertices(moonAnimationRiggingGeo)
-        this.geometry.computeTangents()
+        // let moonAnimationRiggingGeo = new THREE.IcosahedronGeometry(1, 50)
+        // this.geometry = mergeVertices(moonAnimationRiggingGeo)
+        // this.geometry.computeTangents()
     }
     setTextures(){
         
@@ -554,7 +530,7 @@ export class MoonContactLinkedIn{
 
     setMaterials(){
         this.material01 = new THREE.MeshPhysicalMaterial({
-            color: 0xff0000,
+            color: 0x0078d4,
             roughness: 0.2,
             metalness: 0.4
         })
@@ -572,7 +548,6 @@ export class MoonContactLinkedIn{
         this.scene.add(this.mesh01)
 
         this.mesh02 = this.parentPlanet.moonDMesh02
-        //this.mesh02.material = this.material02
         this.mesh02.material = this.parentPlanet.unlitWhiteMat
         this.mesh02.castShadow = true
         this.mesh02.receiveShadow = true
@@ -587,9 +562,7 @@ export class MoonContactLinkedIn{
     
     setPosition(){
         this.orbitPlane = (Math.sin(this.planetTilt) * this.orbitDistance) / (Math.tan(this.planetTilt))
-        this.orbitSpeed = 0.01
-        this.offset = Math.PI * 0.5
-
+        this.offset = Math.PI * this.offsetRadians
         this.scene.add(this.moonGroup)
     }
     

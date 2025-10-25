@@ -11,6 +11,7 @@ export default class Camera{
         this.sizes = this.experience.sizes
         this.scene = this.experience.scene
         this.canvas = this.experience.canvas
+        this.time = this.experience.time
 
         this.setInstance()
         this.setOrbitControls()
@@ -30,6 +31,9 @@ export default class Camera{
     }
 
     setOrbitControls(){
+        if(this.controls){
+            this.controls.dispose()
+        }
         this.controls = new OrbitControls(this.instance, this.canvas)
         this.controls.enableDamping = true
         //this.controls.maxTargetRadius = 200
@@ -42,11 +46,16 @@ export default class Camera{
 
     // For future capabilities
     setFlyControls(){
+        if(this.controls){
+            this.controls.dispose()
+        }
         this.controls = new FlyControls(this.instance, this.canvas)
         this.controls.movementSpeed = 4
-        this.controls.domElement = this.canvas
+        //this.controls.domElement = this.canvas
         this.controls.rollSpeed = Math.PI / 24
-        this.controls.dragToLook = false
+        this.controls.dragToLook = true
+        //this.controls.listenToKeyEvents(window)
+
     }
 
     resize(){
@@ -55,6 +64,13 @@ export default class Camera{
     }
 
     update(){
-        this.controls.update()
+        if(this.controls instanceof OrbitControls){
+            this.controls.update()
+        }
+        else if (this.controls instanceof FlyControls){
+            this.controls.update(this.time.delta / 1000) // convert time class milliseconds to seconds
+        }
+
+        //this.controls.update()
     }
 }

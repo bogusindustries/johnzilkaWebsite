@@ -9,16 +9,16 @@ export default [
         type: "fbx",
         path: "models/nurbsCircle.fbx"
     },
-    { 
-        name: "cassini",
-        type: "fbx",
-        path: "models/Cassini.fbx"
-    },
-    {
-        name: "foilNormalTexture",
-        type: "texture",
-        path: "textures/foil_n.png"
-    },
+    // { 
+    //     name: "cassini",
+    //     type: "fbx",
+    //     path: "models/Cassini.fbx"
+    // },
+    // {
+    //     name: "foilNormalTexture",
+    //     type: "texture",
+    //     path: "textures/foil_n.png"
+    // },
     // {
     //     name: "dog",
     //     type: "fbx",
@@ -41,22 +41,22 @@ export default [
     //         "planetMaps/Env_MilkyWay/nz.png",
     //     ]
     // },
-    {
-        name: "environmentMapTextureStars",
-        type: "cubeTexture",
-        path: [
-            "planetMaps/Env_Stars/px_1k.jpg",
-            "planetMaps/Env_Stars/nx_1k.jpg",
-            "planetMaps/Env_Stars/py_1k.jpg",
-            "planetMaps/Env_Stars/ny_1k.jpg",
-            "planetMaps/Env_Stars/pz_1k.jpg",
-            "planetMaps/Env_Stars/nz_1k.jpg",
-        ]
-    },
+    // {
+    //     name: "environmentMapTextureStars",
+    //     type: "cubeTexture",
+    //     path: [
+    //         "planetMaps/Env_Stars/px_1k.jpg",
+    //         "planetMaps/Env_Stars/nx_1k.jpg",
+    //         "planetMaps/Env_Stars/py_1k.jpg",
+    //         "planetMaps/Env_Stars/ny_1k.jpg",
+    //         "planetMaps/Env_Stars/pz_1k.jpg",
+    //         "planetMaps/Env_Stars/nz_1k.jpg",
+    //     ]
+    // },
     {
         name: "sunTexture",
         type: "texture",
-        path: "planetMaps/sun_1k.jpg"
+        path: "planetMaps/sun_512.jpg"
     },
     {
         name: "starAlpha",

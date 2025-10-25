@@ -290,7 +290,7 @@ li a{
     border-style: none;
     padding: 1px 16px;
     /* font-size: 2vh; */
-    font-size: clamp(10px, 2vw, 48px);
+    font-size: clamp(18px, 1.5vw, 48px);
     min-height: 40px;
 }
 
@@ -389,7 +389,7 @@ li a{
     flex-direction: column;
     padding: 0px;
     /* box-sizing: border-box; */
-    text-wrap: balance;
+    /* text-wrap: balance; */
     gap: 2vh;
 }
 
@@ -568,6 +568,105 @@ li a{
     width: auto;
     max-width: 100%;
 }
+
+.projectGalleryHeader{
+    background-color: rgb(60, 60, 60);
+    width: 100%;
+    height: 6vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.projectGallery{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    
+}
+.projectGalleryGridItem {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  display: flex;            /* ensures the button fills */
+}
+
+/* Reset and stretch button */
+.projectGalleryGridItem button {
+  flex: 1;                  /* fills parent flexbox */
+  position: relative;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+
+  background: #000;
+  color: #fff;
+
+  /* remove browser defaults */
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none;
+  box-shadow: none;
+  outline: none;
+  text-decoration: none;
+  font: inherit;
+  overflow: hidden;
+}
+
+/* Image fills button */
+.projectGalleryGridItem button img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.7);
+  transition: transform 0.3s ease;
+}
+
+.projectGalleryGridItem button:hover img {
+  transform: scale(1.05);
+  filter: brightness(0.5);
+}
+
+/* Text overlays */
+.textLineTitle,
+.textLineSubtitle {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: 90%;
+  color: white;
+  pointer-events: none;
+}
+
+.textLineTitle {
+  top: 40%;
+  /* font-size: 1.3rem; */
+  /* font-size: clamp(0.9rem, 1vw + 0.7rem, 3.6rem); */
+  font-size: clamp(10px, 20px, 40px);
+  font-weight: 600;
+}
+
+.textLineSubtitle {
+  top: 55%;
+  /* font-size: 1rem; */
+  font-size: clamp(6px, 12px, 2rem);
+  opacity: 0.9;
+}
+
+.projectInfo{
+    /* background-color: red; */
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+}
+
 
 .animationPageSectionDiv {
     display: flex;
@@ -872,6 +971,12 @@ li a{
   padding: 1em;
   font-size: clamp(12px, 2vw, 20px);
 }
+
+/*
+    Project Highlight
+*/
+
+
 
 /* Photography */
 .photographyContent{
@@ -1652,52 +1757,190 @@ li a{
 }
 
 /* Recipe Generator */
-.recipeOutputDiv{
+.recipeContent {
+    /* background-color: red; */
+    position: absolute;
     display: flex;
     flex-direction: column;
-}
-#recipeTitle,
-#recipeDescription,
-#recipeIngredients {
-    display: flex;
-    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 90vh;
+    top: 10vh;
     color: white;
-    gap: 1vh;
 }
 
+.innerDiv{
+    /* background-color: orange; */
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    height: 100%;
+    gap: 10px;
+}
+
+#recipePageTitle {
+    /* background-color: green; */
+    font-size: clamp(12px, 5rem, 30px);
+    font-weight: bold;
+}
+
+#recipePageDescription {
+    /* background-color: blue; */
+    font-size: clamp(12px, 3vh, 24px);
+}
+
+#randomButtonWrapper {
+    /* background-color: indigo; */
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+#randomButtonWrapper button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.6em 1.5em;
+    font-size: clamp(14px, 2vw, 18px); /* responsive text */
+    font-weight: 600;
+
+    background-color: #595959;
+    color: white;
+    border: none;
+    border-radius: 9999px; /* pill shape */
+    border-width: 2px;
+    border-style: solid;
+    border-color: rgb(127, 127, 127);
+    cursor: pointer;
+    white-space: nowrap;
+
+    min-height: 2.75em;    /* consistent height */
+    min-width: 120px;      /* prevents tiny buttons with short text */
+}
+
+.recipeOutputDiv{
+    background-color: rgba(120, 120, 120, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+#recipeOutputHeader {
+    background-color: rgba(60, 60, 60, 1);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    border-radius: 10px;;
+    gap: 10px;
+    padding: 5px
+}
+
+#recipeTitle,
+#recipeDescription {
+    display: flex;
+    flex-direction: column;
+    /* gap: 1vh; */
+}
+
+#recipeTitle {
+    /* background-color: red; */
+    font-size: clamp(12px, 5rem, 30px);
+    font-weight: bold;
+}
+
+#recipeDescription {
+    /* background-color: orange; */
+    font-size: clamp(12px, 3vh, 24px);
+}
+
+#recipeImage {
+    /* background-color: red; */
+    width: 50%;
+    /* height: clamp(25px, 4vh, 100px); */
+    aspect-ratio: 16 / 9;      /* keeps it square */
+    border-radius: 10px;       /* makes it a perfect circle */
+    overflow: hidden;         /* clips overflow */
+    /*margin: 1.5rem 0; */         /* vertical spacing */
+    flex-shrink: 1;           /* prevent shrinking when flexed 1 = allow*/
+    min-height: 0;
+}
+
+#recipeImage img{
+    width: 100%;             /* fill the wrapper */
+    height: 100%;            /* fill the wrapper */
+    object-fit: cover;       /* cover area without distortion */
+    display: block; 
+}
+
+
+#recipeIngredientSection {
+    /* background-color: black; */
+    display: flex;
+    flex-direction: column;
+}
+
+#ingredientSectionTitle {
+    /* background-color: magenta; */
+    display: flex;
+    font-size: clamp(13px, 2rem, 25px);
+    font-weight: bold;
+    height: 10vh;
+    align-items: center;
+}
+#ingredientSectionContent {
+    /* background-color: chartreuse; */
+    display: flex;
+    height: 100%;
+}
+#recipeIngredients {
+    /* background-color: rgb(149, 59, 149); */
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+    gap: 10px;
+}
 
 /* Random recipe */
 .ingredientWrapper {
-    background-color: red;
+    background-color: rgba(60, 60, 60, 1.0);
     display: flex;
-
-    width:50%;
+    align-items: center;
+    border-radius: 10px;
+    padding: 5px;
+    gap: 10px;
+    width: 100%;
+    /* box-shadow: 4px 4px 8px rgb(84, 84, 84); */
     transition-duration: 1s;
     transition-timing-function: ease;
 }
 
 .ingredientWrapper:hover{
-    background-color: blue;
-    width: 100%;
+    background-color: rgba(90, 90, 90, 1.0);
+    /* width: 100%; */
 }
-
-/* .ingredientWrapper:active{
-    background-color: orange;
-} */
 
 .ingredientText {
     display: flex;
     flex-direction: column;
+    font-size: clamp(12px, 3rem, 24px);
 }
 
 .ingredientImage {
-    width: 20vh;
+    /* background-color: green; */
+    align-items: center;
+    /* width: 20vh; */
+    width: 20%;
+
     aspect-ratio: 1/1;
 }
 
 .ingredientImage img {
     width: 100%;
-    
+    border-radius: 50%;
 }
 
 /* Animation */
@@ -1926,6 +2169,28 @@ li a{
 
     .aboutSectionDescriptionDiv {
         width: 100%;
+    }
+
+    /* Recipe */
+    #recipeIngredients {
+        grid-template-columns: 1fr;
+    }
+    #recipeOutputHeader {
+        flex-direction: column;
+        /* align-items: center; */
+    }
+    /* #recipeOutputTitleDescriptionWrapper {
+        align-items: flex-start;
+    } */
+    #recipeImage{
+        width:100%;
+    }
+
+    /*
+        Portfolio Gallery
+    */
+    .projectGallery{
+        grid-template-columns: 1fr;
     }
 
 }

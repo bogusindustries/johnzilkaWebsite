@@ -13,8 +13,8 @@ import planetPhotographyFragmentShader from "../../shaders/planetPhotography/pla
 import moonAnimationModelingVertexShader from "../../shaders/moonAnimationModeling/moonAnimationModelingVertex.glsl"
 import moonAnimationModelingFragmentShader from "../../shaders/moonAnimationModeling/moonAnimationModelingFragment.glsl"
 
-import moonAnimationRiggingVertexShader from "../../shaders/moonAnimationRigging/moonAnimationRiggingVertex.glsl"
-import moonAnimationRiggingFragmentShader from "../../shaders/moonAnimationRigging/moonAnimationRiggingFragment.glsl"
+//import moonAnimationRiggingVertexShader from "../../shaders/moonAnimationRigging/moonAnimationRiggingVertex.glsl"
+//import moonAnimationRiggingFragmentShader from "../../shaders/moonAnimationRigging/moonAnimationRiggingFragment.glsl"
 
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js"
 
@@ -30,6 +30,13 @@ export class PlanetPhotography{
         this.orbitPath = this.orbitPathFile.children[0]
         this.orbits = []
         this.planetGroup = new THREE.Group()
+        this.planetAngle = -23.5
+        this.planetTilt = this.planetAngle * (Math.PI / 180)
+        this.orbitDistance = 65
+        this.orbitSpeed = 0.0
+        this.offsetRadians = 1.15
+        
+
         this.moonAOrbitDistance = 9
         this.moonBOrbitDistance = 11
         this.moonCOrbitDistance = 15
@@ -79,6 +86,7 @@ export class PlanetPhotography{
         this.material = new CustomShaderMaterial({
             // CustomShaderMaterial
             baseMaterial: THREE.MeshPhysicalMaterial,
+            //baseMaterial: THREE.MeshStandardMaterial,
             vertexShader: planetPhotographyVertexShader,
             fragmentShader: planetPhotographyFragmentShader,
             uniforms: this.uniforms,
@@ -107,17 +115,18 @@ export class PlanetPhotography{
         this.mesh.castShadow = true
         this.mesh.receiveShadow = true
         this.mesh.rotation.order = "ZYX"
-        this.mesh.rotation.z = -23.5 * (Math.PI / 180)
-        //this.mesh.rotation.z = this.planetTilt
+        //this.mesh.rotation.z = -23.5 * (Math.PI / 180)
+        this.mesh.rotation.z = this.planetTilt
         this.scene.add(this.mesh)
     }
 
     setPosition(){
         // Set the Parent Planet Parameters
-        this.planetTilt = -23.5 * (Math.PI / 180)
-        this.orbitDistance = 65
-        this.orbitSpeed = 0.0
-        this.offset = Math.PI * 1.15
+        //this.planetTilt = -23.5 * (Math.PI / 180)
+        //this.orbitDistance = 65
+        //this.orbitSpeed = 0.0
+        //this.offset = Math.PI * 1.15
+        this.offset = Math.PI * this.offsetRadians
         this.planetGroup.position.x = this.orbitDistance * Math.sin(((this.time.elapsed * 0.001) * this.orbitSpeed) + this.offset)
         this.planetGroup.position.z = this.orbitDistance * Math.cos(((this.time.elapsed * 0.001) * this.orbitSpeed) + this.offset)
         this.scene.add(this.planetGroup)
@@ -355,8 +364,8 @@ export class MoonPhotographyPeople{
         this.material = new CustomShaderMaterial({
             // CustomShaderMaterial
             baseMaterial: THREE.MeshPhysicalMaterial,
-            vertexShader: moonAnimationRiggingVertexShader,
-            fragmentShader: moonAnimationRiggingFragmentShader,
+            vertexShader: moonAnimationModelingVertexShader,
+            fragmentShader: moonAnimationModelingFragmentShader,
             uniforms: this.uniforms,
             silent: true,
             
@@ -461,8 +470,8 @@ export class MoonPhotographyProducts{
         this.material = new CustomShaderMaterial({
             // CustomShaderMaterial
             baseMaterial: THREE.MeshPhysicalMaterial,
-            vertexShader: moonAnimationRiggingVertexShader,
-            fragmentShader: moonAnimationRiggingFragmentShader,
+            vertexShader: moonAnimationModelingVertexShader,
+            fragmentShader: moonAnimationModelingFragmentShader,
             uniforms: this.uniforms,
             silent: true,
             
@@ -565,8 +574,8 @@ export class MoonPhotographyMisc{
         this.material = new CustomShaderMaterial({
             // CustomShaderMaterial
             baseMaterial: THREE.MeshPhysicalMaterial,
-            vertexShader: moonAnimationRiggingVertexShader,
-            fragmentShader: moonAnimationRiggingFragmentShader,
+            vertexShader: moonAnimationModelingVertexShader,
+            fragmentShader: moonAnimationModelingFragmentShader,
             uniforms: this.uniforms,
             silent: true,
             
