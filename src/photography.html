@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photography</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- <link rel="stylesheet" href="/style.css"> -->
+</head>
+<body>
+    
+    <div class="header">
+        <ul>
+            <li><button class="navigationButton" id="homeButton">HOME</button></li>
+            <li><button class="navigationButton" id="animationButton">PROJECTS</button></li>
+            <li><button class="navigationButton" id="photographyButton">PHOTOGRAPHY</button></li>
+            <li><button class="navigationButton" id="blogButton">BLOG</button></li>
+            <li><button class="navigationButton" id="contactButton">CONTACT</button></li>
+            <li><button class="navigationButton" id="aboutButton">ABOUT</button></li>
+        </ul>
+    </div>
+
+    <div class="mobileHeader">
+        <div class="alwaysOnMobileButtonsListDiv">
+            <ul class="alwaysOnMobileButtonsList">
+                <li><button class="navigationButton" id="homeButtonMobile">HOME</button></li>
+                <li><button class="navigationButton" id="animationButtonMobile">PROJECTS</button></li>
+                <li><button class="navigationButton" id="photographyButtonMobile">PHOTOGRAPHY</button></li>
+            </ul>
+            <button id="hamburgerButton">☰</button>
+        </div>
+        
+        <div class="mobileButtonsListDiv">
+            <ul class="mobileButtonsList">
+                <li><button class="navigationButton" id="blogButtonMobile">BLOG</button></li>
+                <li><button class="navigationButton" id="contactButtonMobile">CONTACT</button></li>
+                <li><button class="navigationButton" id="aboutButtonMobile">ABOUT</button></li>
+            </ul>
+        </div>
+        
+    </div>
+
+    <div class="photographyContent">
+        <!-- Gallery Section-->
+        <section id="gallerySection">
+            <div class="scrollerContainer" id="photographyPageScrollGallery">
+                <button class="scrollLeft" id="galleryScrollLeftButton">
+                    <img src="UI/arrow_left.png">
+                </button>
+                <div class="imageScrollerH" id="galleryImageScroller">
+                    <div class="scrollContentFullDiv">
+                        <button class="imageScrollerHButton" id="petButton">
+                            <img src="images/PetImagesThumb.jpg" alt="Thumbnail 1">
+                            <span>Pets</span>
+                        </button>
+                    </div>
+                
+                    <div class="scrollContentFullDiv">
+                        <button class="imageScrollerHButton" id="peopleButton">
+                            <img src="images/PeopleThumb_v01.jpg" alt="Thumbnail 2">
+                            <span>People</span>
+                        </button>
+                    </div>
+                
+                    <div class="scrollContentFullDiv">
+                        <button class="imageScrollerHButton" id="productButton">
+                            <img src="images/ProductImagesThumb_v01.jpg" alt="Thumbnail 3">
+                            <span>Products</span>
+                        </button>
+                    </div>
+                
+                    <div class="scrollContentFullDiv">
+                        <button class="imageScrollerHButton" id="miscButton">
+                            <img src="images/MiscImagesThumb_v02.jpg" alt="Thumbnail 4">
+                            <span>MISC</span>
+                        </button>
+                    </div>
+                </div>
+                <button class="scrollRight" id="galleryScrollRightButton">
+                    <img src="UI/arrow_right.png">
+                </button>
+            </div>
+        </section>
+
+        <!-- Pet Section -->
+        <section id="petSection">
+            <div class="writeupImageRightDiv">
+                    <h1>Pets</h1>
+                    <div class="writeupImageRightContent">
+                        <p>
+                            Pet photography might be the most rewarding thing I do. I don't think
+                            we'll ever be able to give back to our pets what they've given us. A good
+                            place to start is by giving them a good photo.
+                        </p>
+                        <div class="scrollerContainer">
+                            <button class="scrollLeft" id="petScrollLeftButton">
+                                <img src="UI/arrow_left.png">
+                            </button>
+                            <div class="imageScrollerSingleH" id="petImageScroller">
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Pets_Group.jpg" alt="Pet group photo">
+                                        
+                                    </button>
+                                </div>
+                
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/PetImagesThumb.jpg" alt="Teddy">
+                                        
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Pets_Zamboni.jpg" alt="Zamboni">
+                                        
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Pets_Yeti.jpg" alt="Yeti">
+                                        
+                                    </button>
+                                </div>
+                            </div>
+                            <button class="scrollRight" id="petScrollRightButton">
+                                <img src="UI/arrow_right.png">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+        </section>
+
+        <!-- People Section -->
+        <section id="peopleSection">
+            <div class="writeupImageRightDiv">
+                    <h1>People</h1>
+                    <div class="writeupImageRightContent" id="peopleTextAndImageDiv">
+                        <div class="scrollerContainer">
+                            <button class="scrollLeft" id="peopleScrollLeftButton">
+                                <img src="UI/arrow_left.png">
+                            </button>
+                            <div class="imageScrollerSimulation" id="peopleImageScroller">
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/People_Martina.jpg" alt="Thumbnail 1">
+                                    </button>
+                                </div>
+                
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/People_Kramers.jpg" alt="Thumbnail 2">
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/People_Joe.jpg" alt="Thumbnail 2">  
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/People_Simon.jpg" alt="Thumbnail 2">
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/People_Parents.jpg" alt="Thumbnail 2">
+                                    </button>
+                                </div>
+                                
+                            </div>
+                            <button class="scrollRight" id="peopleScrollRightButton">
+                                <img src="UI/arrow_right.png">
+                            </button>
+                        </div>
+                        <p>
+                            I get it, not everyone likes their photo taken. I do my best to capture
+                            authentic portraits for work sites, online profiles, and "Mom's making me do this."
+                        </p>
+                    </div>
+                </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="productSection">
+            <div class="writeupImageRightDiv">
+                    <h1>Products</h1>
+                    <div class="writeupImageRightContent">
+                        <p>
+                            Images are important. Getting a client's attention, or directing your own,
+                            an image is always more engaging than text alone. They're only one piece
+                            of the puzzle and they need to match your message. My experience in the
+                            advertising industry helps you get usable, on-brand images.
+                        </p>
+                        <div class="scrollerContainer">
+                            <button class="scrollLeft" id="productScrollLeftButton">
+                                <img src="UI/arrow_left.png">
+                            </button>
+                            <div class="imageScrollerInteractive" id="productImageScroller">
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Products_Purse_Layout.jpg" alt="Thumbnail 1">
+                                        
+                                    </button>
+                                </div>
+                
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Products_PencilHolder.jpg" alt="Thumbnail 2">
+                                        
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Products_Coffee.jpg" alt="Thumbnail 2">
+                                        
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Products_Purse.jpg" alt="Thumbnail 2">
+                                        
+                                    </button>
+                                </div>
+                            </div>
+                            <button class="scrollRight" id="productScrollRightButton">
+                                <img src="UI/arrow_right.png">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+        </section>
+
+        <!-- MISC Photos Section -->
+        <section id="miscSection">
+            <div class="writeupImageRightDiv">
+                    <h1>MISC</h1>
+                    <div class="writeupImageRightContent" id="miscTextAndImageDiv">
+                        <div class="scrollerContainer">
+                            <button class="scrollLeft" id="miscScrollLeftButton">
+                                <img src="UI/arrow_left.png">
+                            </button>
+                            <div class="imageScrollerSimulation" id="miscImageScroller">
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/MiscImagesThumb_v01.jpg" alt="Thumbnail 1">
+                                        
+                                    </button>
+                                </div>
+                
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/MISC_Columbia.jpg" alt="Thumbnail 2">
+                                        
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Misc_NewYork.jpg" alt="Thumbnail 2">
+                                        
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Misc_Pelican.jpg" alt="Thumbnail 2">
+                                        
+                                    </button>
+                                </div>
+                                
+                            </div>
+                            <button class="scrollRight" id="miscScrollRightButton">
+                                <img src="UI/arrow_right.png">
+                            </button>
+                        </div>
+                        <p>
+                            Sometimes I take photos for fun! Here are a few.
+                        </p>
+                        
+                    </div>
+                </div>
+        </section>
+    </div>
+    
+    <script type="module" src="/script-photography.js"></script>
+</body>
+</html>

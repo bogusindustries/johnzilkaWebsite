@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- <link rel="stylesheet" href="/style.css"> -->
+</head>
+<body>
+    
+    <div class="header">
+        <ul>
+            <li><button class="navigationButton" id="homeButton">Home</button></li>
+            <li><button class="navigationButton" id="animationButton">Animation</button></li>
+            <li><button class="navigationButton" id="photographyButton">Photography</button></li>
+            <li><button class="navigationButton" id="blogButton">Blog</button></li>
+            <li><button class="navigationButton" id="contactButton">Contact</button></li>
+            <li><button class="navigationButton" id="aboutButton">About</button></li>
+        </ul>
+    </div>
+
+    <div class="mobileHeader">
+        <div class="alwaysOnMobileButtonsListDiv">
+            <ul class="alwaysOnMobileButtonsList">
+                <li><button class="navigationButton" id="homeButtonMobile">Home</button></li>
+                <li><button class="navigationButton" id="animationButtonMobile">Animation</button></li>
+                <li><button class="navigationButton" id="photographyButtonMobile">Photography</button></li>
+            </ul>
+            <button id="hamburgerButton">☰</button>
+        </div>
+        
+        <div class="mobileButtonsListDiv">
+            <ul class="mobileButtonsList">
+                <li><button class="navigationButton" id="blogButtonMobile">Blog</button></li>
+                <li><button class="navigationButton" id="contactButtonMobile">Contact</button></li>
+                <li><button class="navigationButton" id="aboutButtonMobile">About</button></li>
+            </ul>
+        </div>
+        
+    </div>
+    
+    <div class="animationContent">
+        <div class="demoReel">
+            <iframe src="https://www.youtube.com/embed/JNIexiiMO2I?si=ehzEVr19YLzEQhdn" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <!-- <iframe src="https://www.youtube.com/embed/6HvdM0MnC8M?si=hhCbS42vn1VZ-t5U" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> -->
+            <!-- <iframe  src="https://www.youtube.com/embed/1efZ6WbU7X8?si=FUWx3dWp9qhlcNkP" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> -->
+        </div>
+        <div class="scrollerContainer" id="animationPageScrollGallery">
+            <button class="scrollLeft">
+                <img src="UI/arrow_left.png">
+            </button>
+            <div class="imageScrollerH">
+                
+                <div class="scrollContentDiv">
+                    <button class="imageScrollerHButton" id="riggingButton">
+                        <img src="images/RiggingThumb_v01.jpg" alt="Thumbnail 1">
+                        <span>Rigging</span>
+                    </button>
+                </div>
+                
+                <div class="scrollContentDiv">
+                    <button class="imageScrollerHButton">
+                        <img src="images/SimulationsThumb_v01.jpg" alt="Thumbnail 2">
+                        <span>Simulation</span>
+                    </button>
+                </div>
+                
+                <div class="scrollContentDiv">
+                    <button class="imageScrollerHButton">
+                        <img src="images/Animation2DThumb_v01.jpg" alt="Thumbnail 3">
+                        <span>2D</span>
+                    </button>
+                </div>
+                
+                <div class="scrollContentDiv">
+                    <button class="imageScrollerHButton">
+                        <img src="images/AppDevThumb_v01.jpg" alt="Thumbnail 4">
+                        <span>Interactive</span>
+                    </button>
+                </div>
+                
+                <!-- <div class="scrollContentDiv">
+                    <button class="imageScrollerHButton">
+                        <img src="images/MedicalThumb_v01.jpg" alt="Thumbnail 5">
+                        <span>Medical</span>
+                    </button>
+                </div> -->
+                
+                
+            </div>
+            <button class="scrollRight">
+                <img src="UI/arrow_right.png">
+            </button>
+        </div>
+        <!-- Sections -->
+        <!-- many things below this are broken -->
+        <div class="animationDiv">
+            <section id="3D">
+                <!-- the following class is a "page section" -->
+                 <!-- it should always be a column layout with two items, a title div and another div that holds 2 items -->
+                <div class="animationPageSectionDiv">
+                    <!-- first item in page section, top div that holds title -->
+                    <div class="animationPageSectionTitleDiv">
+                        <h1>3D Generalist</h1>
+                    </div>
+                    <!-- second item in page section, the bottom div that holds 2 items, text and a scroller full of buttons -->
+                    <!-- on desktop it is a row format -->
+                    <div class="animationPageSectionTextAndScrollerDiv"> 
+                        <!-- first and only row on desktop first column item-->
+                        <div class="animationPageSectionTextDiv">
+                            <p>
+                                A lot goes into 3D animation from modeling, rigging, and animation, 
+                                to rendering, compositing, and editing. Over the past two decades I've done it all.
+                            </p>
+                        </div>
+                        <!-- first an only row on desktop second column item -->
+                        <div class="scrollerContainer">
+                            <button class="scrollLeft" id="animationScrollLeftButton">
+                                <img src="UI/arrow_left.png">
+                            </button>
+                            <div class="imageScrollerSingleH">
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton" >
+                                        <img src="images/ModelingThumb_v01.jpg" alt="Modeling Thumbnail">
+                                        <span>Modeling</span>
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/RiggingThumb_v01.jpg" alt="Rigging Thumnail">
+                                        <span>Rigging</span>
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/Animation3DThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Animation</span>
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/EditThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Edit</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <button class="scrollRight" id="animationScrollRightButton">
+                                <img src="UI/arrow_right.png">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="simulation">
+                <div class="animationPageSectionDiv">
+                    <div class="animationPageSectionTitleDiv">
+                        <h1>Simulation</h1>
+                    </div>
+                    
+                    <div class="animationPageSectionTextAndScrollerDiv" id="simulationTextAndScrollerDiv">
+                        <div class="scrollerContainer">
+                            <button class="scrollLeft" id="simulationScrollLeftButton">
+                                <img src="UI/arrow_left.png">
+                            </button>
+                            <div class="imageScrollerSimulation">
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/LiquidSimThumb_v01.jpg" alt="Thumbnail 1">
+                                        <span>Liquid</span>
+                                    </button>
+                                </div>
+                
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/FireSimThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Fire</span>
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/DestructionThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Destruction</span>
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/SmokeSimThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Smoke</span>
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/ParticlesThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Particles</span>
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/ClothThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Cloth</span>
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/RidgidBodiesThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Ridgid Bodies</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <button class="scrollRight" id="simulationScrollRightButton">
+                                <img src="UI/arrow_right.png">
+                            </button>
+                        </div>
+                        <div class="animationPageSectionTextDiv">
+                            <p>
+                                Smoke! Fire! Water! No, I'm not talking about Captain Planet.
+                                Making things believable relies on things feeling right. 
+                                Physics-based simulations are the touch that can push something
+                                into the feeling like it belongs in whatever world you're in.
+                            </p>
+                        </div>
+                        
+                        
+                    </div>
+                </div>
+            </section>
+
+            <section id="interactive">
+                <div class="animationPageSectionDiv">
+                    <div class="animationPageSectionTitleDiv">
+                        <h1>Interactive</h1>
+                    </div>
+                    
+                    <div class="animationPageSectionTextAndScrollerDiv">
+                        <div class="animationPageSectionTextDiv">
+                            <p>
+                                Code is cool. Writing a simple tool to automate a repetative task
+                                all the way to a full-blown interactive experience is going to require
+                                a bit of programming. Nearly every sofware has the ability to read user-generated
+                                code and it's a tool I reach for often. Python is part of nearly every 3D software,
+                                C# gives apps life, and this entire site runs on JavaScript. I'm in my happy place
+                                when technical meets creative and there aren't many places that fuse the two together
+                                better than interactive media.
+                            </p>
+                        </div>
+                        
+                        <div class="scrollerContainer">
+                            <button class="scrollLeft" id="interactiveScrollLeftButton">
+                                <img src="UI/arrow_left.png">
+                            </button>
+                            <div class="imageScrollerInteractive">
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/AppDevThumb_v01.jpg" alt="Thumbnail 1">
+                                        <span>Augmented Reality</span>
+                                    </button>
+                                </div>
+                
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/WebThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Web</span>
+                                    </button>
+                                </div>
+                                <div class="scrollContentSingleDiv">
+                                    <button class="imageScrollerHButton">
+                                        <img src="images/DevelopmentThumb_v01.jpg" alt="Thumbnail 2">
+                                        <span>Development</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <button class="scrollRight" id="interactiveScrollRightButton">
+                                <img src="UI/arrow_right.png">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <script type="module" src="/script-animation.js"></script>
+</body>
+</html>
