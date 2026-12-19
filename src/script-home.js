@@ -22,12 +22,12 @@ hamburgerButton.addEventListener("click", () => {
 // Home Buttons
 const homeButton = document.getElementById("homeButton")
 homeButton.addEventListener("click", () => {
-    window.location.href="/"
+    window.location.href="./"
 })
 
 const homeButtonMobile = document.getElementById("homeButtonMobile")
 homeButtonMobile.addEventListener("click", () => {
-    window.location.href="/"
+    window.location.href="./"
 })
 
 // Animation Buttons
@@ -45,22 +45,22 @@ animationButtonMobile.addEventListener("click", () =>{
 
 const animationPageButton = document.getElementById("animation3DButton")
 animationPageButton.addEventListener("click", () =>{
-    window.location.href = "/portfolio-gallery.html"
+    window.location.href = "portfolio-gallery.html"
 })
 
 const simulationPageButton = document.getElementById("animationSimButton")
 simulationPageButton.addEventListener("click", () =>{
-    window.location.href = "/portfolio-gallery.html"
+    window.location.href = "portfolio-gallery.html"
 })
 
 const interactivePageButton = document.getElementById("animationInteractiveButton")
 interactivePageButton.addEventListener("click", () =>{
-    window.location.href = "/portfolio-gallery.html"
+    window.location.href = "portfolio-gallery.html"
 })
 
 const postPageButton = document.getElementById("animationPostButton")
 postPageButton.addEventListener("click", () =>{
-    window.location.href = "/portfolio-gallery.html"
+    window.location.href = "portfolio-gallery.html"
 })
 
 // const observePlanetAnimationButton = document.getElementById("observePlanetAnimationButton")
@@ -90,17 +90,17 @@ photographyButtonMobile.addEventListener("click", () => {
 
 const petsButton = document.getElementById("photographyPetButton")
 petsButton.addEventListener("click", () => {
-    window.location.href="/photography.html#petSection"
+    window.location.href="photography.html#petSection"
 })
 
 const peopleButton = document.getElementById("photographyPeopleButton")
 peopleButton.addEventListener("click", () => {
-    window.location.href="/photography.html#peopleSection"
+    window.location.href="photography.html#peopleSection"
 })
 
 const productsButton = document.getElementById("photographyProductButton")
 productsButton.addEventListener("click", () => {
-    window.location.href="/photography.html#productSection"
+    window.location.href="photography.html#productSection"
 })
 
 // Contact Buttons
@@ -155,30 +155,30 @@ aboutButtonMobile.addEventListener("click", () =>{
 
 const bioButton = document.getElementById("bioButton")
 bioButton.addEventListener("click", () =>{
-    window.location.href="/about.html"
+    window.location.href="about.html"
 })
 
 //educationButton
 const educationButton = document.getElementById("educationButton")
 educationButton.addEventListener("click", () =>{
-    window.location.href="/about.html"
+    window.location.href="about.html"
 })
 
 //resumeButton
 const resumeButton = document.getElementById("resumeButton")
 resumeButton.addEventListener("click", () =>{
-    window.location.href="/about.html"
+    window.location.href="about.html"
 })
 
 // Blog Button
 const blogButton = document.getElementById("blogButton")
 blogButton.addEventListener("click", () => {
-    window.location.href="/blog.html"
+    window.location.href="blog.html"
 })
 
 const blogButtonMobile = document.getElementById("blogButtonMobile")
 blogButtonMobile.addEventListener("click", () => {
-    window.location.href="/blog.html"
+    window.location.href="blog.html"
 })
 
 // Lab Buttons
@@ -196,7 +196,7 @@ labButtonMobile.addEventListener("click", () =>{
 
 const randomRecipeButton = document.getElementById("randomRecipeButton")
 randomRecipeButton.addEventListener("click", ()=>{
-    window.location.href="/random-recipe.html"
+    window.location.href="random-recipe.html"
 })
 
 // Control Buttons

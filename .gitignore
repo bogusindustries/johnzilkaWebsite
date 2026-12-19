@@ -1,8 +1,6 @@
 env/
 node_modules/
-package-lock.json
-package.json
-vite.config.js
+dist/
+.claude/worktrees/
 .DS_Store
 Dev/
-dist/

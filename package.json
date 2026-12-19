@@ -1,0 +1,21 @@
+{
+  "name": "threejs-journey-exercise",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vite build && node --test"
+  },
+  "devDependencies": {
+    "vite": "^6.2.2"
+  },
+  "dependencies": {
+    "gsap": "^3.5.1",
+    "three": "^0.174.0",
+    "three-custom-shader-material": "5.4",
+    "vite-plugin-glsl": "^1.5.1",
+    "vite-plugin-restart": "^0.4.2"
+  }
+}
