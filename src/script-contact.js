@@ -1,4 +1,5 @@
 import "./style.css"
+import { emailMe } from "./email.js"
 
 document.getElementById("hamburgerButton").addEventListener("click", function(){
     const menu = document.querySelector(".mobileButtonsListDiv")
@@ -55,7 +56,7 @@ document.getElementById("aboutButtonMobile").addEventListener("click", function(
 
 // Social buttons
 document.getElementById("emailButton").addEventListener("click", function() {
-    window.location.href = "mailto:johnzilka@gmail.com?subject=Nice%20Website&body=Hey!%20I'd%20like%20to%20know%20more%20about...";
+    emailMe(this)
 })
 
 document.getElementById("youtubeMediaButton").addEventListener("click", function(){

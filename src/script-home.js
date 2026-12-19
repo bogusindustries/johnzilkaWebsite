@@ -4,6 +4,7 @@ import Experience from "./Experience/Experience.js"
 import gsap from "gsap"
 
 import "./style.css"
+import { emailMe } from "./email.js"
 import { FlyControls, OrbitControls } from "three/examples/jsm/Addons.js"
 
 
@@ -137,7 +138,7 @@ linkedinButton.addEventListener("click", () => {
 // Email Button
 const emailButton = document.getElementById("emailButton")
 emailButton.addEventListener("click", () => {
-    window.location.href = "mailto:johnzilka@gmail.com?subject=Nice%20Website&body=Hey!%20I'd%20like%20to%20know%20more%20about...";
+    emailMe(emailButton)
 })
 
 // About Buttons
