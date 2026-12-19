@@ -82,3 +82,10 @@ test('every page or file named in a script resolves at both addresses', () => {
     })
     assert.deepEqual(bad, [])
 })
+
+test('the lockfile covers the Linux build machine', () => {
+    const packages = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8')).packages
+    for (const name of ['@rollup/rollup-linux-x64-gnu', '@esbuild/linux-x64']) {
+        assert.ok(packages['node_modules/' + name], `${name} is missing from package-lock.json`)
+    }
+})
