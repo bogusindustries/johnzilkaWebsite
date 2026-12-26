@@ -200,6 +200,11 @@ randomRecipeButton.addEventListener("click", ()=>{
     window.location.href="random-recipe.html"
 })
 
+const chickenCoopButton = document.getElementById("chickenCoopButton")
+chickenCoopButton.addEventListener("click", ()=>{
+    window.location.href="chicken-coop.html"
+})
+
 // Control Buttons
 const toggleCameraControlsButton = document.getElementById("toggleCameraControlsButton")
 if(toggleCameraControlsButton){
