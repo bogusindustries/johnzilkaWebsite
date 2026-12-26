@@ -1833,6 +1833,12 @@ li a{
     border-radius: 50%;
 }
 
+#chickenContent {
+    /* background-color: green; */
+    font-size: clamp(12px, 5rem, 30px);
+    font-weight: bold;
+}
+
 /* Animation */
 
 @keyframes fadeIn{
