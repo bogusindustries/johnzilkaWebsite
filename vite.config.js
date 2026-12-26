@@ -27,6 +27,7 @@ export default {
                 contact: 'src/contact.html',
                 photography: 'src/photography.html',
                 recipe: 'src/random-recipe.html',
+                chickenCoop: 'src/chicken-coop.html',
                 portfolio: 'src/portfolio-gallery.html',
                 fourtyFiveNorth: 'src/45-north.html',
                 beTheMatch: 'src/be-the-match.html',
