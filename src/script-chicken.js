@@ -1,4 +1,4 @@
-import ".style.css"
+import "./style.css"
 
 const mainContent = document.querySelector(".mainContent")
 mainContent.style.display = "block"
