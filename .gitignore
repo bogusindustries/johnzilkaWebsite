@@ -4,3 +4,6 @@ dist/
 .claude/worktrees/
 .DS_Store
 Dev/
+.kira-handoff.md
+.kira-reply.md
+brief.md
