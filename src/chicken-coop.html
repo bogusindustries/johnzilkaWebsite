@@ -9,9 +9,36 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <style>
         body{ background-color: rgb(0, 0, 0); }
+        canvas.webgl{ position: fixed; }
+        /* Let drags pass through the text to the 3D scene behind it */
+        .mainContent .recipeContent{ pointer-events: none; }
+        /* Smaller text on phones, so it covers less of the 3D scene */
+        @media (max-width: 768px){
+            .mainContent #recipePageTitle{ font-size: 1.25rem; }
+            .mainContent #recipePageDescription{ font-size: 0.875rem; line-height: 1.4; }
+        }
+        .modelCredits{
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            z-index: 1;
+            box-sizing: border-box;
+            max-width: min(100vw, 26rem);
+            max-height: 60vh;
+            overflow: auto;
+            padding: 0.75rem 1rem;
+            background-color: rgba(0, 0, 0, 0.75);
+            color: white;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        .modelCredits summary{ cursor: pointer; }
+        .modelCredits ul{ margin: 0.5rem 0; padding-left: 1.25rem; }
+        .modelCredits a{ color: inherit; text-decoration: underline; }
     </style>
 </head>
 <body>
+    <canvas class="webgl"></canvas>
     <div class="mainContent">
         <div class="header">
             <ul>
@@ -49,7 +76,7 @@
 
                 <div id="recipePageDescription">
                     <span>
-                        Welcome to the Chicken Coop project page! This project is currently under construction, but I'm excited to share updates and progress with you. Stay tuned for more information on the chicken coop design, construction process, and chickens.
+                        Welcome to the Chicken Coop project page! This project is currently under construction, but I'm excited to share updates and progress with you. Stay tuned for more information on the chicken coop design, construction process, and chickens!
                     </span>
                 </div>
 
@@ -57,6 +84,19 @@
         </div>
         
     
+        <!-- These licenses require credit wherever the tool models are shown -->
+        <details class="modelCredits">
+            <summary>Temporary model sources</summary>
+            <ul>
+                <li><a href="https://poly.pizza/m/cOizz1RJnb3">Hammer</a> by jeremy, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+                <li><a href="https://poly.pizza/m/93nEcwogYE0">Drill</a> by jeremy, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+                <li><a href="https://poly.pizza/m/4873ED-rB3o">Screwdriver</a> by Poly by Google, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+                <li><a href="https://poly.pizza/m/dcrlVo3eQ_S">Bucket</a> by Poly by Google, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+                <li><a href="https://sketchfab.com/3d-models/a-circular-saw-d25c0345cf8e415494ee74afd0a2681c">A Circular Saw</a> by yanix, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+                <li><a href="https://sketchfab.com/3d-models/wooden-sawhorse-trestle-construction-08cbbc57d6464e0a8e0dbc4b37459dd5">Wooden Sawhorse Trestle - Construction</a> by zarrarabbas73, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+            </ul>
+            <div>Changes made: resized, repositioned, textures reduced, and the circular saw simplified.</div>
+        </details>
     </div>
     <script type="module" src="script-chicken.js"></script>
 </body>

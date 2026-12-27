@@ -1,4 +1,14 @@
 import "./style.css"
+import Experience from "./Experience/Experience.js"
+import WorldChickenCoop from "./Experience/World/WorldChickenCoop.js"
+import sourcesChickenCoop from "./Experience/World/sourcesChickenCoop.js"
+
+// 3D scene
+new Experience(document.querySelector("canvas.webgl"), {
+    World: WorldChickenCoop,
+    sources: sourcesChickenCoop,
+    camera: { position: [6, 6, 9] } // Viewing direction. The distance is set to fit the model
+})
 
 const mainContent = document.querySelector(".mainContent")
 mainContent.style.display = "block"
