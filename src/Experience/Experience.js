@@ -4,9 +4,9 @@ import Sizes from "./Utils/Sizes.js"
 import Time from "./Utils/Time.js"
 import Camera from "./Camera.js"
 import Renderer from "./Renderer.js"
-import World from "./World/World.js"
+//import World from "./World/World.js"
 import Resources from "./Utils/Resources.js"
-import sources from "./sources.js"
+//import sources from "./sources.js"
 
 //import Debug from "./Utils/Debug.js"
 
@@ -14,7 +14,7 @@ import sources from "./sources.js"
 let instance = null
 
 export default class Experience{
-    constructor(canvas){
+    constructor(canvas, options = {}){
         
         if(instance){
             //console.log("Experience Class Singleton")
@@ -30,10 +30,14 @@ export default class Experience{
         this.sizes = new Sizes()
         this.time = new Time()
         this.scene = new THREE.Scene()
-        this.resources = new Resources(sources)
-        this.camera = new Camera()
-        this.renderer = new Renderer()
-        this.world = new World()
+        //this.resources = new Resources(sources)//edit
+        this.resources = new Resources(options.sources ?? [])
+        //this.camera = new Camera() //edit
+        this.camera = new Camera(this, options.camera) //edit
+        //this.renderer = new Renderer() //edit
+        this.renderer = new Renderer(this) //edit
+        //this.world = new World() //edit
+        this.world = new options.World()
 
         //profanity
         //this.scene.background = new THREE.Color(0x111111)

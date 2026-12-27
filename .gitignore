@@ -1,9 +1,11 @@
 env/
 node_modules/
 dist/
-.claude/worktrees/
+.claude
 .DS_Store
 Dev/
 .kira-handoff.md
 .kira-reply.md
 brief.md
+.hvmnd
+

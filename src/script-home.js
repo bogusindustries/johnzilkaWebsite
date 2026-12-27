@@ -1,5 +1,7 @@
 import * as THREE from "three"
 import Experience from "./Experience/Experience.js"
+import World from "./Experience/World/World.js"
+import sources from "./Experience/sources.js"
 
 import gsap from "gsap"
 
@@ -10,7 +12,12 @@ import { FlyControls, OrbitControls } from "three/examples/jsm/Addons.js"
 
 //document.body.classList.remove('loading');
 // Instantiate Experience
-const experience = new Experience(document.querySelector("canvas.webgl"))
+//const experience = new Experience(document.querySelector("canvas.webgl"))//edit out
+const experience = new Experience(document.querySelector("canvas.webgl"), {
+    World,
+    sources
+})
+
 
 // Hamburger Menu
 const hamburgerButton = document.getElementById("hamburgerButton")

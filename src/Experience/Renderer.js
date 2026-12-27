@@ -1,10 +1,11 @@
 import * as THREE from "three"
-import Experience from "./Experience.js"
+//import Experience from "./Experience.js" //edit
 
 export default class Renderer{
-    constructor(){
+    constructor(experience){//edit
         //console.log("Renderer Class")
-        this.experience = new Experience()
+        //this.experience = new Experience() //edit
+        this.experience = experience //edit
         this.canvas = this.experience.canvas
         this.sizes = this.experience.sizes
         this.scene = this.experience.scene
